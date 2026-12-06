@@ -53,11 +53,11 @@ export const translations = {
           title: 'Web & dashboards',
           description: 'Aplicaciones web modernas, SPAs y paneles admin con las mejores prácticas.',
           bullets: [
-            'SSR, SSG e ISR optimizados',
+            'SSG y SSR optimizados',
             'Dashboards interactivos',
             'Autenticación y roles',
           ],
-          chips: ['Next.js', 'Vue.js', 'Tailwind'],
+          chips: ['Astro', 'Vue.js', 'Tailwind'],
           cta: 'Ver ejemplos',
         },
         {
@@ -209,10 +209,10 @@ export const translations = {
           bullets: [
             'ARCH: app social para iOS (React Native + Expo) publicada en App Store, desarrollada en un equipo de dos',
             'Suscripciones premium con Stripe y compras in-app en iOS',
-            'Mensajería en tiempo real con SignalR y backend .NET 8 + PostgreSQL en producción',
+            'Mensajería en tiempo real con SignalR y backend .NET 9 + PostgreSQL en producción',
             'Panel de administración en Vue 3 + TypeScript e integración con Apple Wallet',
           ],
-          chips: ['React Native', '.NET 8', 'Stripe', 'SignalR', 'Vue 3'],
+          chips: ['React Native', '.NET 9', 'Stripe', 'SignalR', 'Vue 3'],
         },
         {
           id: 'golive',
@@ -232,95 +232,6 @@ export const translations = {
       ],
     },
     // Pricing
-    pricing: {
-      title: 'TARIFAS',
-      headline: 'Precios claros, sin sorpresas',
-      subtitle: 'Cada proyecto es diferente. Estas son mis tarifas orientativas como desarrollador freelance.',
-      note: '* Precios orientativos para alcance base. Presupuesto cerrado y sin sorpresas tras la primera consulta (gratuita).',
-      cta: 'Solicitar presupuesto gratuito',
-      items: [
-        {
-          id: 'web',
-          name: 'Web / Landing',
-          price: 'Desde 1.500€',
-          period: 'proyecto',
-          description: 'Web corporativa o landing page con Next.js. Rápida, optimizada para SEO y mobile-first.',
-          features: [
-            'Diseño moderno y responsive',
-            'SEO técnico desde el primer día',
-            'Core Web Vitals optimizados',
-            '1 mes de soporte post-lanzamiento',
-          ],
-          highlight: true,
-          badge: 'Más solicitado',
-        },
-        {
-          id: 'dashboard',
-          name: 'Dashboard / Panel Web',
-          price: 'Desde 3.000€',
-          period: 'proyecto',
-          description: 'Panel de administración a medida con Next.js, conectado a tu API o base de datos.',
-          features: [
-            'Panel de administración con Next.js',
-            'Autenticación y gestión de usuarios/roles',
-            'CMS o gestión de contenido incluida',
-            'Conexión a tu API o base de datos',
-            '1 mes de soporte post-lanzamiento',
-          ],
-          highlight: false,
-          badge: '',
-        },
-        {
-          id: 'mobile',
-          name: 'App Móvil',
-          price: 'Desde 5.500€',
-          period: 'proyecto',
-          description: 'Aplicación iOS y Android con React Native, del diseño a la publicación en stores.',
-          features: [
-            'iOS + Android (una sola base de código)',
-            'Diseño UI/UX incluido',
-            'Integración con tu backend o API propia',
-            'Publicación en App Store y Play Store',
-            '1 mes de soporte post-lanzamiento',
-          ],
-          highlight: false,
-          badge: '',
-        },
-        {
-          id: 'fullstack',
-          name: 'Proyecto Llave en Mano',
-          price: 'Desde 9.500€',
-          period: 'proyecto',
-          description: 'Solución completa: app móvil + dashboard + backend + API. Todo coordinado por un solo profesional, con descuento por paquete.',
-          features: [
-            'App móvil iOS/Android',
-            'Panel web o dashboard',
-            'Backend y API REST',
-            'Base de datos y despliegue cloud',
-            'Documentación técnica completa',
-            '2 meses de soporte post-lanzamiento',
-          ],
-          highlight: false,
-          badge: '',
-        },
-        {
-          id: 'maintenance',
-          name: 'Mantenimiento',
-          price: 'Desde 450€',
-          period: 'mes',
-          description: 'Tu producto siempre seguro y al día, con una bolsa de horas mensual para mejoras y nuevas features.',
-          features: [
-            'Actualizaciones de seguridad',
-            'Bolsa de 6 horas/mes para mejoras y features',
-            'Soporte prioritario <24h',
-            'Monitorización y alertas',
-            'Informe mensual de estado',
-          ],
-          highlight: false,
-          badge: '',
-        },
-      ],
-    },
     // Results
     results: {
       title: 'CÓMO TRABAJO',
@@ -346,37 +257,6 @@ export const translations = {
       },
     },
     // FAQ
-    faq: {
-      title: 'FAQ',
-      headline: 'Preguntas frecuentes',
-      subtitle: 'Todo lo que necesitas saber antes de empezar.',
-      questions: {
-        timeline: {
-          q: '¿Cuánto tardas en entregar una primera versión?',
-          a: 'Depende del alcance, pero normalmente entre 2-4 semanas para una primera versión funcional. Trabajo por iteraciones semanales, así que verás progreso constante desde el día uno.',
-        },
-        budget: {
-          q: '¿Trabajas con presupuestos cerrados o por iteraciones?',
-          a: 'Ambos. Para proyectos con alcance claro, presupuesto cerrado. Para proyectos que evolucionan, trabajo por iteraciones semanales con un presupuesto mensual. Siempre transparente.',
-        },
-        design: {
-          q: '¿Incluyes diseño UI/UX?',
-          a: 'Sí, diseño y desarrollo van de la mano. Si ya tienes diseño, lo implemento. Si no, diseño interfaces modernas y funcionales basadas en buenas prácticas y tu marca.',
-        },
-        maintenance: {
-          q: '¿Puedes mantener y escalar el proyecto?',
-          a: 'Absolutamente. El código que escribo está pensado para escalar. Ofrezco mantenimiento continuo, mejoras y nuevas features según tus necesidades.',
-        },
-        stack: {
-          q: '¿Qué stack usas normalmente?',
-          a: 'React Native para apps móviles, Next.js para web, .NET para backend, PostgreSQL para base de datos. Pero me adapto a lo que necesites. Lo importante es elegir la herramienta correcta para cada problema.',
-        },
-        process: {
-          q: '¿Cómo es el proceso de trabajo?',
-          a: 'Empezamos con una llamada para entender tu proyecto. Te envío una propuesta clara con alcance, tiempos y presupuesto. Si encaja, empezamos con iteraciones semanales. Comunicación constante y entregas regulares.',
-        },
-      },
-    },
     // Comments
     comments: {
       tag: 'Comentarios',
@@ -665,11 +545,11 @@ export const translations = {
           title: 'Web & Dashboards',
           description: 'Modern web applications, SPAs and admin panels with best practices.',
           bullets: [
-            'Optimized SSR, SSG and ISR',
+            'Optimized SSG and SSR',
             'Interactive dashboards',
             'Authentication and roles',
           ],
-          chips: ['Next.js', 'Vue.js', 'Tailwind'],
+          chips: ['Astro', 'Vue.js', 'Tailwind'],
           cta: 'See examples',
         },
         {
@@ -821,10 +701,10 @@ export const translations = {
           bullets: [
             'ARCH: iOS social app (React Native + Expo) live on the App Store, built in a two-person team',
             'Premium subscriptions with Stripe and iOS in-app purchases',
-            'Real-time messaging with SignalR and a .NET 8 + PostgreSQL backend in production',
+            'Real-time messaging with SignalR and a .NET 9 + PostgreSQL backend in production',
             'Admin panel in Vue 3 + TypeScript and Apple Wallet integration',
           ],
-          chips: ['React Native', '.NET 8', 'Stripe', 'SignalR', 'Vue 3'],
+          chips: ['React Native', '.NET 9', 'Stripe', 'SignalR', 'Vue 3'],
         },
         {
           id: 'golive',
@@ -844,95 +724,6 @@ export const translations = {
       ],
     },
     // Pricing
-    pricing: {
-      title: 'RATES',
-      headline: 'Clear prices, no surprises',
-      subtitle: 'Every project is different. These are my indicative rates as a freelance developer.',
-      note: '* Indicative prices for base scope. Fixed quote with no surprises after the first (free) consultation.',
-      cta: 'Get a free quote',
-      items: [
-        {
-          id: 'web',
-          name: 'Web / Landing',
-          price: 'From €1,500',
-          period: 'project',
-          description: 'Corporate website or landing page with Next.js. Fast, SEO-optimized and mobile-first.',
-          features: [
-            'Modern responsive design',
-            'Technical SEO from day one',
-            'Core Web Vitals optimized',
-            '1 month post-launch support',
-          ],
-          highlight: true,
-          badge: 'Most requested',
-        },
-        {
-          id: 'dashboard',
-          name: 'Dashboard / Admin Panel',
-          price: 'From €3,000',
-          period: 'project',
-          description: 'Custom admin panel with Next.js, connected to your API or database.',
-          features: [
-            'Admin panel with Next.js',
-            'Authentication and user/role management',
-            'CMS or content management included',
-            'Connection to your API or database',
-            '1 month post-launch support',
-          ],
-          highlight: false,
-          badge: '',
-        },
-        {
-          id: 'mobile',
-          name: 'Mobile App',
-          price: 'From €5,500',
-          period: 'project',
-          description: 'iOS and Android app with React Native, from design to store submission.',
-          features: [
-            'iOS + Android (single codebase)',
-            'UI/UX design included',
-            'Backend or API integration',
-            'App Store & Play Store submission',
-            '1 month post-launch support',
-          ],
-          highlight: false,
-          badge: '',
-        },
-        {
-          id: 'fullstack',
-          name: 'End-to-End Project',
-          price: 'From €9,500',
-          period: 'project',
-          description: 'Complete solution: mobile app + dashboard + backend + API. All coordinated by one professional, with a bundle discount.',
-          features: [
-            'iOS/Android mobile app',
-            'Web panel or dashboard',
-            'Backend and REST API',
-            'Database and cloud deployment',
-            'Complete technical documentation',
-            '2 months post-launch support',
-          ],
-          highlight: false,
-          badge: '',
-        },
-        {
-          id: 'maintenance',
-          name: 'Maintenance',
-          price: 'From €450',
-          period: 'month',
-          description: 'Your product always secure and up to date, with a monthly bag of hours for improvements and new features.',
-          features: [
-            'Security updates',
-            '6-hour monthly bag for improvements and features',
-            'Priority support <24h',
-            'Monitoring and alerts',
-            'Monthly status report',
-          ],
-          highlight: false,
-          badge: '',
-        },
-      ],
-    },
     // Results
     results: {
       title: 'HOW I WORK',
@@ -958,37 +749,6 @@ export const translations = {
       },
     },
     // FAQ
-    faq: {
-      title: 'FAQ',
-      headline: 'Frequently asked questions',
-      subtitle: 'Everything you need to know before starting.',
-      questions: {
-        timeline: {
-          q: 'How long does it take to deliver a first version?',
-          a: "It depends on the scope, but usually 2-4 weeks for a first functional version. I work in weekly iterations, so you'll see constant progress from day one.",
-        },
-        budget: {
-          q: 'Do you work with fixed budgets or by iterations?',
-          a: 'Both. For projects with clear scope, fixed budget. For evolving projects, I work in weekly iterations with a monthly budget. Always transparent.',
-        },
-        design: {
-          q: 'Do you include UI/UX design?',
-          a: 'Yes, design and development go hand in hand. If you already have a design, I implement it. If not, I design modern and functional interfaces based on best practices and your brand.',
-        },
-        maintenance: {
-          q: 'Can you maintain and scale the project?',
-          a: 'Absolutely. The code I write is designed to scale. I offer continuous maintenance, improvements and new features according to your needs.',
-        },
-        stack: {
-          q: 'What stack do you normally use?',
-          a: 'React Native for mobile apps, Next.js for web, .NET for backend, PostgreSQL for database. But I adapt to what you need. What matters is choosing the right tool for each problem.',
-        },
-        process: {
-          q: 'What is the work process like?',
-          a: 'We start with a call to understand your project. I send you a clear proposal with scope, timeline and budget. If it fits, we start with weekly iterations. Constant communication and regular deliveries.',
-        },
-      },
-    },
     // Comments
     comments: {
       tag: 'Comments',
