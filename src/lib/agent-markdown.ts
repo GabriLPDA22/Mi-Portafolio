@@ -44,8 +44,7 @@ export function homeMarkdown(locale: Locale): string {
     .map((g) => `- **${getPro(locale).stack.groups[g]}:** ${stackItems(g).map((i) => i.name).join(', ')}`)
     .join('\n');
 
-  const r = t.results.items;
-  const ways = [r.communication, r.iterations, r.code, r.product].map((w) => `**${w.title}.** ${w.text}`);
+  const skills = t.services.items.map((s) => `**${s.title}.** ${s.description} ${s.bullets.join('; ')}.`);
 
   return `# ${t.hero.name} — ${t.hero.title}
 
@@ -81,9 +80,9 @@ ${experience}
 
 ${projects}
 
-## ${es ? 'Cómo trabajo' : 'How I work'}
+## ${t.services.headline}
 
-${list(ways)}
+${list(skills)}
 
 ## ${es ? 'Contacto' : 'Contact'}
 

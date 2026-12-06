@@ -29,7 +29,6 @@ const items = [
   { id: 'experiencia', label: es ? 'Experiencia' : 'Experience' },
   { id: 'sobre-mi', label: t.nav.about },
   { id: 'servicios', label: es ? 'Capacidades' : 'Skills' },
-  { id: 'resultados', label: es ? 'Cómo trabajo' : 'How I work' },
 ].map((l, i) => ({ ...l, n: String(i + 1).padStart(2, '0'), href: `${home}#${l.id}` }));
 
 const langLabel = other === 'en' ? 'Read in English' : 'Leer en español';

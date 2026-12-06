@@ -30,83 +30,59 @@ export const translations = {
     // Services
     services: {
       title: 'CAPACIDADES',
-      headline: 'En qué soy fuerte',
-      subtitle: 'Stack y áreas donde he entregado producto real, no demos.',
-      ribbon: 'APPS MÓVILES  ·  WEB & DASHBOARDS  ·  BACKEND  ·  INFRA & DEVOPS  ·  UX & PERFORMANCE',
+      headline: 'Qué puedo asumir en tu equipo',
+      subtitle: 'Cada área, con dónde la he hecho de verdad.',
       items: [
         {
           id: 'mobile',
-          title: 'Apps móviles',
-          description: 'Aplicaciones nativas iOS y Android con una única base de código. Rendimiento nativo, desarrollo ágil.',
+          title: 'Apps móviles, hasta la store',
+          description: 'React Native y Expo de la primera pantalla a la publicación, con pagos, tiempo real y Wallet.',
           bullets: [
-            'React Native + Expo SDK',
-            'Push notifications & deep linking',
-            'Integración APIs nativas',
-            'App Store & Play Store',
-            'OTA updates',
+            'ARCH: app iOS en App Store con Stripe, compras in-app y Apple Wallet',
+            'Deveco.it: 2 apps en React Native (Expo EAS) y 2 en Flutter (Codemagic)',
           ],
-          chips: ['React Native', 'Expo', 'TypeScript'],
-          cta: 'Cómo trabajo',
-        },
-        {
-          id: 'web',
-          title: 'Web & dashboards',
-          description: 'Aplicaciones web modernas, SPAs y paneles admin con las mejores prácticas.',
-          bullets: [
-            'SSG y SSR optimizados',
-            'Dashboards interactivos',
-            'Autenticación y roles',
-          ],
-          chips: ['Astro', 'Vue.js', 'Tailwind'],
-          cta: 'Ver ejemplos',
+          chips: ['React Native', 'Expo', 'Flutter', 'TypeScript'],
         },
         {
           id: 'backend',
-          title: 'Backend & APIs',
-          description: 'Arquitecturas escalables y APIs robustas. Clean Architecture y patrones enterprise.',
+          title: 'Backend y APIs en .NET',
+          description: 'APIs en C# con base de datos, tiempo real y pagos, funcionando en producción.',
           bullets: [
-            'APIs REST y tiempo real',
-            'Autenticación JWT/OAuth',
-            'Integración pagos (Stripe)',
+            'ARCH: .NET 9 + PostgreSQL con chat en SignalR',
+            'ARCH: suscripciones con Stripe y moderación en la nube',
           ],
-          chips: ['.NET 9', 'PostgreSQL', 'SignalR'],
-          cta: 'Solicitar info',
+          chips: ['.NET 9', 'C#', 'PostgreSQL', 'SignalR'],
+        },
+        {
+          id: 'web',
+          title: 'Webs y paneles',
+          description: 'Paneles de administración en Vue y webs rápidas con Astro.',
+          bullets: [
+            'ARCH: panel de administración en Vue 3 + TypeScript',
+            'Tarot Divinidad 000 y este portfolio, con Astro',
+            'GOLIVE: proyectos en Symfony, WordPress y Joomla',
+          ],
+          chips: ['Vue 3', 'Astro', 'Symfony', 'Tailwind'],
         },
         {
           id: 'devops',
-          title: 'Infra & DevOps',
-          description: 'Despliegues automatizados, contenedores y cloud. Tu código en producción sin fricciones.',
+          title: 'Publicación y CI/CD',
+          description: 'Que cada build llegue sola a producción, sin pasos a mano.',
           bullets: [
-            'CI/CD pipelines',
-            'Contenedores Docker',
-            'AWS / cloud setup',
+            'Deveco.it: builds que suben solas a App Store Connect y Google Play Console',
+            'GOLIVE: instancias, dominios y SSL en AWS',
           ],
-          chips: ['Docker', 'AWS', 'GitHub Actions'],
-          cta: 'Hablemos',
+          chips: ['Expo EAS', 'Codemagic', 'AWS'],
         },
         {
           id: 'performance',
-          title: 'UX & performance',
-          description: 'Optimización de Core Web Vitals, SEO técnico y experiencia de usuario que convierte.',
+          title: 'Rendimiento y SEO técnico',
+          description: 'Core Web Vitals y SEO cuidados desde el primer día.',
           bullets: [
-            'Auditorías Lighthouse',
-            'Core Web Vitals',
-            'SEO técnico avanzado',
+            'Huvegrym: web optimizada para Core Web Vitals y SEO',
+            'Este portfolio: 100 en Lighthouse',
           ],
           chips: ['Lighthouse', 'Web Vitals', 'SEO'],
-          cta: 'Ver proceso',
-        },
-        {
-          id: 'maintenance',
-          title: 'Soporte & mantenimiento',
-          description: 'Tu producto siempre actualizado, seguro y funcionando. Respuesta rápida ante incidencias.',
-          bullets: [
-            'Monitorización 24/7',
-            'Updates de seguridad',
-            'Soporte prioritario',
-          ],
-          chips: ['SLA', 'Monitoring', 'Hotfixes'],
-          cta: 'Ver planes',
         },
       ],
     },
@@ -233,29 +209,6 @@ export const translations = {
     },
     // Pricing
     // Results
-    results: {
-      title: 'CÓMO TRABAJO',
-      headline: 'Claro, iterativo y con foco en producto.',
-      subtitle: 'Así encajo en un equipo: comunicación directa y entregas que se pueden mantener.',
-      items: {
-        communication: {
-          title: 'Comunicación clara',
-          text: 'Feedback continuo, sin jerga innecesaria y con contexto para decidir.',
-        },
-        iterations: {
-          title: 'Iteraciones cortas',
-          text: 'Prefiero entregas pequeñas y frecuentes a big-bangs opacos.',
-        },
-        code: {
-          title: 'Código mantenible',
-          text: 'Arquitectura limpia y decisiones pensadas para el largo plazo.',
-        },
-        product: {
-          title: 'Producto antes que features',
-          text: 'No construyo por construir. Cada decisión tiene un porqué.',
-        },
-      },
-    },
     // FAQ
     // Comments
     comments: {
@@ -522,83 +475,59 @@ export const translations = {
     // Services
     services: {
       title: 'SKILLS',
-      headline: 'What I am strong at',
-      subtitle: 'Stack and areas where I have shipped real product — not demos.',
-      ribbon: 'MOBILE APPS  ·  WEB & DASHBOARDS  ·  BACKEND  ·  INFRA & DEVOPS  ·  UX & PERFORMANCE',
+      headline: 'What I can own on your team',
+      subtitle: 'Each area, with where I have actually done it.',
       items: [
         {
           id: 'mobile',
-          title: 'Mobile Apps',
-          description: 'Native iOS and Android applications with a single codebase. Native performance, agile development.',
+          title: 'Mobile apps, all the way to the store',
+          description: 'React Native and Expo from the first screen to release, with payments, real time and Wallet.',
           bullets: [
-            'React Native + Expo SDK',
-            'Push notifications & deep linking',
-            'Native API integration',
-            'App Store & Play Store',
-            'OTA updates',
+            'ARCH: iOS app on the App Store with Stripe, in-app purchases and Apple Wallet',
+            'Deveco.it: 2 React Native apps (Expo EAS) and 2 Flutter apps (Codemagic)',
           ],
-          chips: ['React Native', 'Expo', 'TypeScript'],
-          cta: 'How I work',
-        },
-        {
-          id: 'web',
-          title: 'Web & Dashboards',
-          description: 'Modern web applications, SPAs and admin panels with best practices.',
-          bullets: [
-            'Optimized SSG and SSR',
-            'Interactive dashboards',
-            'Authentication and roles',
-          ],
-          chips: ['Astro', 'Vue.js', 'Tailwind'],
-          cta: 'See examples',
+          chips: ['React Native', 'Expo', 'Flutter', 'TypeScript'],
         },
         {
           id: 'backend',
-          title: 'Backend & APIs',
-          description: 'Scalable architectures and robust APIs. Clean Architecture and enterprise patterns.',
+          title: 'Backend and APIs in .NET',
+          description: 'C# APIs with a database, real time and payments, running in production.',
           bullets: [
-            'REST and real-time APIs',
-            'JWT/OAuth authentication',
-            'Payment integration (Stripe)',
+            'ARCH: .NET 9 + PostgreSQL with SignalR chat',
+            'ARCH: Stripe subscriptions and cloud moderation',
           ],
-          chips: ['.NET 9', 'PostgreSQL', 'SignalR'],
-          cta: 'Request info',
+          chips: ['.NET 9', 'C#', 'PostgreSQL', 'SignalR'],
+        },
+        {
+          id: 'web',
+          title: 'Websites and admin panels',
+          description: 'Admin panels in Vue and fast websites with Astro.',
+          bullets: [
+            'ARCH: admin panel in Vue 3 + TypeScript',
+            'Tarot Divinidad 000 and this portfolio, built with Astro',
+            'GOLIVE: projects in Symfony, WordPress and Joomla',
+          ],
+          chips: ['Vue 3', 'Astro', 'Symfony', 'Tailwind'],
         },
         {
           id: 'devops',
-          title: 'Infra & DevOps',
-          description: 'Automated deployments, containers and cloud. Your code in production without friction.',
+          title: 'Releases and CI/CD',
+          description: 'Every build reaches production on its own, with no manual steps.',
           bullets: [
-            'CI/CD pipelines',
-            'Docker containers',
-            'AWS / cloud setup',
+            'Deveco.it: builds that upload themselves to App Store Connect and Google Play Console',
+            'GOLIVE: instances, domains and SSL on AWS',
           ],
-          chips: ['Docker', 'AWS', 'GitHub Actions'],
-          cta: "Let's talk",
+          chips: ['Expo EAS', 'Codemagic', 'AWS'],
         },
         {
           id: 'performance',
-          title: 'UX & Performance',
-          description: 'Core Web Vitals optimization, technical SEO and user experience that converts.',
+          title: 'Performance and technical SEO',
+          description: 'Core Web Vitals and SEO taken care of from day one.',
           bullets: [
-            'Lighthouse audits',
-            'Core Web Vitals',
-            'Advanced technical SEO',
+            'Huvegrym: website optimized for Core Web Vitals and SEO',
+            'This portfolio: 100 on Lighthouse',
           ],
           chips: ['Lighthouse', 'Web Vitals', 'SEO'],
-          cta: 'See process',
-        },
-        {
-          id: 'maintenance',
-          title: 'Support & Maintenance',
-          description: 'Your product always updated, secure and functional. Fast response to incidents.',
-          bullets: [
-            '24/7 Monitoring',
-            'Security updates',
-            'Priority support',
-          ],
-          chips: ['SLA', 'Monitoring', 'Hotfixes'],
-          cta: 'See plans',
         },
       ],
     },
@@ -725,29 +654,6 @@ export const translations = {
     },
     // Pricing
     // Results
-    results: {
-      title: 'HOW I WORK',
-      headline: 'Clear, iterative, product-first.',
-      subtitle: 'How I fit in a team: direct communication and maintainable deliveries.',
-      items: {
-        communication: {
-          title: 'Clear communication',
-          text: 'Continuous feedback, less jargon, and enough context to decide.',
-        },
-        iterations: {
-          title: 'Short iterations',
-          text: 'I prefer small frequent deliveries over opaque big-bangs.',
-        },
-        code: {
-          title: 'Maintainable code',
-          text: 'Clean architecture and decisions made for the long term.',
-        },
-        product: {
-          title: 'Product before features',
-          text: "I don't build just to build. Every decision has a reason.",
-        },
-      },
-    },
     // FAQ
     // Comments
     comments: {
