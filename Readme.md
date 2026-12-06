@@ -36,27 +36,35 @@ Todo lo que cuenta es verificable: las apps están en las stores y las webs, onl
 
 ## Diseño
 
-Oscuro y premium, con **un único acento violeta**, el de la marca, que aparece como luz y no como relleno: halos, el borde de un horizonte iluminado y los haces del hub de tecnologías.
+La web es **un plano técnico**: una copia diazo, el papel lila-blanco con cuadrícula y todo el trazo en un único violeta, el de la marca. Cada sección es una hoja numerada del plano (01 / 06 … 06 / 06) que documenta algo construido de verdad.
 
 <p>
-<img src="https://img.shields.io/badge/-%230c0c0f-0c0c0f?style=flat-square" alt="#0c0c0f">
-<img src="https://img.shields.io/badge/-%2316161b-16161b?style=flat-square" alt="#16161b">
-<img src="https://img.shields.io/badge/-%23ededf2-ededf2?style=flat-square" alt="#ededf2">
-<img src="https://img.shields.io/badge/-%238b5cf6-8b5cf6?style=flat-square" alt="#8b5cf6">
-<img src="https://img.shields.io/badge/-%23a78bfa-a78bfa?style=flat-square" alt="#a78bfa">
-<img src="https://img.shields.io/badge/-%237c3aed-7c3aed?style=flat-square" alt="#7c3aed">
+<img src="https://img.shields.io/badge/-%23f4f1fa-f4f1fa?style=flat-square" alt="#f4f1fa">
+<img src="https://img.shields.io/badge/-%23fbfaff-fbfaff?style=flat-square" alt="#fbfaff">
+<img src="https://img.shields.io/badge/-%231a1430-1a1430?style=flat-square" alt="#1a1430">
+<img src="https://img.shields.io/badge/-%235430c8-5430c8?style=flat-square" alt="#5430c8">
+<img src="https://img.shields.io/badge/-%23c23a2e-c23a2e?style=flat-square" alt="#c23a2e">
 </p>
 
-- **Tipografía:** Geist variable para todo y Instrument Serif en cursiva solo para la palabra clave de cada titular. Las dos van autoalojadas y recortadas a latín.
+- **Paleta:** papel `#f4f1fa`, tinta `#1a1430`, trazo `#5430c8` y un rojo de revisión `#c23a2e` que solo aparece en el sello de "Disponible". Todos los textos cumplen AA (tinta 15,8:1; trazo 7,1:1).
+- **Tipografía:**
+  - Archivo condensada para la rotulación, en una instancia fija recortada a 32 KB.
+  - Geist para leer.
+  - Geist Mono para cotas, anotaciones y datos de las hojas.
+  
+  Las tres van autoalojadas y recortadas a latín.
 - **Piezas con carácter:**
-  - Nombre gigante con brillo metálico sobre un horizonte que se ilumina como un eclipse.
-  - Hub del stack con la marca en el centro y haces de luz recorriendo las conexiones.
-  - Proyectos que se apilan al hacer scroll.
-  - Línea de tiempo con un raíl que se llena.
-  - Bento de "Sobre mí" con la hora de Zaragoza en directo.
+  - Figura 1: la arquitectura real de ARCH (app iOS → API .NET 9 → PostgreSQL, SignalR, Stripe, Wallet, panel Vue y App Store), en SVG, que se dibuja como un plotter al cargar.
+  - Proyectos como láminas, con la vista real y las características como llamadas numeradas.
+  - Experiencia como cuadro de revisiones (Rev. A, B, C).
+  - Lista de materiales con todo el stack y dónde se ha usado.
+  - Foto como copia diazo.
+  - Contacto como hoja de solicitud.
+  - Pie como el cajetín del plano.
+- **Sin efectos de plantilla:** sin degradados en el texto, brillos, cristal, marquees ni bordes que giran. El único movimiento propio es el trazado del plano, y con "reducir movimiento" se ve entero desde el principio.
 - **Mobile first de verdad:**
   - Cada sección se diseña primero a 360 px.
-  - Menú a pantalla completa y scroll nativo en táctil, que gasta menos batería que uno simulado.
+  - Índice de hojas a pantalla completa y scroll nativo en táctil, que gasta menos batería que uno simulado.
   - Ni un píxel de scroll horizontal.
 
 ## Rendimiento: 100 sin trucos
