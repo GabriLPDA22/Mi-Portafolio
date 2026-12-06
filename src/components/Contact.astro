@@ -53,14 +53,14 @@ const label = 'note mb-1 block text-ink/80';
     <div class="mt-12 grid gap-8 sm:mt-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
         <!-- Contacto directo -->
         <div class="flex flex-col gap-6">
-          <div class="sheet crop p-5 sm:p-6" data-reveal>
-            <p class="note text-ink/80">{f.directEmail}</p>
+          <div class="sheet crop p-5 sm:p-6">
             <Email
               event="email"
               fallback={es ? 'Ver email' : 'Show email'}
               href="#contacto-form"
-              class="mt-2 block break-all text-[clamp(1.1rem,3.6vw,1.35rem)] font-semibold tracking-tight text-ink hover:text-line"
+              class="block break-all text-[clamp(1.1rem,3.6vw,1.35rem)] font-semibold tracking-tight text-ink hover:text-line"
             />
+            <p class="note mt-1.5 text-ink/80">{f.directEmail}</p>
             <div class="mt-5 flex gap-2">
               <Email label="Email" event="email" href="#contacto-form" class="btn btn-volt flex-1 !min-h-11 !py-2 !text-[15px]">
                 <Icon name="Mail" class="h-4 w-4" />
@@ -77,7 +77,7 @@ const label = 'note mb-1 block text-ink/80';
             </div>
           </div>
 
-          <ul class="tb" data-reveal>
+          <ul class="tb">
             {
               badges.map((b) => (
                 <li class="flex items-center gap-3 bg-sheet">
@@ -88,7 +88,7 @@ const label = 'note mb-1 block text-ink/80';
             }
           </ul>
 
-          <ul class="sheet" data-reveal>
+          <ul class="sheet">
             {
               SOCIALS.map((s) => (
                 <li class="border-b border-ink/20 last:border-b-0">
@@ -126,9 +126,11 @@ const label = 'note mb-1 block text-ink/80';
 
           <form action={CONTACT_ENDPOINT} method="POST" class="flex flex-col gap-5">
             <div class="border-b border-ink/30 pb-4">
-              <p class="note text-line">{es ? 'Solicitud' : 'Request'} 6.1</p>
-              <h3 class="h3 mt-1.5 text-[2rem]">{f.title}</h3>
-              <p class="mt-1.5 text-[15px] text-ink/75">{f.description}</p>
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="h3 text-[2rem]">{f.title}</h3>
+                <span class="note shrink-0 text-line">{es ? 'Solicitud' : 'Request'} 6.1</span>
+              </div>
+              <p class="mt-1.5 text-[15px] text-ink/80">{f.description}</p>
             </div>
             <div class="grid gap-5 sm:grid-cols-2">
               <div>
@@ -215,8 +217,13 @@ const label = 'note mb-1 block text-ink/80';
   textarea.field {
     border: 1.5px solid rgba(26, 20, 48, 0.55);
     padding: 0.7rem 0.8rem;
-    background-image: repeating-linear-gradient(transparent 0 1.85rem, rgba(84, 48, 200, 0.1) 1.85rem calc(1.85rem + 1px));
     line-height: 1.85rem;
+    /* Renglón al pie de cada línea de texto: el patrón empieza en la caja de contenido y se
+       desplaza con el texto */
+    background-image: repeating-linear-gradient(transparent 0 calc(1.85rem - 1px), rgba(84, 48, 200, 0.16) calc(1.85rem - 1px) 1.85rem);
+    background-origin: content-box;
+    background-clip: content-box;
+    background-attachment: local;
   }
   .field::placeholder {
     color: rgba(26, 20, 48, 0.68);

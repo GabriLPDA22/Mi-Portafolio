@@ -171,8 +171,8 @@ const figs = [
           {p.hero.cv}
           <span class="btn-icon"><Icon name="ArrowDown" class="h-4 w-4" strokeWidth={2.2} /></span>
         </a>
-        <a href="#proyectos" class="btn btn-ghost justify-between sm:justify-center">
-          {p.hero.projects}
+        <a href="#contacto" class="btn btn-ghost justify-between sm:justify-center">
+          {t.nav.contact}
           <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} /></span>
         </a>
       </div>
@@ -262,6 +262,9 @@ const figs = [
   .fig {
     font-family: var(--font-display);
     overflow: visible;
+  }
+  /* Solo los títulos condensados necesitan aire entre palabras; la mono ya lo trae */
+  .n-t {
     word-spacing: 0.18em;
   }
   .fig[data-fig='tall'] .n-s {

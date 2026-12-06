@@ -37,11 +37,11 @@ let row = 0;
               i % 2 === 0 && i !== t.services.items.length - 1 && 'lg:border-r',
               i === t.services.items.length - 1 && 'border-b-0 lg:col-span-2',
             ]}
-            data-reveal
             aria-labelledby={`svc-${s.id}`}
           >
-            <p class="note text-line">4.{i + 1}</p>
-            <h3 id={`svc-${s.id}`} class="h3 -mt-2 text-[1.75rem]">{s.title}</h3>
+            <h3 id={`svc-${s.id}`} class="h3 text-[1.75rem]">
+              <span class="mr-2 align-[0.2em] font-mono text-[13px] font-medium text-line">4.{i + 1}</span>{s.title}
+            </h3>
             <p class="max-w-xl text-[15px] leading-relaxed text-ink/80">{s.description}</p>
             <div>
               <p class="sr-only">{es ? 'Dónde lo he hecho' : 'Where I have done it'}</p>
@@ -65,7 +65,7 @@ let row = 0;
     </div>
 
     <!-- Lista de materiales: todo el stack, con dónde lo he usado -->
-    <details id="stack" class="bom group mt-8" data-reveal>
+    <details id="stack" class="bom group mt-8">
       <summary class="btn btn-ghost w-full cursor-pointer list-none justify-between sm:w-auto [&::-webkit-details-marker]:hidden">
         <span>{es ? 'Lista de materiales' : 'Bill of materials'} <span class="font-mono text-[12px] font-normal tracking-normal">({total})</span></span>
         <span class="btn-icon transition-transform duration-300 group-open:rotate-45"><Icon name="Plus" class="h-4 w-4" strokeWidth={2.2} /></span>

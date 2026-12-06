@@ -84,7 +84,7 @@ const projects = t.projects.items.map((item, i) => ({
     <div class="mt-12 flex flex-col gap-10 sm:mt-14 lg:gap-14">
       {
         projects.map((p) => (
-          <article class="sheet crop" data-reveal aria-labelledby={`p-${p.id}`}>
+          <article class="sheet crop" aria-labelledby={`p-${p.id}`}>
             <!-- Franja de datos -->
             <div class="flex flex-wrap items-stretch border-b border-ink/30 text-[12px]">
               <span class="note border-r border-ink/30 px-3 py-2 text-line">{p.n}</span>
@@ -177,10 +177,10 @@ const projects = t.projects.items.map((item, i) => ({
       }
 
       <!-- Anexo A: proyecto personal escondido en la web (el botón solo aparece con JS) -->
-      <aside class="sheet crop grid gap-6 p-6 sm:p-8 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-10" data-reveal aria-labelledby="bugrun-title">
+      <aside class="sheet crop grid gap-6 p-6 sm:p-8 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-10" aria-labelledby="bugrun-title">
         <div>
-          <p class="note text-line">{es ? 'Anexo A' : 'Annex A'} · {bug.kind}</p>
-          <h3 id="bugrun-title" class="mt-2 font-pixel text-[28px] leading-none text-ink">{bug.name}</h3>
+          <h3 id="bugrun-title" class="font-pixel text-[28px] leading-none text-ink">{bug.name}</h3>
+          <p class="note mt-2 text-line">{es ? 'Anexo A' : 'Annex A'} · {bug.kind}</p>
         </div>
         <div>
           <p class="max-w-[68ch] text-[15px] leading-relaxed text-ink/85">{bug.text}</p>

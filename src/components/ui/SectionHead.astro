@@ -1,7 +1,8 @@
 ---
 /**
- * Cabecera de sección como en un plano: título rotulado a la izquierda y, a su lado, el cajetín
- * con el número de hoja (02 / 06) y su nombre. Sin etiqueta encima del título.
+ * Cabecera de sección como el arranque de una hoja del plano: línea de corte de hoja arriba,
+ * título rotulado y, cerrando la cabecera, el cajetín con el nombre y el número de hoja
+ * (02 / 06). Nada encima del título.
  */
 interface Props {
   /** Número de hoja (2 = "02"). */
@@ -18,14 +19,15 @@ const TOTAL = 6;
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<div class="flex flex-col gap-5 border-b border-ink/30 pb-8 sm:pb-10">
-  <div class="flex flex-col-reverse items-start gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-    <h2 id={id} class="h2 max-w-[16ch]" data-reveal>{title}</h2>
-    <p class="sheet-no shrink-0" data-reveal>
+<div class="border-t-[1.5px] border-ink pt-8 sm:pt-10">
+  <h2 id={id} class="h2 max-w-[18ch]">{title}</h2>
+  {lead && <p class="lead mt-5 max-w-2xl">{lead}</p>}
+  <slot />
+  <div class="mt-8 flex items-end justify-between gap-4 border-b border-ink/30 pb-3">
+    <span class="h-px flex-1" aria-hidden="true"></span>
+    <p class="sheet-no shrink-0">
       <span>{label}</span>
       <span>{pad(sheet)} / {pad(TOTAL)}</span>
     </p>
   </div>
-  {lead && <p class="lead max-w-2xl" data-reveal style="--delay:.1s">{lead}</p>}
-  <slot />
 </div>
