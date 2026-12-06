@@ -52,7 +52,7 @@ const label = 'mb-2 block text-[13px] font-medium text-ink/70';
       <div aria-hidden="true" class="contact-glow"></div>
 
       <div class="flex flex-col items-center text-center">
-        <p class="badge"><span class="dot-live"></span>{es ? 'Contacto' : 'Contact'}</p>
+        <p class="badge">{es ? 'Contacto' : 'Contact'}</p>
         <Split as="h2" text={t.contact.headline} class="display mt-6 text-[clamp(3.2rem,13vw,8rem)]" wordClass="text-metal" />
         <p class="lead mx-auto mt-5 max-w-xl">{getPro(locale).contact.lead}</p>
         <ul class="mt-7 flex flex-wrap justify-center gap-2">
@@ -156,7 +156,8 @@ const label = 'mb-2 block text-[13px] font-medium text-ink/70';
             </div>
             <div>
               <label for="message" class={label}>{f.message}</label>
-              <textarea id="message" name="message" required minlength="10" maxlength="5000" rows="5" class="field resize-none" placeholder={f.messagePlaceholder}></textarea>
+              <textarea id="message" name="message" required minlength="10" maxlength="5000" rows="5" aria-describedby="message-hint" class="field resize-none" placeholder={f.messagePlaceholder}></textarea>
+              <p id="message-hint" class="mt-1.5 text-[12.5px] text-ink/50">{es ? 'Mínimo 10 caracteres.' : 'At least 10 characters.'}</p>
             </div>
 
             <!-- Trampa para bots (honeypot): una persona no la ve ni la rellena; si llega con texto, se descarta -->
@@ -239,6 +240,9 @@ const label = 'mb-2 block text-[13px] font-medium text-ink/70';
   .field::placeholder {
     /* ≥4.5:1 sobre el fondo del campo (WCAG 1.4.3) */
     color: rgba(237, 237, 242, 0.5);
+  }
+  .field:user-invalid {
+    border-color: rgba(248, 113, 113, 0.6);
   }
   .field:focus {
     border-color: rgba(139, 92, 246, 0.6);

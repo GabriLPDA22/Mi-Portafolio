@@ -86,23 +86,34 @@ export function initHeader() {
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
   const ids = [...new Set(links.map((a) => a.dataset.navLink!))];
   const sections = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
-  if (!sections.length || !('IntersectionObserver' in window)) {
+  if (!sections.length) {
     if (levelEl) levelEl.hidden = true;
   } else {
     const setLevel = (id: string | null) => {
       links.forEach((a) => a.setAttribute('aria-current', String(a.dataset.navLink === id)));
       if (levelN) levelN.textContent = id ? String(ids.indexOf(id) + 1).padStart(2, '0') : '00';
     };
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setLevel(entry.target.id);
-          else if (entry.target === sections[0] && entry.boundingClientRect.top > 0) setLevel(null);
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    sections.forEach((el) => io.observe(el));
+    // Sección activa = la que cruza la mitad de la pantalla. Se calcula en scroll (con rAF) y no con
+    // IntersectionObserver: con saltos instantáneos (logo, anclas, volver arriba) el observer no ve
+    // las secciones intermedias y dejaba marcada una antigua. Fuera de las secciones (hero, contacto): ninguna.
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const mid = innerHeight * 0.5;
+      const current = sections.find((s) => {
+        const r = s.getBoundingClientRect();
+        return r.top <= mid && r.bottom > mid;
+      });
+      setLevel(current ? current.id : null);
+    };
+    addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    addEventListener('resize', update, { passive: true });
+    update();
   }
 
   // Al cambiar de idioma se conserva la sección que estás VIENDO (no el #ancla de la URL,
