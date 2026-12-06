@@ -124,13 +124,14 @@ const intro = es
 </section>
 
 <style>
-  /* Copia diazo: la foto en escala de grises multiplicada sobre el violeta del trazo */
+  /* Copia de plano: la foto en escala de grises multiplicada sobre el lila del trazo (el blanco
+     del fondo pasa a lila y las sombras a violeta oscuro) */
   .photo {
-    background: #5430c8;
+    background: #a99af0;
   }
   .photo :global(img) {
-    filter: grayscale(1) contrast(1.08) brightness(1.12);
-    mix-blend-mode: screen;
+    filter: grayscale(1) contrast(1.1) brightness(1.05);
+    mix-blend-mode: multiply;
   }
   .row {
     display: flex;
@@ -141,6 +142,6 @@ const intro = es
     transition: background-color 0.2s ease;
   }
   .row:hover {
-    background: rgba(84, 48, 200, 0.06);
+    background: rgba(169, 154, 240, 0.06);
   }
 </style>

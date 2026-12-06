@@ -36,17 +36,17 @@ Todo lo que cuenta es verificable: las apps están en las stores y las webs, onl
 
 ## Diseño
 
-La web es **un plano técnico**: una copia diazo, el papel lila-blanco con cuadrícula y todo el trazo en un único violeta, el de la marca. Cada sección es una hoja numerada del plano (01 / 06 … 06 / 06) que documenta algo construido de verdad.
+La web es **un plano técnico**, un *blueprint* oscuro: papel violeta casi negro con cuadrícula y todo el trazo en un único lila, el violeta de la marca. Cada sección es una hoja numerada del plano (01 / 06 … 06 / 06) que documenta algo construido de verdad.
 
 <p>
-<img src="https://img.shields.io/badge/-%23f4f1fa-f4f1fa?style=flat-square" alt="#f4f1fa">
-<img src="https://img.shields.io/badge/-%23fbfaff-fbfaff?style=flat-square" alt="#fbfaff">
-<img src="https://img.shields.io/badge/-%231a1430-1a1430?style=flat-square" alt="#1a1430">
-<img src="https://img.shields.io/badge/-%235430c8-5430c8?style=flat-square" alt="#5430c8">
-<img src="https://img.shields.io/badge/-%23c23a2e-c23a2e?style=flat-square" alt="#c23a2e">
+<img src="https://img.shields.io/badge/-%23120d24-120d24?style=flat-square" alt="#120d24">
+<img src="https://img.shields.io/badge/-%231a1433-1a1433?style=flat-square" alt="#1a1433">
+<img src="https://img.shields.io/badge/-%23ece8f8-ece8f8?style=flat-square" alt="#ece8f8">
+<img src="https://img.shields.io/badge/-%23a99af0-a99af0?style=flat-square" alt="#a99af0">
+<img src="https://img.shields.io/badge/-%23ff8a7a-ff8a7a?style=flat-square" alt="#ff8a7a">
 </p>
 
-- **Paleta:** papel `#f4f1fa`, tinta `#1a1430`, trazo `#5430c8` y un rojo de revisión `#c23a2e` que solo aparece en el sello de "Disponible". Todos los textos cumplen AA (tinta 15,8:1; trazo 7,1:1).
+- **Paleta:** papel `#120d24`, tinta `#ece8f8`, trazo `#a99af0` y un coral de revisión `#ff8a7a` que solo aparece en el sello de "Disponible". Todos los textos cumplen AA (tinta 15,7:1; trazo 7,7:1; coral 8,3:1).
 - **Tipografía:**
   - Archivo condensada para la rotulación, en una instancia fija recortada a 32 KB.
   - Geist para leer.
@@ -58,7 +58,7 @@ La web es **un plano técnico**: una copia diazo, el papel lila-blanco con cuadr
   - Proyectos como láminas, con la vista real y las características como llamadas numeradas.
   - Experiencia como cuadro de revisiones (Rev. A, B, C).
   - Lista de materiales con todo el stack y dónde se ha usado.
-  - Foto como copia diazo.
+  - Foto como copia en lila, a juego con el trazo.
   - Contacto como hoja de solicitud.
   - Pie como el cajetín del plano.
 - **Sin efectos de plantilla:** sin degradados en el texto, brillos, cristal, marquees ni bordes que giran. El único movimiento propio es el trazado del plano, y con "reducir movimiento" se ve entero desde el principio.

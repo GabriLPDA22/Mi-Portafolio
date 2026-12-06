@@ -6,10 +6,10 @@
 @source "../scripts";
 
 /* ============================================================
-   DESIGN TOKENS — "PLANO TÉCNICO" (copia diazo)
-   Papel lila-blanco con cuadrícula de dibujo, todo el trazo en un único violeta diazo,
-   tinta violeta-negra para el texto y un rojo de revisión que solo aparece en el sello.
-   Contrastes sobre --paper: ink 15.8:1 · line 7.1:1 · red 4.8:1 · ink/65 ≥ 5:1.
+   DESIGN TOKENS — "PLANO TÉCNICO" (blueprint oscuro)
+   Papel violeta casi negro con cuadrícula de dibujo, todo el trazo en un único lila claro,
+   tinta casi blanca para el texto y un coral de revisión que solo aparece en el sello.
+   Contrastes sobre --paper: ink 15.7:1 · line 7.7:1 · coral 8.3:1 · ink/65 ≥ 6.7:1.
    Los nombres acid / ink / noir se mantienen (páginas legales, minijuego):
    acid = trazo violeta, ink = tinta, noir = papel.
    ============================================================ */
@@ -20,36 +20,36 @@
   --font-pixel: var(--font-tiny), ui-monospace, monospace;
   --font-code: var(--font-geist-mono), ui-monospace, monospace;
 
-  --color-paper: #f4f1fa;
-  --color-paper-2: #ebe6f5;
-  --color-sheet: #fbfaff;
-  --color-ink: #1a1430;
-  --color-line: #5430c8;
-  --color-line-soft: #8c74e0;
-  --color-red: #c23a2e;
+  --color-paper: #120d24;
+  --color-paper-2: #221a42;
+  --color-sheet: #1a1433;
+  --color-ink: #ece8f8;
+  --color-line: #a99af0;
+  --color-line-soft: #7d6ad8;
+  --color-red: #ff8a7a;
   /* Alias heredados */
-  --color-acid: #5430c8;
-  --color-acid-light: #5430c8;
-  --color-acid-dark: #43249f;
-  --color-volt: #5430c8;
-  --color-noir: #f4f1fa;
-  --color-mute: #6d687d;
+  --color-acid: #a99af0;
+  --color-acid-light: #a99af0;
+  --color-acid-dark: #c4b8f7;
+  --color-volt: #a99af0;
+  --color-noir: #120d24;
+  --color-mute: #a29eb3;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 :root {
-  --paper: #f4f1fa;
-  --ink: #1a1430;
-  --line: #5430c8;
-  --grid-minor: rgba(84, 48, 200, 0.06);
-  --grid-major: rgba(84, 48, 200, 0.13);
-  --rule: rgba(26, 20, 48, 0.14);
-  --rule-strong: rgba(26, 20, 48, 0.32);
+  --paper: #120d24;
+  --ink: #ece8f8;
+  --line: #a99af0;
+  --grid-minor: rgba(169, 154, 240, 0.07);
+  --grid-major: rgba(169, 154, 240, 0.15);
+  --rule: rgba(236, 232, 248, 0.14);
+  --rule-strong: rgba(236, 232, 248, 0.32);
   --header-height: 64px;
   --container-max: 1240px;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 /* ============================================================
@@ -108,16 +108,16 @@ body {
 }
 
 ::selection {
-  background-color: #5430c8;
-  color: #f4f1fa;
+  background-color: #a99af0;
+  color: #120d24;
 }
 :focus-visible {
-  outline: 2px solid #5430c8;
+  outline: 2px solid #a99af0;
   outline-offset: 3px;
 }
 input,
 textarea {
-  caret-color: #5430c8;
+  caret-color: #a99af0;
 }
 
 img,
@@ -209,7 +209,7 @@ dd {
   .lead {
     font-size: clamp(1rem, 2.4vw, 1.125rem);
     line-height: 1.6;
-    color: rgba(26, 20, 48, 0.86);
+    color: rgba(236, 232, 248, 0.86);
   }
   /* Compatibilidad: antes eran degradados; en el plano la tinta es plana */
   .text-metal {
@@ -271,7 +271,7 @@ dd {
     font-size: 11.5px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(26, 20, 48, 0.78);
+    color: rgba(236, 232, 248, 0.78);
   }
   .tb dd,
   .tb .v {
@@ -290,7 +290,7 @@ dd {
     font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(26, 20, 48, 0.72);
+    color: rgba(236, 232, 248, 0.72);
     background: var(--color-sheet);
   }
   .sheet-no > span {
@@ -332,7 +332,7 @@ dd {
     text-transform: uppercase;
     color: var(--color-red);
     transform: rotate(-3deg);
-    box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px rgba(194, 58, 46, 0.55);
+    box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px rgba(255, 138, 122, 0.55);
   }
 
   /* Botones: rectángulos de trazo, esquinas vivas */
@@ -388,7 +388,7 @@ dd {
     font-family: var(--font-mono);
     font-size: 11.5px;
     font-weight: 500;
-    color: rgba(26, 20, 48, 0.8);
+    color: rgba(236, 232, 248, 0.8);
     background: var(--color-sheet);
   }
 
@@ -396,7 +396,7 @@ dd {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
-    text-decoration-color: rgba(84, 48, 200, 0.45);
+    text-decoration-color: rgba(169, 154, 240, 0.45);
     transition: text-decoration-color 0.2s ease;
   }
   .link-u:hover {
@@ -414,7 +414,7 @@ dd {
     font-size: 11.5px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(26, 20, 48, 0.75);
+    color: rgba(236, 232, 248, 0.75);
     background: var(--color-sheet);
   }
   .card {
@@ -442,7 +442,7 @@ dd {
 
 /* Barra de scroll y elementos del navegador en el mismo trazo */
 html {
-  scrollbar-color: rgba(84, 48, 200, 0.55) var(--paper);
+  scrollbar-color: rgba(169, 154, 240, 0.55) var(--paper);
 }
 
 /* ============================================================
@@ -499,7 +499,7 @@ html {
    PÁGINAS LEGALES
    ============================================================ */
 .legal-prose a {
-  color: #5430c8;
+  color: #a99af0;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

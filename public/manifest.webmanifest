@@ -4,8 +4,8 @@
   "description": "Desarrollador full-stack con experiencia en .NET, Vue, Astro y React Native. Portfolio y trayectoria profesional.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f1fa",
-  "theme_color": "#f4f1fa",
+  "background_color": "#120d24",
+  "theme_color": "#120d24",
   "lang": "es",
   "icons": [
     { "src": "/icon.png?v=2", "sizes": "any", "type": "image/png", "purpose": "any" },

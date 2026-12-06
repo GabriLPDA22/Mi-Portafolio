@@ -1,13 +1,13 @@
 ---
 name: gabriel.codes
-description: "Plano técnico: the portfolio as an engineer's diazo drawing set, every sheet documenting something he built."
+description: "Plano técnico: the portfolio as an engineer's dark blueprint drawing set, every sheet documenting something he built."
 colors:
-  diazo-violet: "#5430c8"
-  diazo-violet-deep: "#43249f"
-  revision-red: "#c23a2e"
-  violet-black-ink: "#1a1430"
-  lilac-paper: "#f4f1fa"
-  sheet-white: "#fbfaff"
+  blueprint-lilac: "#a99af0"
+  blueprint-lilac-hover: "#c4b8f7"
+  revision-coral: "#ff8a7a"
+  blueprint-ink: "#ece8f8"
+  blueprint-night: "#120d24"
+  sheet-violet: "#1a1433"
 typography:
   display:
     fontFamily: "Archivo Condensed, Arial Narrow, sans-serif"
@@ -59,96 +59,96 @@ spacing:
   header: "64px"
 components:
   button-primary:
-    backgroundColor: "{colors.diazo-violet}"
-    textColor: "{colors.lilac-paper}"
+    backgroundColor: "{colors.blueprint-lilac}"
+    textColor: "{colors.blueprint-night}"
     typography: "{typography.button}"
     rounded: "{rounded.none}"
     padding: "0.7rem 1.1rem"
     height: "48px"
   button-primary-hover:
-    backgroundColor: "{colors.diazo-violet-deep}"
+    backgroundColor: "{colors.blueprint-lilac-hover}"
   button-ghost:
-    backgroundColor: "{colors.sheet-white}"
-    textColor: "{colors.violet-black-ink}"
+    backgroundColor: "{colors.sheet-violet}"
+    textColor: "{colors.blueprint-ink}"
     typography: "{typography.button}"
     rounded: "{rounded.none}"
     padding: "0.7rem 1.1rem"
     height: "48px"
   button-ghost-hover:
-    backgroundColor: "{colors.violet-black-ink}"
-    textColor: "{colors.lilac-paper}"
+    backgroundColor: "{colors.blueprint-ink}"
+    textColor: "{colors.blueprint-night}"
   chip:
-    backgroundColor: "{colors.sheet-white}"
-    textColor: "{colors.violet-black-ink}"
+    backgroundColor: "{colors.sheet-violet}"
+    textColor: "{colors.blueprint-ink}"
     typography: "{typography.label}"
     rounded: "{rounded.none}"
     padding: "0.2rem 0.5rem"
   sheet:
-    backgroundColor: "{colors.sheet-white}"
+    backgroundColor: "{colors.sheet-violet}"
     rounded: "{rounded.none}"
     padding: "24px"
   callout:
-    backgroundColor: "{colors.sheet-white}"
-    textColor: "{colors.diazo-violet}"
+    backgroundColor: "{colors.sheet-violet}"
+    textColor: "{colors.blueprint-lilac}"
     rounded: "{rounded.full}"
     size: "24px"
   stamp:
-    textColor: "{colors.revision-red}"
+    textColor: "{colors.revision-coral}"
     typography: "{typography.button}"
     rounded: "{rounded.none}"
     padding: "0.3rem 0.7rem"
   field:
     backgroundColor: "transparent"
-    textColor: "{colors.violet-black-ink}"
+    textColor: "{colors.blueprint-ink}"
     rounded: "{rounded.none}"
     padding: "0.55rem 0.1rem 0.6rem"
   nav-link-active:
-    backgroundColor: "{colors.violet-black-ink}"
-    textColor: "{colors.lilac-paper}"
+    backgroundColor: "{colors.blueprint-ink}"
+    textColor: "{colors.blueprint-night}"
 ---
 
 # Design System: gabriel.codes
 
 ## Overview
 
-**Creative North Star: "The Diazo Drawing Set"**
+**Creative North Star: "The Blueprint Drawing Set"**
 
-The site is a bound set of engineering drawings printed by the diazo (whiteprint) process: lilac-white paper ruled with a violet measuring grid, every line, frame, dimension and callout in one diazo violet, text in a deep violet-black ink, and a single red-ink revision stamp. Each home-page section is a numbered sheet (01 / 06 to 06 / 06) and opens like one: a ruled cut line, a lettered title, and a small title-block cell carrying the sheet name and number. The work is drawn, not decorated: the hero figure is the real architecture of a shipped product, plotted as line work.
+The site is a bound set of engineering drawings printed as a classic dark blueprint: near-black violet paper ruled with a lilac measuring grid, every line, frame, dimension and callout in one blueprint lilac, text in a deep near-white ink, and a single coral-ink revision stamp. Each home-page section is a numbered sheet (01 / 06 to 06 / 06) and opens like one: a ruled cut line, a lettered title, and a small title-block cell carrying the sheet name and number. The work is drawn, not decorated: the hero figure is the real architecture of a shipped product, plotted as line work.
 
-Density is that of a drawing, not of a marketing page: hairline frames, tabular data cells, mono annotations at small size, and generous paper between sheets. Personality comes from the drawing conventions themselves (crop marks, numbered callouts, revision letters, dimension lines, a symmetry-axis view box), never from effects. The system replaced a dark "violet glow" theme and rejects everything that theme carried: dark-SaaS surfaces, glow, gradient text, rounded bento cards.
+Density is that of a drawing, not of a marketing page: hairline frames, tabular data cells, mono annotations at small size, and generous paper between sheets. Personality comes from the drawing conventions themselves (crop marks, numbered callouts, revision letters, dimension lines, a symmetry-axis view box), never from effects. The system replaced a dark "violet glow" theme and rejects everything that theme carried: glow, gradient text, glass, rounded bento cards. The paper is dark because a blueprint is, not because SaaS pages are.
 
 Motion is one owned gesture: line work plots itself once, like a pen plotter; everything else is simply there, visible from the first paint. Reduced motion shows the finished drawing immediately.
 
 **Key Characteristics:**
-- Light only: lilac paper with a two-level CSS drawing grid (16px minor, 80px major); no dark mode.
-- One stroke colour (diazo violet) for all line work, links, active marks and primary actions.
+- Dark only: near-black violet paper with a two-level CSS drawing grid (16px minor, 80px major); no light mode (the owner rejected the light version).
+- One stroke colour (blueprint lilac) for all line work, links, active marks and primary actions.
 - Square corners everywhere; the only circles are callout numbers and connection dots.
 - Condensed engineering capitals for titles, Geist for reading, Geist Mono for annotations and data.
 - Flat paper: depth is drawn with frames and crop marks, not shadows.
-- Red appears only as the revision stamp and error ink.
+- Coral appears only as the revision stamp and error ink.
 
 ## Colors
 
-A monochrome diazo print: one violet for line work, one violet-black for ink, two near-white papers, and a single red reserved for the stamp.
+A monochrome blueprint print: one lilac for line work, one near-white for ink, two near-black violet papers, and a single coral reserved for the stamp.
 
 ### Primary
-- **Diazo Violet** (`diazo-violet`): the stroke of the whole drawing. Figure lines, dimension dots, callout circles, sheet numbers in the nav, link underlines (at 45% alpha), the reading-progress rule under the header, focus outlines, text selection, scrollbar thumb, and the fill of primary buttons and the App Store terminal box in the hero figure. It is also the brand hue required by PRODUCT.md. Contrast on lilac paper is 7.1:1, so it is safe for small mono text.
-- **Deep Diazo Violet** (`diazo-violet-deep`): hover state of primary buttons only.
+- **Blueprint Lilac** (`blueprint-lilac`): the stroke of the whole drawing. Figure lines, dimension dots, callout circles, sheet numbers in the nav, link underlines (at 45% alpha), the reading-progress rule under the header, focus outlines, text selection, scrollbar thumb, and the fill of primary buttons and the App Store terminal box in the hero figure. It is also the brand hue required by PRODUCT.md. Contrast on the paper is 7.7:1, so it is safe for small mono text.
+- **Deep Blueprint Lilac** (`blueprint-lilac-hover`): hover state of primary buttons only.
 
 ### Tertiary
-- **Revision Red** (`revision-red`): the red-ink stamp (AVAILABLE in the hero, RECEIVED on form success), invalid-field underlines and the form error box (2px border, red at 6% fill). 4.8:1 on paper.
+- **Revision Coral** (`revision-coral`): the coral-ink stamp (AVAILABLE in the hero, RECEIVED on form success), invalid-field underlines and the form error box (2px border, coral at 6% fill). 8.3:1 on paper.
 
 ### Neutral
-- **Violet-Black Ink** (`violet-black-ink`): all text and the ghost button outline, at full strength for titles and values, stepped down by alpha for reading tiers: 86% lead, 85/80% body, 75% secondary, 78% labels and inactive nav. Never below 65% for anything a reader must read (65% holds 5:1). Also the active-sheet fill in the desktop nav and the mobile menu button.
-- **Lilac Paper** (`lilac-paper`): the page background beneath the grid, the header bar (at 94% opacity), the mobile menu, and the text colour on violet/ink fills.
-- **Sheet White** (`sheet-white`): the surface of every framed sheet, title-block cell, chip, ghost button and figure box; one step brighter than the paper so a sheet reads as laid on top of it.
+- **Blueprint Ink** (`blueprint-ink`): all text and the ghost button outline, at full strength for titles and values, stepped down by alpha for reading tiers: 86% lead, 85/80% body, 75% secondary, 78% labels and inactive nav. Never below 65% for anything a reader must read (65% holds 5:1). Also the active-sheet fill in the desktop nav and the mobile menu button.
+- **Blueprint Night** (`blueprint-night`): the page background beneath the grid, the header bar (at 94% opacity), the mobile menu, and the text colour on violet/ink fills.
+- **Sheet Violet** (`sheet-violet`): the surface of every framed sheet, title-block cell, chip, ghost button and figure box; one step brighter than the paper so a sheet reads as laid on top of it.
 - **Rules** (ink at 14% and 32% alpha, defined as `--rule` and `--rule-strong`): hairline separators and sheet frames. Within sheets, internal dividers use ink at 20 to 30%.
-- **Grid** (diazo violet at 6% minor and 13% major): the drawing grid on the body; project view boxes use a denser 24px grid at 12%.
+- **Grid** (blueprint lilac at 6% minor and 13% major): the drawing grid on the body; project view boxes use a denser 24px grid at 12%.
 
 ### Named Rules
-**The One Stroke Rule.** All line work, in every figure, frame accent, callout and active mark, is Diazo Violet. A second stroke hue does not exist in this world.
+**The One Stroke Rule.** All line work, in every figure, frame accent, callout and active mark, is Blueprint Lilac. A second stroke hue does not exist in this world.
 
-**The Red Ink Rule.** Revision Red is the stamp and the error, nothing else. It never decorates, never fills a button, never colours a heading.
+**The Coral Ink Rule.** Revision Coral is the stamp and the error, nothing else. It never decorates, never fills a button, never colours a heading.
 
 **The Flat Ink Rule.** Text colour is flat ink or flat violet. No gradients on text, ever (the legacy `.text-metal` and `.text-gold` helpers are flattened to ink and violet for this reason).
 
@@ -218,17 +218,17 @@ The one rounded shape is content, not system: the ARCH app icon keeps its own iO
 ### Buttons
 Rectangles of line, lettered like a title block; confident and plain.
 - **Shape:** square (0 radius), 1.5px border, min height 48px (40 to 44px compact variants in the header and contact card).
-- **Primary (volt):** Diazo Violet fill and border, lilac-paper text, Archivo 700 16px uppercase, 0.7rem by 1.1rem padding, 12px gap to a trailing 16px arrow icon. Used for the CV download, contact CTA, App Store link and form submit.
-- **Ghost:** sheet-white fill, ink border and text. Hover inverts to an ink fill with paper text.
+- **Primary (volt):** Blueprint Lilac fill and border, blueprint-night text, Archivo 700 16px uppercase, 0.7rem by 1.1rem padding, 12px gap to a trailing 16px arrow icon. Used for the CV download, contact CTA, App Store link and form submit.
+- **Ghost:** sheet-violet fill, ink border and text. Hover inverts to an ink fill with paper text.
 - **Hover / Focus:** colour transitions 0.25s ease; the trailing icon nudges 2px up and right on a 0.4s expo-out curve. Focus is the global 2px violet outline offset 3px.
 - On phones, full-width buttons justify label and icon to opposite ends.
 
 ### Chips
-- **Style:** sheet-white, 1px rule-strong border, Geist Mono 500 11.5px in ink 80%, 0.2rem by 0.5rem padding, square. Technology lists only; never interactive.
+- **Style:** sheet-violet, 1px rule-strong border, Geist Mono 500 11.5px in ink 80%, 0.2rem by 0.5rem padding, square. Technology lists only; never interactive.
 
 ### Sheets / Containers
 - **Corner Style:** square.
-- **Background:** sheet white on the gridded paper.
+- **Background:** sheet violet on the gridded paper.
 - **Shadow Strategy:** none (see Elevation & Depth).
 - **Border:** 1px rule-strong frame, plus crop marks on primary sheets.
 - **Internal Padding:** 24 / 32 / 40px by breakpoint; data strips and title blocks run edge to edge inside the frame.
@@ -238,12 +238,12 @@ A ruled grid of cells, each a mono uppercase key (11.5px, 0.08em, ink 78%) over 
 
 ### Callouts and Stamp
 - **Callout:** numbered violet circle for project features and the about highlights.
-- **Stamp:** Revision Red 2px frame with an inset double rule, Archivo 750 15px uppercase at 0.06em, rotated -3deg. Exactly one per view: AVAILABLE in the hero, RECEIVED after a sent form.
+- **Stamp:** Revision Coral 2px frame with an inset double rule, Archivo 750 15px uppercase at 0.06em, rotated -3deg. Exactly one per view: AVAILABLE in the hero, RECEIVED after a sent form.
 
 ### Inputs / Fields
 - **Style:** lines of a technical form, not boxes: no fill, square, a 1.5px ink baseline at 55% alpha, 16px Geist text. The textarea is fully framed and ruled with faint violet lines that track each text line.
-- **Focus:** baseline turns Diazo Violet with a 5% violet wash, plus the 2px violet focus-visible outline.
-- **Error:** `:user-invalid` turns the baseline Revision Red; the form error is a red 2px box with a 6% red wash and an alert icon. Labels are mono uppercase above each field.
+- **Focus:** baseline turns Blueprint Lilac with a 5% violet wash, plus the 2px violet focus-visible outline.
+- **Error:** `:user-invalid` turns the baseline Revision Coral; the form error is a coral 2px box with a 6% coral wash and an alert icon. Labels are mono uppercase above each field.
 
 ### Navigation
 - **Desktop:** a row of ruled cells in the header, each a 10.5px mono violet sheet number and a 15px Archivo 700 uppercase label in ink 78%. Hover adds a 6% violet wash; the sheet in view is marked active with an ink fill, paper text and a pale violet number.
@@ -251,7 +251,7 @@ A ruled grid of cells, each a mono uppercase key (11.5px, 0.08em, ink 78%) over 
 - **Mobile:** a 44px ink square menu button with a two-line burger that crosses; the menu is a full-screen gridded paper "sheet index" that wipes down by clip-path (0.6s), with large condensed links ruled off and staggered in at 50ms.
 
 ### Architecture Figure (signature)
-The hero's Fig. 1: the real ARCH system drawn as inline SVG line work inside a cropped sheet. Nodes are square boxes (ink 1.25px stroke on sheet white; main path in 2.25px violet; the release endpoint filled violet), titled in Archivo 17px caps with mono 11px subtitles; edges are 1.5px violet with mono protocol labels and 3px junction dots; WebSocket is dashed. A dimension line spans "From the API to the App Store". Two layouts: horizontal from 768px, vertical chain with a service bus on phones. On load the edges and boxes plot themselves once (stroke-dashoffset, 1.6s quart-out, 0.12s stagger) and labels fade in after.
+The hero's Fig. 1: the real ARCH system drawn as inline SVG line work inside a cropped sheet. Nodes are square boxes (ink 1.25px stroke on sheet violet; main path in 2.25px violet; the release endpoint filled violet), titled in Archivo 17px caps with mono 11px subtitles; edges are 1.5px violet with mono protocol labels and 3px junction dots; WebSocket is dashed. A dimension line spans "From the API to the App Store". Two layouts: horizontal from 768px, vertical chain with a service bus on phones. On load the edges and boxes plot themselves once (stroke-dashoffset, 1.6s quart-out, 0.12s stagger) and labels fade in after.
 
 ### Project Sheet (signature)
 A cropped sheet per project: a mono data strip on top (number 02.n in violet, type, a violet square status mark), then a view box (denser grid with dash-dot centre axes, real product image) beside the text column (display title, subtitle, role and challenge title block, numbered callout features, chips, one action button).
@@ -259,17 +259,17 @@ A cropped sheet per project: a mono data strip on top (number 02.n in violet, ty
 ## Do's and Don'ts
 
 ### Do:
-- **Do** draw every new figure, diagram or illustration as Diazo Violet line work on sheet white, with mono labels and square nodes.
+- **Do** draw every new figure, diagram or illustration as Blueprint Lilac line work on sheet violet, with mono labels and square nodes.
 - **Do** open every new section with the section head: ink cut line, headline, closing row with the sheet-number cell; update the sheet total.
-- **Do** frame grouped content as a sheet (1px rule-strong, sheet white) and give primary sheets crop marks.
+- **Do** frame grouped content as a sheet (1px rule-strong, sheet violet) and give primary sheets crop marks.
 - **Do** put data in title-block cells (mono key over Geist value) rather than in prose or pills.
 - **Do** keep anything a reader must read at ink 65% or stronger (it holds 5:1 on paper), and touch targets at 44px minimum on phones.
 - **Do** honour `prefers-reduced-motion`: drawings appear complete and the menu wipe is removed.
 
 ### Don't:
 - **Don't** round corners on sheets, buttons, chips or fields; the only circles are callouts and connection dots.
-- **Don't** use glow, blur, gradient text, dark surfaces or coloured shadows; this world replaced that theme on purpose.
-- **Don't** use Revision Red for anything but the stamp and errors, and never show more than one stamp per view.
-- **Don't** introduce a second accent hue; status, emphasis and selection all use Diazo Violet or ink.
+- **Don't** use glow, blur, gradient text, glass or coloured shadows; this world replaced the old glow theme on purpose. The dark paper is a blueprint, not a SaaS surface.
+- **Don't** use Revision Coral for anything but the stamp and errors, and never show more than one stamp per view.
+- **Don't** introduce a second accent hue; status, emphasis and selection all use Blueprint Lilac or ink.
 - **Don't** place mono labels above titles as kickers or eyebrows; annotations sit beside or below what they describe.
 - **Don't** add a second signature motion; the plotter draw is the only owned gesture.

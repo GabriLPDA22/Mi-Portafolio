@@ -200,10 +200,10 @@ const projects = t.projects.items.map((item, i) => ({
 <style>
   /* Vista: papel con la cuadrícula más marcada y un eje de centro, como un plano de detalle */
   .view {
-    background-color: #f7f5fc;
+    background-color: #160f2c;
     background-image:
-      linear-gradient(rgba(84, 48, 200, 0.12) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(84, 48, 200, 0.12) 1px, transparent 1px);
+      linear-gradient(rgba(169, 154, 240, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(169, 154, 240, 0.12) 1px, transparent 1px);
     background-size: 24px 24px;
     background-position: center;
   }
@@ -211,7 +211,7 @@ const projects = t.projects.items.map((item, i) => ({
   .view::after {
     content: '';
     position: absolute;
-    background: rgba(84, 48, 200, 0.45);
+    background: rgba(169, 154, 240, 0.45);
   }
   /* Ejes (línea de trazo y punto, como los ejes de simetría) */
   .view::before {
@@ -219,13 +219,13 @@ const projects = t.projects.items.map((item, i) => ({
     top: 1.25rem;
     bottom: 1.25rem;
     width: 1px;
-    background: repeating-linear-gradient(to bottom, rgba(84, 48, 200, 0.5) 0 14px, transparent 14px 18px, rgba(84, 48, 200, 0.5) 18px 20px, transparent 20px 24px);
+    background: repeating-linear-gradient(to bottom, rgba(169, 154, 240, 0.5) 0 14px, transparent 14px 18px, rgba(169, 154, 240, 0.5) 18px 20px, transparent 20px 24px);
   }
   .view::after {
     top: 50%;
     left: 1.25rem;
     right: 1.25rem;
     height: 1px;
-    background: repeating-linear-gradient(to right, rgba(84, 48, 200, 0.5) 0 14px, transparent 14px 18px, rgba(84, 48, 200, 0.5) 18px 20px, transparent 20px 24px);
+    background: repeating-linear-gradient(to right, rgba(169, 154, 240, 0.5) 0 14px, transparent 14px 18px, rgba(169, 154, 240, 0.5) 18px 20px, transparent 20px 24px);
   }
 </style>
