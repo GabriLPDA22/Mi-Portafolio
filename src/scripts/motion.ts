@@ -1,19 +1,17 @@
 /**
  * Movimiento de la web. Todo es mejora progresiva: sin JS (o con "reducir movimiento") el
- * contenido está visible y el scroll es el nativo.
- * - Lenis: scroll suave con inercia (solo con ratón/trackpad; en táctil manda el scroll nativo).
- * - Revelado de bloques y titulares al entrar en pantalla (IntersectionObserver).
- * - Contadores, foco de luz bajo el cursor, cabecera que se esconde al bajar,
- *   raíl de la experiencia y tarjetas de proyectos que se apilan.
+ * contenido está visible.
+ * - Scroll nativo (sin librerías de inercia: responde al instante a la rueda y al táctil).
+ *   Los saltos a secciones son suaves con scroll-behavior del propio navegador.
+ * - Trazado del plano (IntersectionObserver añade .is-in a [data-plot]).
+ * - Cabecera que se esconde al bajar.
  * Las lecturas de layout se agrupan en un único frame por scroll (sin reflows forzados).
  */
-import type Lenis from 'lenis';
 import { decodeEmail } from './email';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-// El margen de la cabecera lo pone el CSS (scroll-padding-top en <html>), que Lenis también respeta
+// El margen de la cabecera lo pone el CSS (scroll-padding-top en <html>)
 
-let lenis: Lenis | null = null;
 const scrollCallbacks: Array<() => void> = [];
 let scheduled = false;
 const onScroll = () => {
@@ -25,40 +23,18 @@ const onScroll = () => {
   });
 };
 
-/** Scroll suave a un destino (usa Lenis si está activo). */
+/** Scroll suave a un destino (nativo; instantáneo con "reducir movimiento"). */
 export function scrollToTarget(target: HTMLElement | number) {
-  if (lenis) {
-    lenis.start();
-    lenis.scrollTo(target, { duration: 1.4 });
-  } else if (typeof target === 'number') {
-    window.scrollTo({ top: target, behavior: reduced() ? 'auto' : 'smooth' });
-  } else {
-    target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
-  }
+  const behavior: ScrollBehavior = reduced() ? 'auto' : 'smooth';
+  if (typeof target === 'number') window.scrollTo({ top: target, behavior });
+  else target.scrollIntoView({ behavior });
 }
 
 /* ------------------------------------------------------------------ */
-/* Scroll suave                                                        */
+/* Scroll: un único listener pasivo que reparte el trabajo por frame   */
 /* ------------------------------------------------------------------ */
-export async function initSmoothScroll() {
+export function initSmoothScroll() {
   window.addEventListener('scroll', onScroll, { passive: true });
-
-  // En dispositivos táctiles el scroll nativo ya es suave: no se carga Lenis
-  if (reduced() || window.matchMedia('(pointer: coarse)').matches) return;
-  const { default: LenisClass } = await import('lenis');
-  lenis = new LenisClass({ autoRaf: true, lerp: 0.1, wheelMultiplier: 1 });
-  (window as unknown as { lenis?: Lenis }).lenis = lenis;
-
-  // El menú móvil y el minijuego bloquean el scroll del documento
-  new MutationObserver(() => {
-    const locked = document.documentElement.style.overflow === 'hidden' || !!document.querySelector('.arcade');
-    if (locked) lenis?.stop();
-    else lenis?.start();
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['style'], subtree: false });
-  new MutationObserver(() => {
-    if (document.querySelector('.arcade')) lenis?.stop();
-    else lenis?.start();
-  }).observe(document.body, { childList: true });
 }
 
 /* Enlaces a secciones de la misma página: scroll suave y URL actualizada */

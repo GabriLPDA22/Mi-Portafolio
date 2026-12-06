@@ -21,7 +21,7 @@ try {
 const idle = (fn: () => void) =>
   'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200);
 idle(() => {
-  void initSmoothScroll();
+  initSmoothScroll();
   initScrollToTop();
   initContactForm();
   initHeaderAutoHide();

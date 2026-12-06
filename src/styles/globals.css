@@ -68,20 +68,13 @@ html {
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
 }
-html:not(.lenis) {
+html {
   scroll-behavior: smooth;
 }
 @media (prefers-reduced-motion: reduce) {
-  html:not(.lenis) {
+  html {
     scroll-behavior: auto;
   }
-}
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-stopped {
-  overflow: clip;
 }
 
 /* Papel con cuadrícula de dibujo: menor cada 16 px, mayor cada 80 px (todo CSS, 0 imágenes) */

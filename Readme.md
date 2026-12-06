@@ -77,7 +77,7 @@ Lighthouse móvil da **100 / 100 / 100 / 100** en español y en inglés, con **C
 | **CSS inline** en cada página | No hay petición bloqueante antes del primer pintado |
 | **Fuentes locales con `preload`** y subset latino | Sin saltos de tipografía ni DNS de terceros |
 | **Imágenes AVIF/WebP responsive** generadas en el build | Cada pantalla descarga solo el tamaño que necesita |
-| **Lenis cargado bajo demanda**, solo con ratón o trackpad | El scroll suave no cuesta nada en móvil, donde no aporta |
+| **Scroll nativo**, sin librerías de inercia | Responde al instante a la rueda, al trackpad y al táctil, y no carga JS extra |
 | **Inicialización en `requestIdleCallback`** de lo que no es crítico | El hilo principal queda libre para la primera interacción |
 | **`content-visibility: auto`** en secciones bajo el pliegue | El navegador no maqueta lo que aún no se ve |
 | **Lecturas del DOM agrupadas en un único `requestAnimationFrame`** | Sin *forced reflows* al hacer scroll |
