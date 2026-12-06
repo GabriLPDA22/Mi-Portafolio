@@ -6,7 +6,7 @@
  * claro en el HTML (ver src/lib/email.ts).
  */
 import Icon from './Icon.astro';
-import Split from './ui/Split.astro';
+import SectionHead from './ui/SectionHead.astro';
 import Email from './ui/Email.astro';
 import { SOCIALS } from '@/data/socials';
 import { CONTACT_ENDPOINT, CONTACT_PROJECTS, TURNSTILE_SITE_KEY } from '@/data/contact';
@@ -43,67 +43,64 @@ const msg = es
       links: 'Your message has too many links. Remove some and send it again.',
       invalid: 'Check your details: a name, a valid email and a message of at least 10 characters.',
     };
-const label = 'mb-2 block text-[13px] font-medium text-ink/70';
+const label = 'note mb-1 block text-ink/80';
 ---
 
-<section id="contacto" class="section !pb-10">
+<section id="contacto" class="section !pb-12" aria-labelledby="contacto-title">
   <div class="container-main">
-    <div class="contact-card relative isolate overflow-hidden rounded-[2rem] px-5 py-14 sm:rounded-[2.5rem] sm:px-10 sm:py-20 lg:px-16" data-reveal="scale">
-      <div aria-hidden="true" class="contact-glow"></div>
+    <SectionHead id="contacto-title" sheet={6} label={es ? 'Contacto' : 'Contact'} title={t.contact.headline} lead={getPro(locale).contact.lead} />
 
-      <div class="flex flex-col items-center text-center">
-        <p class="badge">{es ? 'Contacto' : 'Contact'}</p>
-        <Split as="h2" text={t.contact.headline} class="display mt-6 text-[clamp(3.2rem,13vw,8rem)]" wordClass="text-metal" />
-        <p class="lead mx-auto mt-5 max-w-xl">{getPro(locale).contact.lead}</p>
-        <ul class="mt-7 flex flex-wrap justify-center gap-2">
-          {
-            badges.map((b) => (
-              <li class="chip !gap-2 !px-3.5 !py-1.5 !text-[13px]">
-                <Icon name={b.icon} class="h-3.5 w-3.5 text-acid" />
-                {b.text}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <div class="mt-14 grid gap-4 text-left lg:mt-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-6">
+    <div class="mt-12 grid gap-8 sm:mt-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
         <!-- Contacto directo -->
-        <div class="flex flex-col gap-4">
-          <div class="card p-6">
-            <p class="text-[13px] text-ink/50">{f.directEmail}</p>
+        <div class="flex flex-col gap-6">
+          <div class="sheet crop p-5 sm:p-6" data-reveal>
+            <p class="note text-ink/80">{f.directEmail}</p>
             <Email
               event="email"
               fallback={es ? 'Ver email' : 'Show email'}
               href="#contacto-form"
-              class="mt-2 block break-all text-[clamp(1.1rem,3.6vw,1.35rem)] font-semibold tracking-tight text-ink hover:text-acid"
+              class="mt-2 block break-all text-[clamp(1.1rem,3.6vw,1.35rem)] font-semibold tracking-tight text-ink hover:text-line"
             />
             <div class="mt-5 flex gap-2">
-              <Email label="Email" event="email" href="#contacto-form" class="btn btn-volt flex-1 !min-h-11 !py-2 !text-[14px]">
+              <Email label="Email" event="email" href="#contacto-form" class="btn btn-volt flex-1 !min-h-11 !py-2 !text-[15px]">
                 <Icon name="Mail" class="h-4 w-4" />
               </Email>
               <button
                 type="button"
                 data-copy-email={EMAIL_ENCODED}
                 data-copied={es ? '¡Copiado!' : 'Copied!'}
-                class="btn btn-ghost flex-1 !min-h-11 !px-4 !py-2 !text-[14px]"
+                class="btn btn-ghost flex-1 !min-h-11 !px-4 !py-2 !text-[15px]"
               >
                 <Icon name="Copy" class="h-4 w-4" />
                 <span data-copy-label>{es ? 'Copiar' : 'Copy'}</span>
               </button>
             </div>
           </div>
-          <div class="card flex flex-col p-2">
+
+          <ul class="tb" data-reveal>
             {
-              SOCIALS.map((s) => (
-                <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="group flex items-center gap-3.5 rounded-2xl px-4 py-3.5 transition-colors hover:bg-white/[0.03]">
-                  <Icon name={s.icon} class="h-5 w-5 text-ink/50 group-hover:text-acid" strokeWidth={1.7} />
-                  <span class="flex-1 text-[15px] font-medium text-ink">{s.label}</span>
-                  <Icon name="ArrowUpRight" class="h-4 w-4 text-ink/35 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-acid" />
-                </a>
+              badges.map((b) => (
+                <li class="flex items-center gap-3 bg-sheet">
+                  <Icon name={b.icon} class="h-4 w-4 shrink-0 text-line" />
+                  <span class="text-[15px] font-semibold text-ink">{b.text}</span>
+                </li>
               ))
             }
-          </div>
+          </ul>
+
+          <ul class="sheet" data-reveal>
+            {
+              SOCIALS.map((s) => (
+                <li class="border-b border-ink/20 last:border-b-0">
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="group flex min-h-[3.25rem] items-center gap-3.5 px-4 py-3 transition-colors hover:bg-line/[0.06]">
+                    <Icon name={s.icon} class="h-5 w-5 text-line" strokeWidth={1.7} />
+                    <span class="flex-1 text-[15px] font-semibold text-ink">{s.label}</span>
+                    <Icon name="ArrowUpRight" class="h-4 w-4 text-ink/70 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
         </div>
 
         <!-- Formulario -->
@@ -118,21 +115,20 @@ const label = 'mb-2 block text-[13px] font-medium text-ink/70';
           data-msg-rate={msg.rate}
           data-msg-links={msg.links}
           data-msg-invalid={msg.invalid}
-          class="card relative scroll-mt-28 p-6 sm:p-8"
+          class="sheet crop relative scroll-mt-24 p-5 sm:p-8"
         >
           <div data-contact-success hidden class="flex flex-col items-center py-14 text-center" role="status">
-            <span class="grid h-14 w-14 place-items-center rounded-full bg-acid/10 text-acid shadow-[0_0_40px_-6px_rgba(139, 92, 246,.6)]">
-              <Icon name="Check" class="h-6 w-6" strokeWidth={2.6} />
-            </span>
-            <h3 class="mt-6 text-2xl font-semibold tracking-tight text-ink">{f.success.title}</h3>
-            <p class="mt-2 text-[15px] text-ink/60">{f.success.message}</p>
+            <span class="stamp !rotate-[-4deg] !text-[20px]">{es ? 'Recibido' : 'Received'}</span>
+            <h3 class="h3 mt-7 text-[2rem]">{f.success.title}</h3>
+            <p class="mt-2 text-[15px] text-ink/75">{f.success.message}</p>
             <button type="button" data-contact-again class="btn btn-ghost mt-8">{f.success.again}</button>
           </div>
 
           <form action={CONTACT_ENDPOINT} method="POST" class="flex flex-col gap-5">
-            <div>
-              <h3 class="text-xl font-semibold tracking-tight text-ink">{f.title}</h3>
-              <p class="mt-1 text-[14px] text-ink/55">{f.description}</p>
+            <div class="border-b border-ink/30 pb-4">
+              <p class="note text-line">{es ? 'Solicitud' : 'Request'} 6.1</p>
+              <h3 class="h3 mt-1.5 text-[2rem]">{f.title}</h3>
+              <p class="mt-1.5 text-[15px] text-ink/75">{f.description}</p>
             </div>
             <div class="grid gap-5 sm:grid-cols-2">
               <div>
@@ -151,13 +147,13 @@ const label = 'mb-2 block text-[13px] font-medium text-ink/70';
                   <option value="">{f.projectOptions.select}</option>
                   {options.map((o) => <option value={o}>{f.projectOptions[o]}</option>)}
                 </select>
-                <Icon name="ChevronDown" class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/50" />
+                <Icon name="ChevronDown" class="pointer-events-none absolute right-1 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/70" />
               </div>
             </div>
             <div>
               <label for="message" class={label}>{f.message}</label>
               <textarea id="message" name="message" required minlength="10" maxlength="5000" rows="5" aria-describedby="message-hint" class="field resize-none" placeholder={f.messagePlaceholder}></textarea>
-              <p id="message-hint" class="mt-1.5 text-[12.5px] text-ink/50">{es ? 'Mínimo 10 caracteres.' : 'At least 10 characters.'}</p>
+              <p id="message-hint" class="note mt-2 text-ink/80">{es ? 'Mínimo 10 caracteres.' : 'At least 10 characters.'}</p>
             </div>
 
             <!-- Trampa para bots (honeypot): una persona no la ve ni la rellena; si llega con texto, se descarta -->
@@ -169,12 +165,12 @@ const label = 'mb-2 block text-[13px] font-medium text-ink/70';
             <!-- Cloudflare Turnstile: se carga al tocar el formulario y solo se ve si pide interacción -->
             <div data-turnstile class="empty:hidden"></div>
             <noscript>
-              <p class="text-[13px] text-ink/60">
+              <p class="text-[14px] text-ink/75">
                 {es ? 'El formulario necesita JavaScript. También puedes escribirme por LinkedIn.' : 'The form needs JavaScript. You can also reach me on LinkedIn.'}
               </p>
             </noscript>
 
-            <div data-contact-error hidden role="alert" class="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px] text-red-300">
+            <div data-contact-error hidden role="alert" class="flex items-center gap-2 border-2 border-red bg-red/[0.06] px-4 py-3 text-[14px] font-medium text-red">
               <Icon name="AlertCircle" class="h-4 w-4 flex-shrink-0" />
               <span data-error-text></span>
             </div>
@@ -189,32 +185,11 @@ const label = 'mb-2 block text-[13px] font-medium text-ink/70';
             </button>
           </form>
         </div>
-      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .contact-card {
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background:
-      radial-gradient(60% 40% at 50% 0%, rgba(139, 92, 246, 0.1), transparent 70%),
-      linear-gradient(180deg, #0f0f12, #0a0a0c);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 40px 120px -60px rgba(0, 0, 0, 0.9);
-  }
-  .contact-glow {
-    position: absolute;
-    left: 50%;
-    top: -12rem;
-    z-index: -1;
-    width: 40rem;
-    height: 24rem;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(139, 92, 246, 0.22), transparent);
-  }
   .hp {
     position: absolute;
     left: -10000px;
@@ -222,34 +197,39 @@ const label = 'mb-2 block text-[13px] font-medium text-ink/70';
     height: 1px;
     overflow: hidden;
   }
+  /* Campos como líneas de un formulario técnico: sin caja, una línea base de tinta */
   .field {
     width: 100%;
-    border-radius: 0.9rem;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    background: rgba(255, 255, 255, 0.025);
-    padding: 0.85rem 1rem;
+    border: 0;
+    border-bottom: 1.5px solid rgba(26, 20, 48, 0.55);
+    border-radius: 0;
+    background: transparent;
+    padding: 0.55rem 0.1rem 0.6rem;
     font-size: 16px;
-    color: #ededf2;
-    caret-color: #a78bfa;
+    color: var(--ink);
     outline: none;
     transition:
-      border-color 0.3s ease,
-      box-shadow 0.3s ease,
-      background-color 0.3s ease;
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  textarea.field {
+    border: 1.5px solid rgba(26, 20, 48, 0.55);
+    padding: 0.7rem 0.8rem;
+    background-image: repeating-linear-gradient(transparent 0 1.85rem, rgba(84, 48, 200, 0.1) 1.85rem calc(1.85rem + 1px));
+    line-height: 1.85rem;
   }
   .field::placeholder {
-    /* ≥4.5:1 sobre el fondo del campo (WCAG 1.4.3) */
-    color: rgba(237, 237, 242, 0.5);
+    color: rgba(26, 20, 48, 0.68);
   }
   .field:user-invalid {
-    border-color: rgba(248, 113, 113, 0.6);
+    border-color: #c23a2e;
   }
   .field:focus {
-    border-color: rgba(139, 92, 246, 0.6);
-    background: rgba(139, 92, 246, 0.03);
-    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+    border-color: var(--line);
+    background-color: rgba(84, 48, 200, 0.05);
   }
-  .field option {
-    background: #16161b;
+  .field:focus-visible {
+    outline: 2px solid var(--line);
+    outline-offset: 2px;
   }
 </style>

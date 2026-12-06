@@ -1,16 +1,17 @@
 ---
 /**
- * Proyectos como tarjetas que se apilan al hacer scroll (sticky en escritorio; motion.ts encoge
- * y oscurece la de debajo con un velo, solo transform/opacity). Cada proyecto tiene una portada
- * cuadrada con el estilo de la web (scripts/project-covers.mjs) que rellena su panel entero.
+ * Hoja 02 · Proyectos. Cada proyecto es una lámina: franja de datos arriba (número, tipo, estado),
+ * a un lado la vista (contenido real: el icono de ARCH o la web en un móvil, sobre papel de plano)
+ * y al otro el texto, con las características numeradas como llamadas de un plano de detalle.
+ * Debajo, el anexo A: BUG RUN, el minijuego escondido en esta web.
  */
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
 import SectionHead from './ui/SectionHead.astro';
-import archImg from '@/assets/img/projects/arch.webp';
-import huvegrymImg from '@/assets/img/projects/huvegrym.webp';
-import tarotImg from '@/assets/img/projects/tarot-divinidad.webp';
+import archImg from '@/assets/img/arch-icon.webp';
+import huvegrymImg from '@/assets/img/huvegrym-mockup.webp';
+import tarotImg from '@/assets/img/tarot-mockup.webp';
 import { getT, type Locale } from '@/i18n';
 import { getPro } from '@/lib/pro-content';
 
@@ -22,190 +23,209 @@ const t = getT(locale);
 const bug = getPro(locale).projects.bugrun;
 const es = locale === 'es';
 
-type Meta = { img: ImageMetadata; alt: string; kind: string; status: string; url?: string; domain?: string; app?: boolean };
+type Meta = {
+  img: ImageMetadata;
+  alt: string;
+  kind: string;
+  status: string;
+  view: string;
+  url: string;
+  domain?: string;
+  app?: boolean;
+  /** Icono de app (cuadrado) o captura en un móvil (vertical) */
+  shape: 'icon' | 'phone';
+};
 const meta: Record<string, Meta> = {
   arch: {
     img: archImg,
-    alt: es
-      ? 'ARCH App iOS - Plataforma de comunidad para Oxford University, desarrollada con React Native y Expo'
-      : 'ARCH iOS app - Community platform for Oxford University, built with React Native and Expo',
+    alt: es ? 'Icono de ARCH, la app iOS de la plataforma de comunidad para Oxford University' : 'ARCH icon, the iOS app of the community platform for Oxford University',
     kind: es ? 'App iOS' : 'iOS app',
     status: es ? 'En producción' : 'Live',
+    view: es ? 'Vista A · icono de la app' : 'View A · app icon',
     url: 'https://apps.apple.com/us/app/the-arch/id6753820007',
     app: true,
+    shape: 'icon',
   },
   huvegrym: {
     img: huvegrymImg,
-    alt: es ? 'Huvegrym - Sitio web de escuela de danza, optimizado para SEO y rendimiento' : 'Huvegrym - Dance school website, optimized for SEO and performance',
+    alt: es ? 'La web de Huvegrym, escuela de danza, en un móvil' : 'The Huvegrym dance school website on a phone',
     kind: 'Web',
     status: 'Online',
+    view: es ? 'Vista A · web en móvil' : 'View A · site on mobile',
     url: 'https://huvegrym.es',
     domain: 'huvegrym.es',
+    shape: 'phone',
   },
   'tarot-divinidad': {
     img: tarotImg,
-    alt: es ? 'Tarot Divinidad — web de consultas de tarot con reservas y WhatsApp' : 'Tarot Divinidad — tarot reading website with bookings and WhatsApp',
+    alt: es ? 'La web de Tarot Divinidad 000 en un móvil' : 'The Tarot Divinidad 000 website on a phone',
     kind: 'Web',
     status: 'Online',
+    view: es ? 'Vista A · web en móvil' : 'View A · site on mobile',
     url: 'https://divinidad000.com',
     domain: 'divinidad000.com',
+    shape: 'phone',
   },
 };
 
 const projects = t.projects.items.map((item, i) => ({
   ...item,
-  n: String(i + 1).padStart(2, '0'),
+  n: `02.${i + 1}`,
   m: meta[item.id],
-  secondary: 'secondaryCta' in item && item.secondaryCta ? (item.secondaryCta as string) : undefined,
   role: 'role' in item ? (item.role as string) : undefined,
   challenge: 'challenge' in item ? (item.challenge as string) : undefined,
 }));
 ---
 
-<section id="proyectos" class="section">
+<section id="proyectos" class="section cv-auto" aria-labelledby="proyectos-title">
   <div class="container-main">
-    <SectionHead
-      badge={es ? 'Proyectos' : 'Projects'}
-      title={t.projects.headline}
-      serif={es ? ['producción'] : ['production']}
-      lead={t.projects.subtitle}
-    />
+    <SectionHead id="proyectos-title" sheet={2} label={es ? 'Proyectos' : 'Projects'} title={t.projects.headline} lead={t.projects.subtitle} />
 
-    <div class="mt-14 flex flex-col gap-5 sm:mt-20 lg:gap-8">
+    <div class="mt-12 flex flex-col gap-10 sm:mt-14 lg:gap-14">
       {
-        projects.map((p, i) => (
-          <article class="project card overflow-hidden" data-stack style={`--i:${i}`}>
-            <div class="grid lg:min-h-[34rem] lg:grid-cols-[1.05fr_1fr]">
+        projects.map((p) => (
+          <article class="sheet crop" data-reveal aria-labelledby={`p-${p.id}`}>
+            <!-- Franja de datos -->
+            <div class="flex flex-wrap items-stretch border-b border-ink/30 text-[12px]">
+              <span class="note border-r border-ink/30 px-3 py-2 text-line">{p.n}</span>
+              <span class="note border-r border-ink/30 px-3 py-2 text-ink/75">{p.m.kind}</span>
+              <span class="note flex items-center gap-2 px-3 py-2 text-ink/75">
+                <span class="h-2 w-2 bg-line" aria-hidden="true" />
+                {p.m.status}
+              </span>
+            </div>
+
+            <div class="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+              <!-- Vista -->
+              <div class="view relative flex min-h-[20rem] items-center justify-center overflow-hidden border-b border-ink/30 p-8 sm:min-h-[26rem] lg:border-b-0 lg:border-r">
+                <Picture
+                  src={p.m.img}
+                  alt={p.m.alt}
+                  widths={p.m.shape === 'icon' ? [240, 360, 480] : [220, 330, 440]}
+                  sizes={p.m.shape === 'icon' ? '(min-width: 1024px) 240px, 200px' : '(min-width: 1024px) 220px, 180px'}
+                  formats={['avif', 'webp']}
+                  fallbackFormat="webp"
+                  class:list={[
+                    'relative z-[1] h-auto',
+                    p.m.shape === 'icon' ? 'w-[200px] rounded-[22%] border border-ink/20 lg:w-[240px]' : 'w-[180px] lg:w-[220px]',
+                  ]}
+                  loading="lazy"
+                />
+                <span class="note absolute bottom-3 left-3 text-ink/80">{p.m.view}</span>
+              </div>
+
               <!-- Texto -->
-              <div class="flex flex-col gap-6 p-6 sm:p-9 lg:p-11">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="serif mr-1 text-2xl text-acid">{p.n}</span>
-                  <span class="chip">{p.m.kind}</span>
-                  <span class="chip !text-ink/80">
-                    <span class="dot-live mr-2 !h-1.5 !w-1.5" />
-                    {p.m.status}
-                  </span>
-                </div>
+              <div class="flex flex-col gap-6 p-6 sm:p-8 lg:p-10">
                 <div>
-                  <h3 class="text-[clamp(2.2rem,6.5vw,3.75rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-metal">{p.title}</h3>
-                  <p class="mt-3 text-[16px] text-ink/70">{p.subtitle}</p>
-                  <p class="mt-2 text-[14.5px] leading-relaxed text-ink/50">{p.description}</p>
+                  <h3 id={`p-${p.id}`} class="display text-[clamp(2.6rem,9vw,4rem)]">{p.title}</h3>
+                  <p class="mt-3 text-[17px] font-semibold text-ink">{p.subtitle}</p>
+                  <p class="mt-1.5 text-[15px] leading-relaxed text-ink/75">{p.description}</p>
                 </div>
+
                 {(p.role || p.challenge) && (
-                  <dl class="grid gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 text-[14px] leading-relaxed sm:p-5">
+                  <dl class="tb grid-cols-1">
                     {p.role && (
                       <div>
-                        <dt class="text-[12px] font-medium uppercase tracking-[0.12em] text-acid-light">{es ? 'Mi papel' : 'My role'}</dt>
-                        <dd class="mt-1 text-ink/80">{p.role}</dd>
+                        <dt>{es ? 'Mi papel' : 'My role'}</dt>
+                        <dd class="!font-normal leading-relaxed">{p.role}</dd>
                       </div>
                     )}
                     {p.challenge && (
                       <div>
-                        <dt class="text-[12px] font-medium uppercase tracking-[0.12em] text-acid-light">{es ? 'El reto' : 'The challenge'}</dt>
-                        <dd class="mt-1 text-ink/80">{p.challenge}</dd>
+                        <dt>{es ? 'El reto' : 'The challenge'}</dt>
+                        <dd class="!font-normal leading-relaxed">{p.challenge}</dd>
                       </div>
                     )}
                   </dl>
                 )}
-                <ul class="grid gap-x-6 gap-y-2.5 text-[14px] text-ink/75 sm:grid-cols-2">
-                  {p.bullets.map((b) => (
-                    <li class="flex items-start gap-2.5">
-                      <Icon name="Check" class="mt-[3px] h-3.5 w-3.5 shrink-0 text-acid" strokeWidth={2.6} />
-                      {b}
+
+                <ol class="grid gap-x-6 gap-y-3 text-[14.5px] text-ink/85 sm:grid-cols-2">
+                  {p.bullets.map((b, i) => (
+                    <li class="flex items-start gap-3">
+                      <span class="callout" aria-hidden="true">{i + 1}</span>
+                      <span class="pt-0.5">{b}</span>
                     </li>
                   ))}
-                </ul>
-                <div class="flex flex-wrap gap-1.5">
+                </ol>
+
+                <ul class="flex flex-wrap gap-1.5" aria-label={es ? 'Tecnologías' : 'Technologies'}>
                   {p.chips.map((c) => (
-                    <span class="chip">{c}</span>
+                    <li class="chip">{c}</li>
                   ))}
-                </div>
-                <div class="mt-auto flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
-                  <a href={p.m.url} target="_blank" rel="noopener noreferrer" data-umami-event={p.m.app ? 'app-store' : 'ver-web'} data-umami-event-proyecto={p.title} class="btn btn-volt justify-between sm:justify-center">
+                </ul>
+
+                <div class="mt-auto pt-2">
+                  <a
+                    href={p.m.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-umami-event={p.m.app ? 'app-store' : 'ver-web'}
+                    data-umami-event-proyecto={p.title}
+                    class:list={['btn w-full justify-between sm:w-auto', p.m.app ? 'btn-volt' : 'btn-ghost']}
+                  >
                     {p.cta}
+                    {p.m.domain && <span class="font-mono text-[12px] font-normal normal-case tracking-normal opacity-80">{p.m.domain}</span>}
                     <span class="btn-icon">
-                      <Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.4} />
+                      <Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} />
                     </span>
                   </a>
-                  {p.secondary && (
-                    <a href="#contacto" class="btn btn-ghost">
-                      {p.secondary}
-                    </a>
-                  )}
                 </div>
               </div>
-
-              <!-- Portada: rellena el panel entero (mismo encuadre en los tres proyectos) -->
-              <div class="media relative order-first aspect-[5/4] overflow-hidden border-b border-white/[0.06] sm:aspect-[16/11] lg:order-none lg:aspect-auto lg:border-b-0 lg:border-l">
-                <Picture
-                  src={p.m.img}
-                  alt={p.m.alt}
-                  widths={[480, 720, 960, 1200]}
-                  sizes="(min-width: 1024px) 560px, 100vw"
-                  formats={['avif', 'webp']}
-                  fallbackFormat="webp"
-                  class="cover absolute inset-0 h-full w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
             </div>
-            <span class="veil" aria-hidden="true" />
           </article>
         ))
       }
-    </div>
 
-    <!-- Proyecto personal: el minijuego escondido (el botón solo aparece con JS) -->
-    <aside class="card spotlight mt-5 flex flex-col gap-5 p-6 sm:p-8 lg:mt-8 lg:flex-row lg:items-center lg:gap-10" data-reveal>
-      <div class="flex shrink-0 items-center gap-3">
-        <span class="grid h-12 w-12 place-items-center rounded-2xl border border-acid/25 bg-acid/[0.07] text-acid">
-          <Icon name="Gamepad2" class="h-5 w-5" strokeWidth={1.8} />
-        </span>
+      <!-- Anexo A: proyecto personal escondido en la web (el botón solo aparece con JS) -->
+      <aside class="sheet crop grid gap-6 p-6 sm:p-8 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-10" data-reveal aria-labelledby="bugrun-title">
         <div>
-          <p class="font-pixel text-[15px] tracking-wide text-ink">{bug.name}</p>
-          <p class="text-[12.5px] text-ink/60">{bug.kind}</p>
+          <p class="note text-line">{es ? 'Anexo A' : 'Annex A'} · {bug.kind}</p>
+          <h3 id="bugrun-title" class="mt-2 font-pixel text-[28px] leading-none text-ink">{bug.name}</h3>
         </div>
-      </div>
-      <p class="flex-1 text-[14.5px] leading-relaxed text-ink/70">{bug.text}</p>
-      <div class="flex flex-wrap items-center gap-1.5 lg:max-w-[14rem]">
-        {bug.stack.map((c) => <span class="chip">{c}</span>)}
-      </div>
-      <button type="button" data-arcade-open hidden data-umami-event="jugar-bug-run" class="btn btn-ghost has-icon shrink-0 justify-between">
-        {bug.play}
-        <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} /></span>
-      </button>
-    </aside>
+        <div>
+          <p class="max-w-[68ch] text-[15px] leading-relaxed text-ink/85">{bug.text}</p>
+          <ul class="mt-4 flex flex-wrap gap-1.5" aria-label={es ? 'Tecnologías' : 'Technologies'}>
+            {bug.stack.map((c) => <li class="chip">{c}</li>)}
+          </ul>
+        </div>
+        <button type="button" data-arcade-open hidden data-umami-event="jugar-bug-run" class="btn btn-ghost justify-between">
+          {bug.play}
+          <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} /></span>
+        </button>
+      </aside>
+    </div>
   </div>
 </section>
 
 <style>
-  /* Apilado solo si la tarjeta cabe entera en pantalla */
-  @media (min-width: 1024px) and (min-height: 760px) {
-    .project {
-      position: sticky;
-      top: calc(6.5rem + var(--i) * 1.5rem);
-      transform-origin: 50% 0;
-      will-change: transform;
-    }
+  /* Vista: papel con la cuadrícula más marcada y un eje de centro, como un plano de detalle */
+  .view {
+    background-color: #f7f5fc;
+    background-image:
+      linear-gradient(rgba(84, 48, 200, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(84, 48, 200, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center;
   }
-  .media {
-    background: #0e0e12;
-  }
-  .media :global(.cover) {
-    transition: transform 1.4s var(--ease-out-expo);
-  }
-  .project:hover .media :global(.cover) {
-    transform: scale(1.035);
-  }
-  /* Velo que oscurece la tarjeta tapada (opacity: se compone en la GPU, sin repintar) */
-  .veil {
+  .view::before,
+  .view::after {
+    content: '';
     position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background: #000;
-    opacity: 0;
-    will-change: opacity;
-    border-radius: inherit;
+    background: rgba(84, 48, 200, 0.45);
+  }
+  /* Ejes (línea de trazo y punto, como los ejes de simetría) */
+  .view::before {
+    left: 50%;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    width: 1px;
+    background: repeating-linear-gradient(to bottom, rgba(84, 48, 200, 0.5) 0 14px, transparent 14px 18px, rgba(84, 48, 200, 0.5) 18px 20px, transparent 20px 24px);
+  }
+  .view::after {
+    top: 50%;
+    left: 1.25rem;
+    right: 1.25rem;
+    height: 1px;
+    background: repeating-linear-gradient(to right, rgba(84, 48, 200, 0.5) 0 14px, transparent 14px 18px, rgba(84, 48, 200, 0.5) 18px 20px, transparent 20px 24px);
   }
 </style>

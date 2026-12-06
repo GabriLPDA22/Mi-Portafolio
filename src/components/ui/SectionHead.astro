@@ -1,21 +1,31 @@
 ---
-/** Cabecera de sección: cápsula + titular revelado por palabras + entradilla. */
-import Split from './Split.astro';
-
+/**
+ * Cabecera de sección como en un plano: título rotulado a la izquierda y, a su lado, el cajetín
+ * con el número de hoja (02 / 06) y su nombre. Sin etiqueta encima del título.
+ */
 interface Props {
-  badge: string;
+  /** Número de hoja (2 = "02"). */
+  sheet: number;
+  /** Nombre corto de la hoja en el cajetín ("Proyectos"). */
+  label: string;
   title: string;
-  serif?: string[];
   lead?: string;
-  align?: 'center' | 'left';
+  /** Id del h2, por si la sección lo usa en aria-labelledby. */
+  id?: string;
 }
-const { badge, title, serif, lead, align = 'center' } = Astro.props;
-const center = align === 'center';
+const { sheet, label, title, lead, id } = Astro.props;
+const TOTAL = 6;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<div class:list={['flex flex-col gap-5', center ? 'items-center text-center' : 'items-start text-left']}>
-  <p class="badge" data-reveal>{badge}</p>
-  <Split text={title} serif={serif} class="h2 max-w-[18ch]" wordClass="text-metal" />
-  {lead && <p class:list={['lead max-w-xl', center && 'mx-auto']} data-reveal style="--delay:.15s">{lead}</p>}
+<div class="flex flex-col gap-5 border-b border-ink/30 pb-8 sm:pb-10">
+  <div class="flex flex-col-reverse items-start gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+    <h2 id={id} class="h2 max-w-[16ch]" data-reveal>{title}</h2>
+    <p class="sheet-no shrink-0" data-reveal>
+      <span>{label}</span>
+      <span>{pad(sheet)} / {pad(TOTAL)}</span>
+    </p>
+  </div>
+  {lead && <p class="lead max-w-2xl" data-reveal style="--delay:.1s">{lead}</p>}
   <slot />
 </div>

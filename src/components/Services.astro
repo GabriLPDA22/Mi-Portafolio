@@ -1,12 +1,14 @@
 ---
 /**
- * Capacidades: qué puedo asumir en un equipo, y en cada área dónde lo he hecho (evidencia real,
- * nada genérico). Móvil va más ancha porque es donde más producto he entregado.
- * Foco de luz que sigue al cursor (solo con ratón).
+ * Hoja 04 · Capacidades: qué puedo asumir en un equipo y, en cada área, dónde lo he hecho
+ * (evidencia real). Debajo, la lista de materiales: todo el stack agrupado por uso real, con
+ * dónde lo he usado, plegada para no alargar la página.
  */
 import Icon from './Icon.astro';
 import SectionHead from './ui/SectionHead.astro';
 import { getT, type Locale } from '@/i18n';
+import { getPro } from '@/lib/pro-content';
+import { STACK_GROUPS, stackItems, type StackGroup } from '@/data/inventory';
 
 interface Props {
   locale: Locale;
@@ -14,85 +16,81 @@ interface Props {
 const { locale } = Astro.props;
 const t = getT(locale);
 const es = locale === 'es';
-
-const icons: Record<string, string> = {
-  mobile: 'Smartphone',
-  web: 'LayoutDashboard',
-  backend: 'Server',
-  devops: 'Cloud',
-  performance: 'Gauge',
-};
-// Ancho en la rejilla de escritorio (6 columnas)
-const span: Record<string, string> = {
-  mobile: 'lg:col-span-4',
-  backend: 'lg:col-span-2',
-  web: 'lg:col-span-2',
-  devops: 'lg:col-span-2',
-  performance: 'lg:col-span-2',
-};
+const groupNames = getPro(locale).stack.groups;
+const groups = (Object.keys(STACK_GROUPS) as StackGroup[]).map((g) => ({ id: g, title: groupNames[g], items: stackItems(g) }));
+const total = groups.reduce((n, g) => n + g.items.length, 0);
+let row = 0;
 ---
 
-<section id="servicios" class="section cv-auto">
+<section id="servicios" class="section cv-auto" aria-labelledby="servicios-title">
   <div class="container-main">
-    <SectionHead
-      badge={es ? 'Capacidades' : 'Skills'}
-      title={t.services.headline}
-      serif={es ? ['equipo'] : ['team']}
-      lead={t.services.subtitle}
-    />
+    <SectionHead id="servicios-title" sheet={4} label={es ? 'Capacidades' : 'Skills'} title={t.services.headline} lead={t.services.subtitle} />
 
-    <div class="mt-14 grid gap-3 sm:mt-16 sm:grid-cols-2 sm:gap-4 lg:grid-cols-6">
+    <!-- Áreas: una rejilla de celdas como un cuadro de detalles -->
+    <div class="sheet crop mt-12 grid sm:mt-14 lg:grid-cols-2">
       {
         t.services.items.map((s, i) => (
           <article
-            class:list={['card spotlight group flex flex-col p-6 sm:p-7', span[s.id]]}
-            data-spotlight
+            class:list={[
+              'flex flex-col gap-4 border-ink/30 p-6 sm:p-8',
+              'border-b',
+              i % 2 === 0 && i !== t.services.items.length - 1 && 'lg:border-r',
+              i === t.services.items.length - 1 && 'border-b-0 lg:col-span-2',
+            ]}
             data-reveal
-            style={`--delay:${(i % 3) * 0.08}s`}
+            aria-labelledby={`svc-${s.id}`}
           >
-            <span class="svc-icon">
-              <Icon name={icons[s.id]} class="h-5 w-5" strokeWidth={1.8} />
-            </span>
-            <div class="mt-8 flex flex-1 flex-col">
-              <h3 class="text-[1.4rem] font-semibold tracking-[-0.03em] text-ink">{s.title}</h3>
-              <p class="mt-2.5 max-w-md text-[14.5px] leading-relaxed text-ink/55">{s.description}</p>
-              <p class="mt-5 text-[12px] font-medium uppercase tracking-[0.12em] text-ink/50">{es ? 'Dónde lo he hecho' : 'Where I have done it'}</p>
-              <ul class="mt-2.5 flex flex-col gap-2 text-[14px] text-ink/75">
+            <p class="note text-line">4.{i + 1}</p>
+            <h3 id={`svc-${s.id}`} class="h3 -mt-2 text-[1.75rem]">{s.title}</h3>
+            <p class="max-w-xl text-[15px] leading-relaxed text-ink/80">{s.description}</p>
+            <div>
+              <p class="sr-only">{es ? 'Dónde lo he hecho' : 'Where I have done it'}</p>
+              <ul class="flex flex-col gap-2 text-[14.5px] text-ink/85">
                 {s.bullets.map((b) => (
-                  <li class="flex items-start gap-2.5">
-                    <Icon name="Check" class="mt-[3px] h-3.5 w-3.5 shrink-0 text-acid" strokeWidth={2.6} />
+                  <li class="flex items-start gap-3">
+                    <Icon name="ArrowRight" class="mt-[3px] h-3.5 w-3.5 shrink-0 text-line" strokeWidth={2.2} />
                     {b}
                   </li>
                 ))}
               </ul>
             </div>
-            <div class="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-5">
+            <ul class="mt-auto flex flex-wrap gap-1.5 pt-1" aria-label={es ? 'Tecnologías' : 'Technologies'}>
               {s.chips.map((c) => (
-                <span class="chip">{c}</span>
+                <li class="chip">{c}</li>
               ))}
-            </div>
+            </ul>
           </article>
         ))
       }
     </div>
+
+    <!-- Lista de materiales: todo el stack, con dónde lo he usado -->
+    <details id="stack" class="bom group mt-8" data-reveal>
+      <summary class="btn btn-ghost w-full cursor-pointer list-none justify-between sm:w-auto [&::-webkit-details-marker]:hidden">
+        <span>{es ? 'Lista de materiales' : 'Bill of materials'} <span class="font-mono text-[12px] font-normal tracking-normal">({total})</span></span>
+        <span class="btn-icon transition-transform duration-300 group-open:rotate-45"><Icon name="Plus" class="h-4 w-4" strokeWidth={2.2} /></span>
+      </summary>
+      <div class="sheet mt-4">
+        {
+          groups.map((g) => (
+            <div class="border-b border-ink/30 last:border-b-0">
+              <h3 class="note border-b border-ink/20 bg-paper/70 px-4 py-2.5 text-ink/80 sm:px-6">{g.title}</h3>
+              <ul>
+                {g.items.map((item) => {
+                  row += 1;
+                  return (
+                    <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 border-b border-ink/10 px-4 py-3 last:border-b-0 sm:grid-cols-[3rem_12rem_minmax(0,1fr)] sm:px-6">
+                      <span class="font-mono text-[12px] text-line">{String(row).padStart(2, '0')}</span>
+                      <span class="text-[15px] font-semibold text-ink">{item.name}</span>
+                      <span class="col-start-2 text-[14px] leading-relaxed text-ink/75 sm:col-start-3">{item.note[locale]}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </details>
   </div>
 </section>
-
-<style>
-  .svc-icon {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 0.9rem;
-    color: #a78bfa;
-    background: linear-gradient(180deg, rgba(139, 92, 246, 0.14), rgba(139, 92, 246, 0.03));
-    box-shadow:
-      inset 0 0 0 1px rgba(139, 92, 246, 0.25),
-      0 0 24px -8px rgba(139, 92, 246, 0.5);
-    transition: transform 0.6s var(--ease-out-expo);
-  }
-  .group:hover .svc-icon {
-    transform: rotate(-8deg) scale(1.06);
-  }
-</style>

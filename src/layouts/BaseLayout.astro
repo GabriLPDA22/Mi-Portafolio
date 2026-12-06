@@ -112,11 +112,12 @@ const keywords = [
       )
     }
     <meta name="google-site-verification" content="tl7fbd-SUdovbuPNFSkybxDcu_TQs9maMuc0x9ar04c" />
-    <meta name="theme-color" content="#0c0c0f" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#f4f1fa" />
+    <meta name="color-scheme" content="light" />
 
+    <Font cssVariable="--font-archivo" preload />
     <Font cssVariable="--font-geist" preload />
-    <Font cssVariable="--font-instrument" preload />
+    <Font cssVariable="--font-geist-mono" />
     <Font cssVariable="--font-tiny" />
 
     <link rel="icon" href="/favicon-96.png?v=2" type="image/png" sizes="96x96" />
@@ -164,7 +165,7 @@ const keywords = [
     <!-- Primer elemento con Tab: salta la navegación (solo visible al recibir el foco) -->
     <a
       href="#main-content"
-      class="sr-only text-[14px] font-medium focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-acid focus:px-4 focus:py-2 focus:text-noir"
+      class="sr-only text-[14px] font-medium focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-line focus:px-4 focus:py-2 focus:text-paper"
     >
       {locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}
     </a>

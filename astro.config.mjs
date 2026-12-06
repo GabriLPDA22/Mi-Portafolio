@@ -11,9 +11,20 @@ export default defineConfig({
     // CSS inline en el HTML: sin petición bloqueante antes del primer pintado.
     inlineStylesheets: 'always',
   },
-  // Fuentes autoalojadas: Geist (texto y titulares, variable) + Instrument Serif cursiva (acentos).
+  // Fuentes autoalojadas (mundo "plano técnico"):
+  // - Archivo condensado (instancia fija wdth 72, wght 500–800): rotulación de planos, titulares.
+  // - Geist: lectura. Geist Mono: cotas, anotaciones y datos de las láminas.
   // Tiny5 solo la usa el minijuego oculto: se declara pero no se precarga.
   fonts: [
+    {
+      provider: fontProviders.local(),
+      name: 'Archivo Condensed',
+      cssVariable: '--font-archivo',
+      fallbacks: ['Arial Narrow', 'sans-serif'],
+      options: {
+        variants: [{ src: ['./src/assets/fonts/archivo-condensed-latin-wght-normal.woff2'], weight: '500 800', style: 'normal' }],
+      },
+    },
     {
       provider: fontProviders.local(),
       name: 'Geist',
@@ -25,11 +36,11 @@ export default defineConfig({
     },
     {
       provider: fontProviders.local(),
-      name: 'Instrument Serif',
-      cssVariable: '--font-instrument',
-      fallbacks: ['Georgia', 'serif'],
+      name: 'Geist Mono',
+      cssVariable: '--font-geist-mono',
+      fallbacks: ['ui-monospace', 'monospace'],
       options: {
-        variants: [{ src: ['./src/assets/fonts/instrument-serif-latin-400-italic.woff2'], weight: '400', style: 'italic' }],
+        variants: [{ src: ['./src/assets/fonts/geist-mono-latin-wght-normal.woff2'], weight: '400 600', style: 'normal' }],
       },
     },
     {

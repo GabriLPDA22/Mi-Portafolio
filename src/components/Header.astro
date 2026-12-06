@@ -1,8 +1,8 @@
 ---
 /**
- * Cabecera flotante: cápsula de cristal con la marca, navegación (la sección visible se marca
- * sola), cambio de idioma y CTA. Una línea dorada en el borde inferior muestra el progreso de
- * lectura. En móvil/tablet, menú a pantalla completa con enlaces grandes numerados.
+ * Cabecera: franja de plano con la marca, navegación por hojas numeradas (la hoja visible se
+ * marca sola), idioma y CTA. Una regla violeta en el borde inferior muestra el progreso de
+ * lectura. En móvil/tablet, índice de hojas a pantalla completa.
  */
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
@@ -24,50 +24,52 @@ const other = otherLocale(locale);
 // La 404 solo existe en español: el cambio de idioma lleva a la portada del otro idioma.
 const switchPath = path === '/404' ? '/' : path;
 
+// Mismo orden y número de hoja que en la portada (la 01 es la propia portada)
 const items = [
   { id: 'proyectos', label: t.nav.projects },
   { id: 'experiencia', label: es ? 'Experiencia' : 'Experience' },
-  { id: 'sobre-mi', label: t.nav.about },
   { id: 'servicios', label: es ? 'Capacidades' : 'Skills' },
-].map((l, i) => ({ ...l, n: String(i + 1).padStart(2, '0'), href: `${home}#${l.id}` }));
+  { id: 'sobre-mi', label: t.nav.about },
+].map((l, i) => ({ ...l, n: String(i + 2).padStart(2, '0'), href: `${home}#${l.id}` }));
 
 const langLabel = other === 'en' ? 'Read in English' : 'Leer en español';
 const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Open menu', close: 'Close menu' };
 ---
 
 <header class="site-header fixed inset-x-0 top-0 z-50 w-full" data-site-header>
-  <div class="container-main pt-3 sm:pt-4">
-    <div data-header-bar class="header-bar glass relative flex items-center justify-between gap-2 rounded-full py-1.5 pl-2 pr-1.5 sm:py-2 sm:pl-2.5 sm:pr-2">
+  <div data-header-bar class="header-bar relative">
+    <div class="container-main flex h-16 items-center justify-between gap-3">
       <!-- Marca -->
       <a
         href={home}
         data-home-link
-        class="group flex min-w-0 items-center gap-2.5 rounded-full py-1 pl-1 pr-3 text-[15px] font-semibold tracking-tight text-ink"
+        class="flex min-w-0 items-center gap-2.5 py-2 text-[15px] font-semibold tracking-tight text-ink"
         aria-label={es ? 'gabriel.codes — Gabriel Saiz, inicio' : 'gabriel.codes — Gabriel Saiz, home'}
       >
-        <Image src={logo} alt="" height={30} widths={[30, 60]} sizes="30px" class="h-[30px] w-auto shrink-0 transition-transform duration-500 group-hover:rotate-[-8deg]" loading="eager" />
-        <span class="truncate">gabriel<span class="text-ink/55">.codes</span></span>
+        <Image src={logo} alt="" height={28} widths={[28, 56]} sizes="28px" class="h-7 w-auto shrink-0" loading="eager" />
+        <span class="truncate">gabriel<span class="text-ink/65">.codes</span></span>
       </a>
 
-      <!-- Navegación de escritorio -->
-      <nav class="nav-pill absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 rounded-full p-1 lg:flex" aria-label={es ? 'Navegación principal' : 'Main navigation'}>
+      <!-- Navegación de escritorio: cada sección es una hoja del plano -->
+      <nav class="hidden items-stretch self-stretch lg:flex" aria-label={es ? 'Navegación principal' : 'Main navigation'}>
         {
           items.map((item) => (
             <a href={item.href} data-nav-link={item.id} class="nav-link">
+              <span class="nav-n" aria-hidden="true">{item.n}</span>
               {item.label}
             </a>
           ))
         }
       </nav>
 
-      <div class="flex shrink-0 items-center gap-1.5">
+      <div class="flex shrink-0 items-center gap-2">
         <a href={localePath(other, switchPath)} hreflang={other} data-lang-switch class="lang-btn" title={langLabel}>
-          <span class="text-ink">{locale.toUpperCase()}</span><span class="text-ink/50">/</span><span class="text-ink/60">{other.toUpperCase()}</span>
+          <span class="text-ink">{locale.toUpperCase()}</span><span class="text-ink/45" aria-hidden="true">/</span><span class="text-ink/65">{other.toUpperCase()}</span>
           <span class="sr-only" lang={other}> — {langLabel}</span>
         </a>
-        <a href={`${home}#contacto`} class="btn btn-volt hidden !min-h-0 !py-1.5 !pl-4 !pr-1.5 !text-[14px] sm:inline-flex">
+        <a href={`${home}#contacto`} class="btn btn-volt hidden !min-h-10 !px-4 !py-1.5 !text-[15px] sm:inline-flex">
           {t.nav.contact}
-          <span class="btn-icon !h-7 !w-7"><Icon name="ArrowUpRight" class="h-3.5 w-3.5" strokeWidth={2.4} /></span>
+          <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} /></span>
         </a>
         <button
           type="button"
@@ -77,41 +79,42 @@ const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Op
           aria-label={labels.open}
           data-label-open={labels.open}
           data-label-close={labels.close}
-          class="menu-btn grid h-10 w-10 place-items-center rounded-full lg:hidden"
+          class="menu-btn grid h-11 w-11 place-items-center lg:hidden"
         >
           <span class="burger" aria-hidden="true"><span></span><span></span></span>
         </button>
       </div>
-
-      <!-- Progreso de lectura -->
-      <span class="header-progress" aria-hidden="true"></span>
     </div>
+
+    <!-- Progreso de lectura: una regla de escala que se llena -->
+    <span class="header-progress" aria-hidden="true"></span>
   </div>
 
-  <!-- Menú móvil: pantalla completa -->
+  <!-- Menú móvil: índice de hojas a pantalla completa -->
   <div id="mobile-menu" data-menu data-open="false" inert aria-hidden="true" class="mobile-menu lg:hidden">
     <div class="container-main flex h-full flex-col pb-8 pt-24">
-      <nav aria-label={es ? 'Menú' : 'Menu'} class="flex flex-col">
+      <p class="note mb-3 text-ink/80">{es ? 'Índice de hojas' : 'Sheet index'}</p>
+      <nav aria-label={es ? 'Menú' : 'Menu'} class="flex flex-col border-t border-ink/30">
         {
           items.map((item, i) => (
             <a href={item.href} class="menu-link group" style={`--i:${i}`}>
               <span class="menu-n">{item.n}</span>
               <span class="flex-1">{item.label}</span>
-              <Icon name="ArrowUpRight" class="h-6 w-6 text-ink/30 transition-colors group-hover:text-acid" strokeWidth={1.6} />
+              <Icon name="ArrowUpRight" class="h-6 w-6 text-line" strokeWidth={1.6} />
             </a>
           ))
         }
       </nav>
       <div class="mt-auto flex flex-col gap-5 pt-10">
-        <a href={`${home}#contacto`} class="btn btn-volt w-full justify-between text-[16px]">
+        <a href={`${home}#contacto`} class="btn btn-volt w-full justify-between">
           {es ? 'Hablemos' : "Let's talk"}
-          <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.4} /></span>
+          <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} /></span>
         </a>
-        <div class="flex items-center justify-between gap-4 text-[14px] text-ink/60">
+        <div class="flex items-center justify-between gap-4 text-[14px] text-ink/75">
           <div class="flex gap-5">
-            {SOCIALS.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="-my-3 inline-flex min-h-11 items-center hover:text-ink">{s.label}</a>)}
+            {SOCIALS.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="-my-3 inline-flex min-h-11 items-center hover:text-line">{s.label}</a>)}
           </div>
-          <span>Zaragoza · {es ? 'Remoto' : 'Remote'}</span>
+          <span class="note">Zaragoza · {es ? 'Remoto' : 'Remote'}</span>
         </div>
       </div>
     </div>
@@ -120,101 +123,111 @@ const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Op
 
 <style>
   .header-bar {
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 18px 40px -24px rgba(0, 0, 0, 0.9);
-    transition:
-      transform 0.6s var(--ease-out-expo),
-      background-color 0.4s ease;
+    background: rgba(244, 241, 250, 0.94);
+    border-bottom: 1px solid var(--rule-strong);
+    transition: transform 0.5s var(--ease-out-expo);
   }
   /* Al bajar se esconde; al subir vuelve (lo decide motion.ts) */
   :global(.site-header[data-hidden='true']) .header-bar {
-    transform: translateY(calc(-100% - 1.25rem));
+    transform: translateY(-100%);
   }
   .header-progress {
     position: absolute;
-    left: 1.5rem;
-    right: 1.5rem;
+    left: 0;
+    right: 0;
     bottom: -1px;
-    height: 1px;
+    height: 2px;
     transform-origin: left;
     transform: scaleX(0);
     will-change: transform;
-    background: linear-gradient(90deg, transparent, #a78bfa 30%, #c4b5fd);
-    opacity: 0.9;
-  }
-  .nav-pill {
-    background: rgba(255, 255, 255, 0.025);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    background: var(--line);
   }
   .nav-link {
-    position: relative;
-    border-radius: 999px;
-    padding: 0.42rem 0.85rem;
-    font-size: 13.5px;
-    font-weight: 500;
-    color: rgba(237, 237, 242, 0.62);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding-inline: 0.95rem;
+    border-left: 1px solid var(--rule);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(26, 20, 48, 0.78);
     transition:
-      color 0.3s ease,
-      background-color 0.3s ease;
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .nav-link:last-child {
+    border-right: 1px solid var(--rule);
+  }
+  .nav-n {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--line);
   }
   .nav-link:hover {
-    color: #ededf2;
+    color: var(--ink);
+    background: rgba(84, 48, 200, 0.06);
   }
   .nav-link[aria-current='true'] {
-    color: #0c0c0f;
-    background: #ededf2;
+    color: var(--paper);
+    background: var(--ink);
+  }
+  .nav-link[aria-current='true'] .nav-n {
+    color: #c9bcf5;
   }
   .lang-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.15rem;
-    height: 2.5rem;
-    border-radius: 999px;
-    padding-inline: 0.8rem;
-    font-size: 12.5px;
+    gap: 0.2rem;
+    height: 2.75rem;
+    padding-inline: 0.7rem;
+    border: 1px solid var(--rule-strong);
+    font-family: var(--font-mono);
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-    transition: box-shadow 0.3s ease;
+    letter-spacing: 0.06em;
+    background: var(--color-sheet);
+    transition: border-color 0.2s ease;
   }
   .lang-btn:hover {
-    box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.5);
+    border-color: var(--line);
   }
   .menu-btn {
-    background: #ededf2;
-    color: #0c0c0f;
+    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
   }
   .burger {
     position: relative;
     display: block;
-    width: 16px;
+    width: 18px;
     height: 10px;
   }
   .burger span {
     position: absolute;
     left: 0;
     width: 100%;
-    height: 1.6px;
-    border-radius: 2px;
+    height: 2px;
     background: currentColor;
     transition:
-      transform 0.5s var(--ease-out-expo),
-      top 0.5s var(--ease-out-expo);
+      transform 0.4s var(--ease-out-expo),
+      top 0.4s var(--ease-out-expo);
   }
   .burger span:first-child {
-    top: 1px;
+    top: 0;
   }
   .burger span:last-child {
-    top: 7.4px;
+    top: 8px;
   }
   [aria-expanded='true'] .burger span:first-child {
-    top: 4.2px;
+    top: 4px;
     transform: rotate(45deg);
   }
   [aria-expanded='true'] .burger span:last-child {
-    top: 4.2px;
+    top: 4px;
     transform: rotate(-45deg);
   }
 
@@ -222,11 +235,13 @@ const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Op
     position: fixed;
     inset: 0;
     z-index: -1;
-    background:
-      radial-gradient(120% 60% at 50% 0%, rgba(139, 92, 246, 0.12), transparent 60%),
-      #0c0c0f;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
+    background-size: 80px 80px;
     clip-path: inset(0 0 100% 0);
-    transition: clip-path 0.8s var(--ease-out-expo);
+    transition: clip-path 0.6s var(--ease-out-expo);
   }
   .mobile-menu[data-open='true'] {
     clip-path: inset(0 0 0 0);
@@ -235,30 +250,31 @@ const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Op
     display: flex;
     align-items: center;
     gap: 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    padding-block: 1.05rem;
-    font-size: clamp(1.75rem, 8vw, 2.5rem);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    color: #ededf2;
+    border-bottom: 1px solid var(--rule-strong);
+    padding-block: 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 10vw, 2.75rem);
+    font-weight: 750;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--ink);
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(12px);
     transition:
-      opacity 0.6s var(--ease-out-expo),
-      transform 0.8s var(--ease-out-expo);
+      opacity 0.5s var(--ease-out-expo),
+      transform 0.6s var(--ease-out-expo);
   }
   .mobile-menu[data-open='true'] .menu-link {
     opacity: 1;
     transform: none;
-    transition-delay: calc(0.12s + var(--i) * 0.05s);
+    transition-delay: calc(0.1s + var(--i) * 0.05s);
   }
   .menu-n {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1rem;
-    font-weight: 400;
-    color: #a78bfa;
-    width: 1.75rem;
+    width: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--line);
   }
   @media (prefers-reduced-motion: reduce) {
     .mobile-menu,

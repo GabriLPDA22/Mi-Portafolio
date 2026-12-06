@@ -1,24 +1,12 @@
 import { initEasterEgg } from './easter-egg';
 import { initEmails } from './email';
-import {
-  initAnchors,
-  initClock,
-  initCopy,
-  initCounters,
-  initHeaderAutoHide,
-  initReveal,
-  initSmoothScroll,
-  initSpotlight,
-  initStack,
-  initTimeline,
-} from './motion';
+import { initAnchors, initClock, initCopy, initHeaderAutoHide, initReveal, initSmoothScroll } from './motion';
 import { initContactForm, initHeader, initScrollToTop } from './ui';
 
 // Lo que se ve al cargar: inmediato
 initReveal();
 initHeader();
 initAnchors();
-initCounters();
 initEmails(); // el email se monta en el navegador: nunca va en claro en el HTML
 
 // Ya no hay aviso de cookies (la web no usa ninguna): se borra la elección que guardaba antes
@@ -36,10 +24,7 @@ idle(() => {
   void initSmoothScroll();
   initScrollToTop();
   initContactForm();
-  initSpotlight();
   initHeaderAutoHide();
-  initTimeline();
-  initStack();
   initClock();
   initCopy();
   initEasterEgg();

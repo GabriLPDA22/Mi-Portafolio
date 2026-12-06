@@ -1,7 +1,8 @@
 ---
 /**
- * Pie: columnas de enlaces, el nombre gigante a modo de marca de agua y, muy discreto,
- * el acceso al minijuego oculto (también se abre con el código Konami).
+ * Pie como el cajetín final del plano: celdas con la marca y la llamada a contactar, navegación,
+ * redes y legal; abajo la línea de datos (©, lugar) y, muy discreto, el acceso al minijuego
+ * oculto (también se abre con el código Konami).
  */
 import Icon from './Icon.astro';
 import { SOCIALS } from '@/data/socials';
@@ -24,88 +25,76 @@ const routes = [
   { href: `${home}#contacto`, label: t.nav.contact },
 ];
 const year = new Date().getFullYear();
-const col = 'mb-4 text-[12px] uppercase tracking-[0.16em] text-ink/55';
-const lnk = 'link-u -my-2 inline-block py-2 text-[15px] text-ink/70 hover:text-ink';
+const col = 'note mb-3 text-ink/80';
+const lnk = 'link-u -my-2 inline-block py-2 text-[15px] text-ink/85 hover:text-line';
 ---
 
-<footer class="relative overflow-hidden pt-16 sm:pt-24">
-  <div class="hairline mx-auto max-w-[var(--container-max)]"></div>
-  <div class="container-main grid gap-12 pt-14 sm:pt-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-    <div class="flex flex-col items-start gap-6">
-      <p class="max-w-xs text-[clamp(1.6rem,4vw,2.1rem)] font-semibold leading-tight tracking-[-0.035em] text-ink">
-        {es ? '¿Construimos algo' : 'Shall we build something'} <span class="serif text-gold">{es ? 'juntos?' : 'together?'}</span>
-      </p>
-      <a href={`${home}#contacto`} class="btn btn-volt">
-        {es ? 'Hablemos' : "Let's talk"}
-        <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.4} /></span>
-      </a>
+<footer class="pb-8 pt-10 sm:pt-16">
+  <div class="container-main">
+    <div class="sheet crop grid sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div class="flex flex-col items-start gap-5 border-b border-ink/30 p-6 sm:col-span-2 sm:p-8 lg:col-span-1 lg:border-b-0 lg:border-r">
+        <p class="display max-w-[12ch] text-[clamp(2.2rem,6vw,3rem)]">
+          {es ? '¿Construimos algo juntos?' : 'Shall we build something together?'}
+        </p>
+        <a href={`${home}#contacto`} class="btn btn-volt">
+          {es ? 'Hablemos' : "Let's talk"}
+          <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} /></span>
+        </a>
+      </div>
+      <nav aria-label={es ? 'Pie de página' : 'Footer'} class="border-b border-ink/30 p-6 sm:border-r sm:p-8 lg:border-b-0">
+        <p class={col}>{es ? 'Índice' : 'Index'}</p>
+        <ul class="flex flex-col gap-3">{routes.map((r) => <li><a href={r.href} class={lnk}>{r.label}</a></li>)}</ul>
+      </nav>
+      <div class="border-b border-ink/30 p-6 sm:p-8 lg:border-b-0 lg:border-r">
+        <p class={col}>{es ? 'Redes' : 'Social'}</p>
+        <ul class="flex flex-col gap-3">
+          {SOCIALS.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class={lnk}>{s.label}</a></li>)}
+          <li><Email label="Email" event="email" class={lnk} /></li>
+        </ul>
+      </div>
+      <div class="p-6 sm:col-span-2 sm:p-8 lg:col-span-1">
+        <p class={col}>Legal</p>
+        <ul class="flex flex-col gap-3">
+          <li><a href={localePath(locale, '/privacidad')} class={lnk}>{t.legalHub.privacy}</a></li>
+          <li><a href={localePath(locale, '/aviso-legal')} class={lnk}>{t.legalHub.legalNotice}</a></li>
+          <li><a href="/cv/Gabriel-Saiz-CV.pdf" download="Gabriel-Saiz-CV.pdf" data-umami-event="descargar-cv" class={lnk}>CV (PDF)</a></li>
+        </ul>
+      </div>
     </div>
-    <nav aria-label={es ? 'Pie de página' : 'Footer'}>
-      <p class={col}>{es ? 'Navegación' : 'Navigation'}</p>
-      <ul class="flex flex-col gap-3">{routes.map((r) => <li><a href={r.href} class={lnk}>{r.label}</a></li>)}</ul>
-    </nav>
-    <div>
-      <p class={col}>{es ? 'Redes' : 'Social'}</p>
-      <ul class="flex flex-col gap-3">
-        {SOCIALS.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class={lnk}>{s.label}</a></li>)}
-        <li><Email label="Email" event="email" class={lnk} /></li>
-      </ul>
-    </div>
-    <div>
-      <p class={col}>Legal</p>
-      <ul class="flex flex-col gap-3">
-        <li><a href={localePath(locale, '/privacidad')} class={lnk}>{t.legalHub.privacy}</a></li>
-        <li><a href={localePath(locale, '/aviso-legal')} class={lnk}>{t.legalHub.legalNotice}</a></li>
-        <li><a href="/cv/Gabriel-Saiz-CV.pdf" download="Gabriel-Saiz-CV.pdf" data-umami-event="descargar-cv" class={lnk}>CV (PDF)</a></li>
-      </ul>
+
+    <!-- Línea de datos del plano -->
+    <div class="mt-4 flex flex-col-reverse items-start justify-between gap-3 text-[13px] text-ink/75 sm:flex-row sm:items-center">
+      <p>© {year} Gabriel Saiz. {t.footer.copyright}</p>
+      <div class="flex items-center gap-4">
+        <span class="note">Zaragoza, {es ? 'España' : 'Spain'} · {es ? 'Fin del plano' : 'End of drawing'}</span>
+        <!-- Easter egg: solo aparece con JS (lo muestra easter-egg.ts) -->
+        <button type="button" data-arcade-open hidden data-umami-event="jugar-bug-run" class="coin-btn" title={es ? 'Hay un minijuego escondido…' : 'There is a hidden mini game…'}>
+          <Icon name="Gamepad2" class="h-4 w-4" strokeWidth={1.8} />
+          <span>Insert coin</span>
+        </button>
+      </div>
     </div>
   </div>
-
-  <div class="container-main mt-16 flex flex-col-reverse items-start justify-between gap-4 border-t border-white/[0.06] py-6 text-[13px] text-ink/60 sm:flex-row sm:items-center">
-    <p>© {year} Gabriel Saiz. {t.footer.copyright}</p>
-    <div class="flex items-center gap-5">
-      <span>Zaragoza, {es ? 'España' : 'Spain'}</span>
-      <!-- Easter egg: solo aparece con JS (lo muestra easter-egg.ts) -->
-      <button type="button" data-arcade-open hidden data-umami-event="jugar-bug-run" class="coin-btn" title={es ? 'Hay un minijuego escondido…' : 'There is a hidden mini game…'}>
-        <Icon name="Gamepad2" class="h-4 w-4" strokeWidth={1.8} />
-        <span>Insert coin</span>
-      </button>
-    </div>
-  </div>
-
-  <p aria-hidden="true" class="wordmark">Gabriel Saiz</p>
 </footer>
 
 <style>
-  .wordmark {
-    margin-bottom: -0.2em;
-    text-align: center;
-    white-space: nowrap;
-    font-size: clamp(3.5rem, 16.5vw, 17rem);
-    font-weight: 700;
-    letter-spacing: -0.06em;
-    line-height: 0.85;
-    background: linear-gradient(180deg, rgba(237, 237, 242, 0.16), rgba(237, 237, 242, 0) 85%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    user-select: none;
-  }
   .coin-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    border-radius: 999px;
+    min-height: 2.75rem;
     padding: 0.3rem 0.75rem;
-    font-size: 12px;
-    color: rgba(237, 237, 242, 0.6);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--rule-strong);
+    font-family: var(--font-pixel);
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--color-sheet);
     transition:
-      color 0.3s ease,
-      box-shadow 0.3s ease;
+      color 0.2s ease,
+      border-color 0.2s ease;
   }
   .coin-btn:hover {
-    color: #a78bfa;
-    box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.45);
+    color: var(--line);
+    border-color: var(--line);
   }
 </style>

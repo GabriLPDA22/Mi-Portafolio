@@ -80,7 +80,7 @@ export function initAnchors() {
 /* Revelado al entrar en pantalla                                      */
 /* ------------------------------------------------------------------ */
 export function initReveal() {
-  const els = document.querySelectorAll<HTMLElement>('[data-reveal], [data-split], [data-timeline] > li');
+  const els = document.querySelectorAll<HTMLElement>('[data-reveal], [data-plot], [data-timeline] > li');
   if (!('IntersectionObserver' in window) || reduced()) {
     els.forEach((el) => el.classList.add('is-in'));
     return;
@@ -96,59 +96,6 @@ export function initReveal() {
     { rootMargin: '0px 0px -12% 0px', threshold: 0.05 },
   );
   els.forEach((el) => io.observe(el));
-}
-
-/* ------------------------------------------------------------------ */
-/* Contadores                                                          */
-/* ------------------------------------------------------------------ */
-export function initCounters() {
-  const els = document.querySelectorAll<HTMLElement>('[data-count]');
-  if (!els.length || reduced() || !('IntersectionObserver' in window)) return;
-  const run = (el: HTMLElement) => {
-    const to = Number(el.dataset.count);
-    const t0 = performance.now();
-    const dur = 1600;
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - t0) / dur);
-      el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 4))));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const el = entry.target as HTMLElement;
-        // El valor final queda en el HTML (SEO / sin JS); fuera de pantalla se pone a 0 para contarlo luego
-        if (!entry.isIntersecting) {
-          if (entry.boundingClientRect.top > 0) el.textContent = '0';
-          return;
-        }
-        io.unobserve(el);
-        run(el);
-      });
-    },
-    { threshold: 0.6 },
-  );
-  els.forEach((el) => io.observe(el));
-}
-
-/* ------------------------------------------------------------------ */
-/* Foco de luz bajo el cursor                                          */
-/* ------------------------------------------------------------------ */
-export function initSpotlight() {
-  if (!window.matchMedia('(hover: hover)').matches) return;
-  document.addEventListener(
-    'pointermove',
-    (e) => {
-      const card = (e.target as Element | null)?.closest?.('[data-spotlight]') as HTMLElement | null;
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    },
-    { passive: true },
-  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -168,70 +115,6 @@ export function initHeaderAutoHide() {
   });
   // Al recibir el foco con el teclado siempre se muestra
   header.addEventListener('focusin', () => (header.dataset.hidden = 'false'));
-}
-
-/* ------------------------------------------------------------------ */
-/* Raíl de la experiencia                                              */
-/* ------------------------------------------------------------------ */
-export function initTimeline() {
-  const tl = document.querySelector<HTMLElement>('[data-timeline]');
-  if (!tl || reduced()) return;
-  const fill = tl.querySelector<HTMLElement>('.rail-fill');
-  if (!fill) return;
-  let last = '';
-  // Transform directo en el raíl: una variable CSS en la lista recalcularía toda la sección
-  const update = () => {
-    const r = tl.getBoundingClientRect();
-    const start = window.innerHeight * 0.75;
-    const p = Math.min(1, Math.max(0, (start - r.top) / r.height)).toFixed(3);
-    if (p === last) return;
-    last = p;
-    fill.style.transform = `scaleY(${p})`;
-  };
-  fill.style.transform = 'scaleY(0)';
-  scrollCallbacks.push(update);
-  onScroll();
-}
-
-/* ------------------------------------------------------------------ */
-/* Proyectos: la tarjeta de debajo se encoge al apilarse la siguiente  */
-/* ------------------------------------------------------------------ */
-export function initStack() {
-  const cards = [...document.querySelectorAll<HTMLElement>('[data-stack]')];
-  if (cards.length < 2 || reduced()) return;
-  const mq = window.matchMedia('(min-width: 1024px) and (min-height: 760px)');
-  // Solo transform y opacity (del velo): se componen en la GPU. Un filter: brightness() sobre
-  // una tarjeta entera obligaba a repintarla en cada frame de scroll.
-  const veils = cards.map((c) => c.querySelector<HTMLElement>('.veil'));
-  const last: string[] = [];
-  const update = () => {
-    if (!mq.matches) return;
-    const vh = window.innerHeight;
-    const tops = cards.map((c) => c.getBoundingClientRect().top);
-    cards.forEach((card, i) => {
-      const next = tops[i + 1];
-      if (next === undefined) return;
-      // 0 cuando la siguiente está abajo del todo, 1 cuando ya la tapa
-      const p = Math.min(1, Math.max(0, 1 - (next - tops[i]) / vh));
-      const key = p.toFixed(3);
-      if (last[i] === key) return; // sin cambios: no se toca el DOM
-      last[i] = key;
-      card.style.transform = p > 0 ? `scale(${(1 - p * 0.06).toFixed(4)})` : '';
-      const veil = veils[i];
-      if (veil) veil.style.opacity = (p * 0.5).toFixed(3);
-    });
-  };
-  mq.addEventListener('change', () => {
-    if (!mq.matches) {
-      cards.forEach((c, i) => {
-        c.style.transform = '';
-        if (veils[i]) veils[i]!.style.opacity = '';
-      });
-      last.length = 0;
-    } else update();
-  });
-  scrollCallbacks.push(update);
-  onScroll();
 }
 
 /* ------------------------------------------------------------------ */

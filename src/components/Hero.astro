@@ -1,12 +1,12 @@
 ---
 /**
- * Portada: nombre enorme con brillo metálico sobre un "horizonte" iluminado en violeta,
- * propuesta de valor, CTAs y cifras verificables. Todo HTML/CSS (la entrada es CSS puro,
- * no espera al JS), así el LCP es el propio titular.
+ * Hoja 01: nombre rotulado, rol, acciones (CV y proyectos), sello de disponibilidad y la figura 1:
+ * la arquitectura real de ARCH ("de la API a la App Store") dibujada como plano. El trazo se
+ * dibuja una vez al cargar (plotter, solo CSS + clase .is-in); sin JS o con movimiento reducido
+ * se ve entera. Dos versiones de la figura: horizontal (≥ md) y vertical (móvil), ambas SVG inline.
+ * El LCP es el propio titular (texto).
  */
-import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import photo from '@/assets/img/Yo.webp';
 import { getT, type Locale } from '@/i18n';
 import { getPro, LINKS } from '@/lib/pro-content';
 
@@ -18,182 +18,328 @@ const t = getT(locale);
 const p = getPro(locale);
 const es = locale === 'es';
 const d = (s: number) => `--d:${s}s`;
+const year = new Date().getFullYear();
 
-type Stat = { value: number; prefix?: string; suffix?: string; label: string };
-const stats: Stat[] = es
-  ? [
-      { value: 5, label: 'apps publicadas en App Store y Google Play' },
-      { value: 2024, label: 'publicando software en producción' },
-      { value: 2, label: 'titulaciones técnicas: DAW y SMR' },
-      { value: 100, label: 'en Lighthouse: esta web también es portfolio' },
-    ]
-  : [
-      { value: 5, label: 'apps shipped to the App Store and Google Play' },
-      { value: 2024, label: 'shipping software to production' },
-      { value: 2, label: 'vocational degrees: DAW and SMR' },
-      { value: 100, label: 'on Lighthouse: this site is part of the portfolio' },
-    ];
+const L = es
+  ? {
+      role: 'Desarrollador full-stack',
+      tagline: 'Producto completo, de la API a la App Store.',
+      stamp: 'Disponible',
+      stampWhere: 'Zaragoza o remoto',
+      fig: 'Fig. 1 — ARCH: arquitectura en producción',
+      figAlt:
+        'Diagrama de la arquitectura de ARCH: la app iOS (React Native y Expo) habla por HTTPS con una API en .NET 9 que guarda los datos en PostgreSQL; el chat en tiempo real va por SignalR; los pagos con Stripe; los tickets con Apple Wallet; un panel de administración en Vue 3; y la app se publica en App Store.',
+      dim: 'De la API a la App Store',
+      n: {
+        ios: ['App iOS', 'React Native · Expo'],
+        api: ['API .NET 9', 'Backend en C#'],
+        db: ['PostgreSQL', 'Datos'],
+        rt: ['SignalR', 'Chat en tiempo real'],
+        pay: ['Stripe', 'Suscripciones'],
+        wallet: ['Apple Wallet', 'Tickets'],
+        admin: ['Panel Vue 3', 'Administración'],
+        store: ['App Store', 'Publicada'],
+      },
+      e: { https: 'HTTPS', sql: 'SQL', ws: 'WebSocket', pub: 'publicación' },
+      tb: [
+        ['Autor', 'Gabriel Saiz'],
+        ['Base', 'Zaragoza · Remoto'],
+        ['Especialidad', '.NET · Vue · React Native'],
+        ['Hoja', '01 / 06'],
+        ['Rev.', String(year)],
+      ],
+    }
+  : {
+      role: 'Full-stack developer',
+      tagline: 'The whole product, from the API to the App Store.',
+      stamp: 'Available',
+      stampWhere: 'Zaragoza or remote',
+      fig: 'Fig. 1 — ARCH: architecture in production',
+      figAlt:
+        'Architecture diagram of ARCH: the iOS app (React Native and Expo) talks over HTTPS to a .NET 9 API that stores data in PostgreSQL; real-time chat runs on SignalR; payments on Stripe; tickets on Apple Wallet; a Vue 3 admin panel; and the app is published on the App Store.',
+      dim: 'From the API to the App Store',
+      n: {
+        ios: ['iOS app', 'React Native · Expo'],
+        api: ['.NET 9 API', 'C# backend'],
+        db: ['PostgreSQL', 'Data'],
+        rt: ['SignalR', 'Real-time chat'],
+        pay: ['Stripe', 'Subscriptions'],
+        wallet: ['Apple Wallet', 'Tickets'],
+        admin: ['Vue 3 panel', 'Administration'],
+        store: ['App Store', 'Live'],
+      },
+      e: { https: 'HTTPS', sql: 'SQL', ws: 'WebSocket', pub: 'release' },
+      tb: [
+        ['Author', 'Gabriel Saiz'],
+        ['Based in', 'Zaragoza · Remote'],
+        ['Speciality', '.NET · Vue · React Native'],
+        ['Sheet', '01 / 06'],
+        ['Rev.', String(year)],
+      ],
+    };
+
+type Key = keyof typeof L.n;
+type Box = { k: Key; x: number; y: number; w: number; h: number; tone?: 'main' | 'end' };
+type Edge = { d: string; label?: string; lx?: number; ly?: number; anchor?: 'start' | 'middle' | 'end'; dash?: boolean };
+type Fig = { vb: string; boxes: Box[]; edges: Edge[]; dots: [number, number][]; dim: { d: string; ticks: string; tx: number; ty: number; rotate?: boolean }; cap: [number, number] };
+
+// Horizontal (escritorio/tablet)
+const wide: Fig = {
+  vb: '0 0 640 396',
+  boxes: [
+    { k: 'rt', x: 250, y: 30, w: 150, h: 56 },
+    { k: 'pay', x: 470, y: 30, w: 146, h: 56 },
+    { k: 'ios', x: 24, y: 150, w: 150, h: 66, tone: 'main' },
+    { k: 'api', x: 250, y: 150, w: 150, h: 66, tone: 'main' },
+    { k: 'db', x: 470, y: 150, w: 146, h: 66 },
+    { k: 'store', x: 24, y: 278, w: 150, h: 56, tone: 'end' },
+    { k: 'admin', x: 250, y: 278, w: 150, h: 56 },
+    { k: 'wallet', x: 470, y: 278, w: 146, h: 56 },
+  ],
+  edges: [
+    { d: 'M174 183 H250', label: L.e.https, lx: 212, ly: 176, anchor: 'middle' },
+    { d: 'M400 183 H470', label: L.e.sql, lx: 435, ly: 176, anchor: 'middle' },
+    { d: 'M325 150 V86' },
+    { d: 'M250 58 H99 V150', label: L.e.ws, lx: 106, ly: 112, anchor: 'start', dash: true },
+    { d: 'M380 150 V118 H543 V86' },
+    { d: 'M325 216 V278' },
+    { d: 'M380 216 V246 H543 V278' },
+    { d: 'M99 216 V278', label: L.e.pub, lx: 106, ly: 252, anchor: 'start' },
+  ],
+  dots: [
+    [174, 183], [250, 183], [400, 183], [470, 183], [325, 150], [325, 216], [99, 216], [99, 150],
+  ],
+  // Cota: del borde izquierdo de App Store al derecho de la API
+  dim: { d: 'M24 372 H400', ticks: 'M24 350 V380 M400 340 V380 M19 377 L29 367 M395 377 L405 367', tx: 212, ty: 365 },
+  cap: [24, 414],
+};
+
+// Vertical (móvil): cadena principal a la izquierda y servicios conectados por un bus a la derecha
+const tall: Fig = {
+  vb: '0 0 340 440',
+  boxes: [
+    { k: 'store', x: 30, y: 16, w: 140, h: 56, tone: 'end' },
+    { k: 'ios', x: 30, y: 112, w: 140, h: 62, tone: 'main' },
+    { k: 'rt', x: 192, y: 112, w: 140, h: 56 },
+    { k: 'api', x: 30, y: 214, w: 140, h: 62, tone: 'main' },
+    { k: 'pay', x: 192, y: 200, w: 140, h: 56 },
+    { k: 'db', x: 30, y: 316, w: 140, h: 62 },
+    { k: 'wallet', x: 192, y: 288, w: 140, h: 56 },
+    { k: 'admin', x: 192, y: 376, w: 140, h: 56 },
+  ],
+  edges: [
+    { d: 'M100 112 V72', label: L.e.pub, lx: 106, ly: 96, anchor: 'start' },
+    { d: 'M100 214 V174', label: L.e.https, lx: 106, ly: 198, anchor: 'start' },
+    { d: 'M100 316 V276', label: L.e.sql, lx: 106, ly: 300, anchor: 'start' },
+    { d: 'M170 140 H192', dash: true },
+    { d: 'M170 245 H181 V140 M181 245 V404 M181 228 H192 M181 316 H192 M181 404 H192' },
+  ],
+  dots: [
+    [100, 112], [100, 174], [100, 214], [100, 276], [100, 316], [170, 245],
+  ],
+  dim: { d: 'M14 16 V276', ticks: 'M8 16 H26 M8 276 H26 M9 21 L19 11 M9 281 L19 271', tx: 0, ty: 0, rotate: true },
+  cap: [14, 470],
+};
+const figs = [
+  { f: wide, cls: 'hidden md:block', key: 'wide' },
+  { f: tall, cls: 'md:hidden', key: 'tall' },
+];
 ---
 
-<section class="hero relative isolate flex min-h-svh flex-col overflow-x-clip">
-  <!-- Fondo (la rejilla es la común de la web): halo violeta y horizonte (planeta) con el borde iluminado -->
-  <div aria-hidden="true" class="hero-bg pointer-events-none absolute inset-x-0 top-0 -z-10">
-    <div class="hero-bg-inner">
-      <div class="halo"></div>
-      <div class="horizon"></div>
-    </div>
-  </div>
-
-  <div class="container-main flex flex-1 flex-col items-center justify-center pb-10 pt-32 text-center sm:pt-36">
-    <a href="#contacto" class="badge intro group !gap-2.5 !py-1 !pl-1 !pr-3.5" style={d(0)}>
-      <Image src={photo} alt="" width={28} height={28} densities={[1, 2]} class="h-7 w-7 rounded-full object-cover grayscale" loading="eager" />
-      <span class="dot-live"></span>
-      <span class="sm:hidden">{es ? 'Disponible · Zaragoza o remoto' : 'Available · Zaragoza or remote'}</span>
-      <span class="hidden sm:inline">{p.hero.availability}</span>
-    </a>
-
-    <h1 class="display intro mt-7 text-[clamp(3.6rem,17vw,11.5rem)]" style={d(0.08)}>
-      <span class="text-metal block pb-[0.04em]">{t.hero.name}</span>
-      <span class="sr-only">— {t.hero.title}</span>
-    </h1>
-
-    <p class="intro mt-5 text-[clamp(1.35rem,4.6vw,2.4rem)] font-medium leading-tight tracking-[-0.03em] text-ink/90" style={d(0.18)}>
-      {es ? 'Desarrollador' : ''} <span class="serif text-gold text-[1.12em]">full-stack</span> {es ? '' : 'developer'}
-      <span class="text-ink/40" aria-hidden="true">—</span> {es ? 'producto completo, de la API a la App Store.' : 'the whole product, from the API to the App Store.'}
-    </p>
-
-    <p class="lead intro mx-auto mt-5 max-w-xl" style={d(0.28)}>{p.hero.lead}</p>
-
-    <div class="intro mt-9 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center" style={d(0.38)}>
-      <a href={LINKS.cv} download="Gabriel-Saiz-CV.pdf" data-umami-event="descargar-cv" class="btn btn-volt justify-between sm:justify-center">
-        {p.hero.cv}
-        <span class="btn-icon"><Icon name="ArrowDown" class="h-4 w-4" strokeWidth={2.4} /></span>
-      </a>
-      <a href="#proyectos" class="btn btn-ghost has-icon justify-between sm:justify-center">
-        {p.hero.projects}
-        <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} /></span>
-      </a>
+<section class="hero relative pt-16" aria-labelledby="hero-title">
+  <div class="container-main grid gap-10 pb-10 pt-8 sm:pt-12 lg:grid-cols-12 lg:gap-8 lg:pb-14 lg:pt-16">
+    <!-- Bloque de título -->
+    <div class="flex flex-col lg:col-span-5 lg:pt-4">
+      <h1 id="hero-title" class="display text-[clamp(4.4rem,22vw,8.6rem)] text-ink">
+        <span class="block">Gabriel</span>{' '}
+        <span class="block">Saiz</span>
+        <span class="sr-only">— {t.hero.title}</span>
+      </h1>
+      <p class="note mt-4 text-line" aria-hidden="true">{L.role}</p>
+      <div class="intro mt-5 flex flex-wrap items-center gap-x-4 gap-y-3" style={d(0.12)}>
+        <p class="stamp" role="note">
+          <span>{L.stamp}</span>
+        </p>
+        <p class="note text-ink/75">{L.stampWhere}</p>
+      </div>
+      <p class="mt-7 text-[clamp(1.25rem,4.2vw,1.6rem)] font-semibold leading-snug tracking-[-0.015em] text-ink">
+        {L.tagline}
+      </p>
+      <p class="lead mt-3 max-w-md">{p.hero.lead}</p>
+      <div class="intro mt-8 flex flex-col gap-3 sm:flex-row" style={d(0.3)}>
+        <a href={LINKS.cv} download="Gabriel-Saiz-CV.pdf" data-umami-event="descargar-cv" class="btn btn-volt justify-between sm:justify-center">
+          {p.hero.cv}
+          <span class="btn-icon"><Icon name="ArrowDown" class="h-4 w-4" strokeWidth={2.2} /></span>
+        </a>
+        <a href="#proyectos" class="btn btn-ghost justify-between sm:justify-center">
+          {p.hero.projects}
+          <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} /></span>
+        </a>
+      </div>
     </div>
 
-    <p class="intro mt-6 text-[13px] tracking-wide text-ink/60" style={d(0.46)}>{t.hero.proof}</p>
-  </div>
-
-  <!-- Cifras -->
-  <div class="container-main relative pb-8 sm:pb-12">
-    <dl class="stats intro grid grid-cols-2 overflow-hidden rounded-3xl lg:grid-cols-4" style={d(0.55)}>
+    <!-- Figura 1: arquitectura de ARCH -->
+    <figure class="sheet crop intro self-start p-3 sm:p-5 lg:col-span-7" style={d(0.2)} aria-labelledby="fig-1" data-plot>
       {
-        stats.map((s) => (
-          <div class="stat flex flex-col gap-1.5 p-5 text-left sm:p-6">
-            <dt class="order-2 text-[12.5px] leading-snug text-ink/55">{s.label}</dt>
-            <dd class="order-1 text-[clamp(2rem,6vw,2.8rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
-              {s.prefix && <span class="text-acid">{s.prefix}</span>}
-              <span>{s.value}</span>
-              {s.suffix && <span class="text-acid">{s.suffix}</span>}
-            </dd>
+        figs.map(({ f, cls, key }) => (
+          <svg
+            class:list={['fig block h-auto w-full', cls]}
+            viewBox={f.vb}
+            role="img"
+            aria-label={L.figAlt}
+            style="--len:1"
+            data-fig={key}
+          >
+            <g class="edges" fill="none">
+              {f.edges.map((e, i) => (
+                <path class:list={['plot', e.dash && 'dash']} d={e.d} pathLength="1" style={`--o:${i + 2}`} />
+              ))}
+            </g>
+            <g class="dims plot-fade" style="--o:6">
+              <path class="dim" d={f.dim.d} />
+              <path class="dim" d={f.dim.ticks} />
+              {f.dim.rotate ? (
+                <text class="dim-t" x="0" y="0" text-anchor="middle" transform={`translate(${f.dim.d.match(/M(\d+)/)?.[1] ?? 14} 146) rotate(-90) translate(0 -5)`}>
+                  {L.dim}
+                </text>
+              ) : (
+                <text class="dim-t" x={f.dim.tx} y={f.dim.ty} text-anchor="middle">
+                  {L.dim}
+                </text>
+              )}
+            </g>
+            {f.boxes.map((b, i) => (
+              <g class:list={['node', b.tone]}>
+                <rect class="plot" x={b.x} y={b.y} width={b.w} height={b.h} pathLength="1" style={`--o:${i * 0.5}`} />
+                <text class="plot-fade n-t" x={b.x + 12} y={b.y + (b.h > 60 ? 30 : 26)} style={`--o:${i * 0.5}`}>
+                  {L.n[b.k][0]}
+                </text>
+                <text class="plot-fade n-s" x={b.x + 12} y={b.y + (b.h > 60 ? 50 : 44)} style={`--o:${i * 0.5}`}>
+                  {L.n[b.k][1]}
+                </text>
+              </g>
+            ))}
+            {f.edges
+              .filter((e) => e.label)
+              .map((e) => (
+                <text class="plot-fade e-t" x={e.lx} y={e.ly} text-anchor={e.anchor} style="--o:7">
+                  {e.label}
+                </text>
+              ))}
+            <g class="plot-fade" style="--o:7">
+              {f.dots.map(([x, y]) => (
+                <circle class="dot" cx={x} cy={y} r="3" />
+              ))}
+            </g>
+          </svg>
+        ))
+      }
+      <figcaption id="fig-1" class="mt-3 flex items-center justify-between gap-3 border-t border-ink/20 pt-3">
+        <span class="note text-ink/75">{L.fig}</span>
+        <a href={LINKS.appStore} target="_blank" rel="noopener noreferrer" data-umami-event="app-store" class="note link-u -my-3 inline-flex min-h-11 shrink-0 items-center gap-1 text-line">
+          App Store <Icon name="ArrowUpRight" class="h-3.5 w-3.5" strokeWidth={2} />
+        </a>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Cajetín de la hoja 01 -->
+  <div class="container-main pb-6">
+    <dl class="tb intro grid-cols-2 sm:grid-cols-5" style={d(0.4)}>
+      {
+        L.tb.map(([k, v], i) => (
+          <div class:list={[i === 2 && 'col-span-2 sm:col-span-1', 'bg-sheet']}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
           </div>
         ))
       }
     </dl>
-    <a href="#stack" class="scroll-cue intro mx-auto mt-8 hidden w-fit flex-col items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-ink/60 sm:flex" style={d(0.7)}>
-      Scroll
-      <span class="cue-line" aria-hidden="true"></span>
-    </a>
   </div>
 </section>
 
 <style>
-  /* La estela del horizonte no se corta al acabar la portada: la capa de fondo se alarga 50vh por
-     debajo (sobre la sección del Stack, que no tiene fondo propio) y se apaga poco a poco con una
-     máscara, así las dos secciones parecen un mismo fondo. */
-  .hero-bg {
-    height: calc(100% + 50vh);
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 85vh), transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 85vh), transparent 100%);
+  .fig {
+    font-family: var(--font-display);
+    overflow: visible;
+    word-spacing: 0.18em;
   }
-  .hero-bg-inner {
-    position: absolute;
-    inset: 0 0 50vh 0;
+  .fig[data-fig='tall'] .n-s {
+    font-size: 10px;
   }
-  .halo {
-    position: absolute;
-    left: 50%;
-    top: 34%;
-    width: min(1100px, 160vw);
-    height: 620px;
-    transform: translate(-50%, -50%);
-    background:
-      radial-gradient(closest-side, rgba(139, 92, 246, 0.16), transparent 70%),
-      radial-gradient(40% 50% at 20% 60%, rgba(124, 58, 237, 0.12), transparent 70%);
+  .fig .edges path {
+    stroke: var(--line);
+    stroke-width: 1.5;
   }
-  /* Planeta: un círculo enorme cuyo borde superior se ilumina como un eclipse */
-  .horizon {
-    position: absolute;
-    left: 50%;
-    top: 74%;
-    width: max(180vw, 1500px);
-    aspect-ratio: 1;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    background: radial-gradient(closest-side, #0b0b0e 96%, #121014);
-    box-shadow:
-      inset 0 2px 0 rgba(196, 181, 253, 0.55),
-      inset 0 30px 80px -40px rgba(139, 92, 246, 0.5),
-      0 -2px 30px rgba(139, 92, 246, 0.25),
-      0 -40px 160px -30px rgba(139, 92, 246, 0.4);
+  /* El trazo discontinuo (WebSocket) sale entero al acabar el dibujo */
+  .fig .edges path.dash {
+    stroke-dasharray: 5 4;
+    stroke-dashoffset: 0;
   }
-  @media (min-width: 1024px) {
-    .horizon {
-      top: 70%;
-    }
+  :global(.js) .fig .edges path.dash {
+    opacity: 0;
+    transition: opacity 0.6s ease 1.2s;
   }
-  .stats {
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(14, 14, 18, 0.82);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  :global(.js [data-plot].is-in) .fig .edges path.dash {
+    opacity: 1;
   }
-  .stat + .stat {
-    border-left: 1px solid rgba(255, 255, 255, 0.07);
+  .node rect {
+    fill: #fbfaff;
+    stroke: var(--ink);
+    stroke-width: 1.25;
   }
-  .stat:nth-child(3) {
-    border-left: none;
+  .node.main rect {
+    stroke: var(--line);
+    stroke-width: 2.25;
   }
-  .stat:nth-child(n + 3) {
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  .node.end rect {
+    fill: var(--line);
+    stroke: var(--line);
   }
-  @media (min-width: 1024px) {
-    .stat:nth-child(3) {
-      border-left: 1px solid rgba(255, 255, 255, 0.07);
-    }
-    .stat:nth-child(n + 3) {
-      border-top: none;
-    }
+  .n-t {
+    font-size: 17px;
+    font-weight: 750;
+    text-transform: uppercase;
+    fill: var(--ink);
   }
-  .cue-line {
-    position: relative;
-    width: 1px;
-    height: 2.5rem;
-    overflow: hidden;
-    background: rgba(255, 255, 255, 0.1);
+  .n-s {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: rgba(26, 20, 48, 0.75);
   }
-  .cue-line::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent, #a78bfa);
-    animation: cue 2.2s var(--ease-out-quart) infinite;
+  .node.end .n-t,
+  .node.end .n-s {
+    fill: #f4f1fa;
   }
-  @keyframes cue {
-    from {
-      transform: translateY(-100%);
-    }
-    to {
-      transform: translateY(100%);
-    }
+  .e-t {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--line);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .cue-line::after {
-      animation: none;
-    }
+  .dot {
+    fill: var(--line);
+  }
+  .dim {
+    stroke: var(--ink);
+    stroke-width: 1;
+    fill: none;
+  }
+  .dim-t {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    fill: var(--ink);
+  }
+  /* Fondo del texto de la cota (corta la línea, como en un plano) */
+  .dims {
+    paint-order: stroke;
+  }
+  .dims .dim-t {
+    stroke: #fbfaff;
+    stroke-width: 6px;
+    stroke-linejoin: round;
   }
 </style>
