@@ -229,6 +229,7 @@ const label = 'mb-2 block text-[13px] font-medium text-ink/70';
     padding: 0.85rem 1rem;
     font-size: 16px;
     color: #ededf2;
+    caret-color: #a78bfa;
     outline: none;
     transition:
       border-color 0.3s ease,
@@ -236,7 +237,8 @@ const label = 'mb-2 block text-[13px] font-medium text-ink/70';
       background-color 0.3s ease;
   }
   .field::placeholder {
-    color: rgba(237, 237, 242, 0.3);
+    /* ≥4.5:1 sobre el fondo del campo (WCAG 1.4.3) */
+    color: rgba(237, 237, 242, 0.5);
   }
   .field:focus {
     border-color: rgba(139, 92, 246, 0.6);

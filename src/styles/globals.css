@@ -109,6 +109,13 @@ video {
   max-width: 100%;
 }
 
+/* Sin palabras sueltas al final de párrafos y ítems (huérfanas) */
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
 .img-fill {
   position: absolute;
   inset: 0;

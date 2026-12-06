@@ -110,7 +110,7 @@ const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Op
         </a>
         <div class="flex items-center justify-between gap-4 text-[14px] text-ink/60">
           <div class="flex gap-5">
-            {SOCIALS.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="hover:text-ink">{s.label}</a>)}
+            {SOCIALS.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="-my-3 inline-flex min-h-11 items-center hover:text-ink">{s.label}</a>)}
           </div>
           <span>Zaragoza · {es ? 'Remoto' : 'Remote'}</span>
         </div>
