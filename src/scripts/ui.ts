@@ -143,10 +143,18 @@ export function initHeader() {
 export function initScrollToTop() {
   const button = document.querySelector<HTMLButtonElement>('[data-scroll-top]');
   if (!button) return;
+  const contactLink = document.querySelector<HTMLAnchorElement>('[data-float-contact]');
+  const contact = document.getElementById('contacto');
   let frame = 0;
   const update = () => {
     frame = 0;
-    button.classList.toggle('is-in', window.scrollY > 400);
+    const past = window.scrollY > 400;
+    button.classList.toggle('is-in', past);
+    if (contactLink) {
+      // Se oculta en cuanto asoma #contacto (y por debajo, en el footer, que ya tiene su botón)
+      const reached = !!contact && contact.getBoundingClientRect().top < innerHeight;
+      contactLink.classList.toggle('is-in', past && !reached);
+    }
   };
   update();
   window.addEventListener(

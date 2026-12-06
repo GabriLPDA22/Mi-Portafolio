@@ -1,7 +1,7 @@
 ---
 /**
- * Sobre mí en formato bento: foto con la hora local de Zaragoza, presentación, cifras
- * (todas verificables en la experiencia), forma de trabajar, ficha y redes.
+ * Sobre mí en formato bento: foto con la hora local de Zaragoza, presentación, forma de trabajar,
+ * ficha y redes. Sin cifras: ya están en el hero (repetirlas aquí solo alargaba la página).
  */
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
@@ -22,30 +22,13 @@ const info = es
       { k: 'Rol', v: 'Full-Stack Developer' },
       { k: 'Base', v: 'Zaragoza · Remoto' },
       { k: 'Especialidad', v: '.NET · Vue · React Native' },
-      { k: 'En producción desde', v: '2024' },
-      { k: 'Formación', v: 'DAW · SMR' },
       { k: 'Idiomas', v: 'Español · Inglés' },
     ]
   : [
       { k: 'Role', v: 'Full-Stack Developer' },
       { k: 'Based in', v: 'Zaragoza · Remote' },
       { k: 'Speciality', v: '.NET · Vue · React Native' },
-      { k: 'Shipping since', v: '2024' },
-      { k: 'Education', v: 'DAW · SMR' },
       { k: 'Languages', v: 'Spanish · English' },
-    ];
-
-// 4 apps con Deveco.it + ARCH; Huvegrym y Tarot Divinidad online; Deveco.it y GOLIVE.
-const stats = es
-  ? [
-      { n: 5, label: 'Apps publicadas en stores' },
-      { n: 2, label: 'Webs de clientes online' },
-      { n: 2, label: 'Empresas en equipo' },
-    ]
-  : [
-      { n: 5, label: 'Apps shipped to the stores' },
-      { n: 2, label: 'Client websites live' },
-      { n: 2, label: 'Companies worked with' },
     ];
 
 const perks = ['Target', 'Code2', 'MessageSquare'];
@@ -97,22 +80,8 @@ const photoAlt = es
         <p class="serif mt-auto text-2xl text-gold">“{t.hero.vibeQuote}”</p>
       </div>
 
-      <!-- Cifras -->
-      <div class="card grid grid-cols-3 gap-2 p-6 sm:p-7 lg:col-span-2" data-reveal style="--delay:.08s">
-        {
-          stats.map((s) => (
-            <div class="flex flex-col gap-2">
-              <span class="text-[clamp(2.4rem,7vw,3.25rem)] font-semibold leading-none tracking-[-0.05em] text-metal" data-count={s.n}>
-                {s.n}
-              </span>
-              <span class="text-[12.5px] leading-snug text-ink/55">{s.label}</span>
-            </div>
-          ))
-        }
-      </div>
-
       <!-- Forma de trabajar -->
-      <ul class="card flex flex-col justify-center gap-4 p-6 sm:p-7 lg:col-span-2" data-reveal style="--delay:.16s">
+      <ul class="card flex flex-col justify-center gap-4 p-6 sm:p-7 lg:col-span-4 lg:flex-row lg:items-center lg:justify-between" data-reveal style="--delay:.08s">
         {
           t.about.bullets.map((b, i) => (
             <li class="flex items-center gap-3.5 text-[15px] font-medium text-ink/85">

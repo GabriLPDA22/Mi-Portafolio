@@ -57,6 +57,8 @@ const projects = t.projects.items.map((item, i) => ({
   n: String(i + 1).padStart(2, '0'),
   m: meta[item.id],
   secondary: 'secondaryCta' in item && item.secondaryCta ? (item.secondaryCta as string) : undefined,
+  role: 'role' in item ? (item.role as string) : undefined,
+  challenge: 'challenge' in item ? (item.challenge as string) : undefined,
 }));
 ---
 
@@ -89,6 +91,22 @@ const projects = t.projects.items.map((item, i) => ({
                   <p class="mt-3 text-[16px] text-ink/70">{p.subtitle}</p>
                   <p class="mt-2 text-[14.5px] leading-relaxed text-ink/50">{p.description}</p>
                 </div>
+                {(p.role || p.challenge) && (
+                  <dl class="grid gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 text-[14px] leading-relaxed sm:p-5">
+                    {p.role && (
+                      <div>
+                        <dt class="text-[12px] font-medium uppercase tracking-[0.12em] text-acid-light">{es ? 'Mi papel' : 'My role'}</dt>
+                        <dd class="mt-1 text-ink/80">{p.role}</dd>
+                      </div>
+                    )}
+                    {p.challenge && (
+                      <div>
+                        <dt class="text-[12px] font-medium uppercase tracking-[0.12em] text-acid-light">{es ? 'El reto' : 'The challenge'}</dt>
+                        <dd class="mt-1 text-ink/80">{p.challenge}</dd>
+                      </div>
+                    )}
+                  </dl>
+                )}
                 <ul class="grid gap-x-6 gap-y-2.5 text-[14px] text-ink/75 sm:grid-cols-2">
                   {p.bullets.map((b) => (
                     <li class="flex items-start gap-2.5">

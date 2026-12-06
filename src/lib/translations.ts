@@ -97,6 +97,8 @@ export const translations = {
           title: 'ARCH',
           subtitle: 'Plataforma de comunidad para Oxford University',
           description: 'App iOS completa con backend escalable y panel de administración.',
+          role: 'App iOS, API en .NET y panel de administración, en un equipo de dos.',
+          challenge: 'Era mi primera publicación con Apple y el proceso tiene muchos baches que Apple no cuenta en su documentación. Los fui resolviendo uno a uno hasta dejar la app publicada en App Store.',
           bullets: [
             'App iOS con React Native + Expo',
             'Tickets digitales con Apple Wallet',
@@ -144,7 +146,7 @@ export const translations = {
     about: {
       title: 'SOBRE MÍ',
       headline: 'Quién hay detrás del código',
-      role: 'Desarrollador web y móvil',
+      role: 'Desarrollador Full-Stack',
       subtitle: 'Construyo productos digitales en producción, con foco en rendimiento y mantenibilidad.',
       favorites: 'Parte del stack que utilizo en proyectos reales',
       bullets: [
@@ -542,6 +544,8 @@ export const translations = {
           title: 'ARCH',
           subtitle: 'Community platform for Oxford University',
           description: 'Complete iOS app with scalable backend and administration panel.',
+          role: 'iOS app, .NET API and admin panel, in a two-person team.',
+          challenge: 'It was my first release with Apple, and the process has plenty of bumps that Apple does not document. I worked through them one by one until the app was live on the App Store.',
           bullets: [
             'iOS app with React Native + Expo',
             'Digital tickets with Apple Wallet',
