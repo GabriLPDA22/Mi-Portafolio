@@ -54,8 +54,8 @@ export const INVENTORY: InventoryItem[] = [
     rarity: 'legendary',
     ...si(LOGOS.REACT),
     note: {
-      es: 'App social multiplataforma publicada en App Store y Google Play (ARCH) y 2 apps más con Deveco.it.',
-      en: 'Cross-platform social app live on the App Store and Google Play (ARCH), plus 2 more apps with Deveco.it.',
+      es: 'App social para iOS publicada en App Store (ARCH) y 2 apps más con Deveco.it en App Store y Google Play.',
+      en: 'iOS social app live on the App Store (ARCH), plus 2 more apps with Deveco.it on the App Store and Google Play.',
     },
   },
   {

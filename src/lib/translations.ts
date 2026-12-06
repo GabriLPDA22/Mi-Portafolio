@@ -207,7 +207,7 @@ export const translations = {
           location: 'Zaragoza · Remoto',
           description: 'Desarrollo end-to-end de productos digitales: de la idea a la publicación en stores.',
           bullets: [
-            'App social multiplataforma (React Native + Expo) publicada en App Store y Google Play',
+            'ARCH: app social para iOS (React Native + Expo) publicada en App Store, desarrollada en un equipo de dos',
             'Suscripciones premium con Stripe y compras in-app en iOS',
             'Mensajería en tiempo real con SignalR y backend .NET 8 + PostgreSQL en producción',
             'Panel de administración en Vue 3 + TypeScript e integración con Apple Wallet',
@@ -819,7 +819,7 @@ export const translations = {
           location: 'Zaragoza · Remote',
           description: 'End-to-end development of digital products: from idea to store release.',
           bullets: [
-            'Cross-platform social app (React Native + Expo) live on the App Store and Google Play',
+            'ARCH: iOS social app (React Native + Expo) live on the App Store, built in a two-person team',
             'Premium subscriptions with Stripe and iOS in-app purchases',
             'Real-time messaging with SignalR and a .NET 8 + PostgreSQL backend in production',
             'Admin panel in Vue 3 + TypeScript and Apple Wallet integration',
