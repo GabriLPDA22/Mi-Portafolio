@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T15:55:57.330Z",
+  "title": "Design System: gabriel.codes",
+  "extensions": {
+    "colorMeta": {
+      "diazo-violet": {
+        "role": "primary",
+        "displayName": "Diazo Violet",
+        "canonical": "#5430c8",
+        "tonalRamp": [
+          "#20144a",
+          "#331e77",
+          "#4528a4",
+          "#5430c8",
+          "#876ed9",
+          "#b2a2e6",
+          "#d9d1f3",
+          "#f1eefb"
+        ]
+      },
+      "diazo-violet-deep": {
+        "role": "primary",
+        "displayName": "Deep Diazo Violet",
+        "canonical": "#43249f",
+        "tonalRamp": [
+          "#1b103e",
+          "#291760",
+          "#381e83",
+          "#43249f",
+          "#7b66bc",
+          "#aa9cd4",
+          "#d6cfea",
+          "#f0edf7"
+        ]
+      },
+      "revision-red": {
+        "role": "tertiary",
+        "displayName": "Revision Red",
+        "canonical": "#c23a2e",
+        "tonalRamp": [
+          "#41171c",
+          "#6f2422",
+          "#9d3029",
+          "#c23a2e",
+          "#d4756d",
+          "#e4a6a1",
+          "#f2d4d1",
+          "#faefee"
+        ]
+      },
+      "violet-black-ink": {
+        "role": "neutral",
+        "displayName": "Violet-Black Ink",
+        "canonical": "#1a1430",
+        "tonalRamp": [
+          "#0d0a18",
+          "#1a1430",
+          "#3c3650",
+          "#5f5a70",
+          "#827d90",
+          "#a7a3b2",
+          "#cdcad5",
+          "#ebe9f0"
+        ]
+      },
+      "lilac-paper": {
+        "role": "neutral",
+        "displayName": "Lilac Paper",
+        "canonical": "#f4f1fa",
+        "tonalRamp": [
+          "#4a4560",
+          "#77718f",
+          "#a39eb8",
+          "#c9c3dc",
+          "#ddd8ec",
+          "#ebe6f5",
+          "#f4f1fa",
+          "#fbfaff"
+        ]
+      },
+      "sheet-white": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#fbfaff",
+        "tonalRamp": [
+          "#4d4a5c",
+          "#7a7790",
+          "#a8a5bc",
+          "#cfcce0",
+          "#e6e3f2",
+          "#f2f0fa",
+          "#f7f5fc",
+          "#fbfaff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero name; project titles and the footer sign-off at smaller clamps. Condensed uppercase lettering."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sheet (section) titles, uppercase, balanced, max 18ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, role and capability titles, uppercase; sized up in place (1.7 to 2rem)."
+      },
+      "body-lead": {
+        "displayName": "Body lead",
+        "purpose": "Section and hero leads at ink 86%."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and paragraphs; lists at 14.5px; 65 to 70ch measure."
+      },
+      "label": {
+        "displayName": "Label / annotation",
+        "purpose": "Mono uppercase for sheet numbers, captions, data keys, status strips, form labels. Never a kicker above a title."
+      },
+      "button": {
+        "displayName": "Button / nav lettering",
+        "purpose": "Buttons and desktop nav links, uppercase condensed."
+      }
+    },
+    "rules": [
+      {
+        "name": "rule",
+        "value": "rgba(26, 20, 48, 0.14)",
+        "purpose": "Hairline separators (--rule)."
+      },
+      {
+        "name": "rule-strong",
+        "value": "rgba(26, 20, 48, 0.32)",
+        "purpose": "Sheet frames, title-block cells, chips (--rule-strong)."
+      },
+      {
+        "name": "grid-minor",
+        "value": "rgba(84, 48, 200, 0.06)",
+        "purpose": "16px drawing grid on the body."
+      },
+      {
+        "name": "grid-major",
+        "value": "rgba(84, 48, 200, 0.13)",
+        "purpose": "80px drawing grid on the body and mobile menu."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "floating-control",
+        "value": "0 8px 20px -10px rgba(26,20,48,.6)",
+        "purpose": "Only the scroll-to-top and floating phone CTA, which float over the page."
+      },
+      {
+        "name": "stamp-double-rule",
+        "value": "inset 0 0 0 2px var(--paper), inset 0 0 0 3px rgba(194,58,46,.55)",
+        "purpose": "Inset second rule on the revision stamp; not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Hero intro (0.9s, 14px rise), header hide/show (0.5s), mobile menu wipe (0.6s), button icon nudge (0.4s)."
+      },
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Plotter draw of [data-plot] line work (1.6s, 0.12s stagger)."
+      },
+      {
+        "name": "state-change",
+        "value": "0.2s to 0.25s ease",
+        "purpose": "Colour, background and border transitions on buttons, links, nav, fields."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Drawings render complete, intro removed, smooth scroll off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "crop": {
+      "size": "14px",
+      "stroke": "1.5px",
+      "offset": "-7px",
+      "corners": "top-left, bottom-right",
+      "color": "var(--line)"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Violet-filled square button for the main action (CV, contact, App Store, submit).",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Descargar CV <span class=\"ds-btn-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/></svg></span></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;min-height:3rem;padding:.7rem 1.1rem;border:1.5px solid #1a1430;border-radius:0;font-family:\"Archivo Condensed\",\"Arial Narrow\",sans-serif;font-size:16px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;text-decoration:none;color:#1a1430;background:#fbfaff;transition:background-color .25s ease,color .25s ease,border-color .25s ease}.ds-btn-icon{display:inline-grid;place-items:center;transition:transform .4s cubic-bezier(.16,1,.3,1)}.ds-btn:hover .ds-btn-icon{transform:translate(2px,-2px)}.ds-btn:focus-visible{outline:2px solid #5430c8;outline-offset:3px}.ds-btn-primary{border-color:#5430c8;background:#5430c8;color:#f4f1fa}.ds-btn-primary:hover{background:#43249f;border-color:#43249f}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Ink-outlined square button for the secondary action; inverts to ink on hover.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Contacto <span class=\"ds-btn-ghost-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></span></a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;min-height:3rem;padding:.7rem 1.1rem;border:1.5px solid #1a1430;border-radius:0;font-family:\"Archivo Condensed\",\"Arial Narrow\",sans-serif;font-size:16px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#1a1430;background:#fbfaff;transition:background-color .25s ease,color .25s ease}.ds-btn-ghost-icon{display:inline-grid;transition:transform .4s cubic-bezier(.16,1,.3,1)}.ds-btn-ghost:hover{background:#1a1430;color:#f4f1fa}.ds-btn-ghost:hover .ds-btn-ghost-icon{transform:translate(2px,-2px)}.ds-btn-ghost:focus-visible{outline:2px solid #5430c8;outline-offset:3px}"
+    },
+    {
+      "name": "Technical Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Form field as a line on a technical form: mono label above, ink baseline, violet on focus, red when invalid.",
+      "html": "<label class=\"ds-field-wrap\"><span class=\"ds-field-label\">Nombre</span><input class=\"ds-field\" placeholder=\"Tu nombre\" /></label>",
+      "css": ".ds-field-wrap{display:block;max-width:22rem}.ds-field-label{display:block;margin-bottom:.25rem;font-family:\"Geist Mono\",ui-monospace,monospace;font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(26,20,48,.8)}.ds-field{width:100%;border:0;border-bottom:1.5px solid rgba(26,20,48,.55);border-radius:0;background:transparent;padding:.55rem .1rem .6rem;font-family:Geist,system-ui,sans-serif;font-size:16px;color:#1a1430;outline:none;caret-color:#5430c8;transition:border-color .2s ease,background-color .2s ease}.ds-field::placeholder{color:rgba(26,20,48,.68)}.ds-field:focus{border-color:#5430c8;background-color:rgba(84,48,200,.05)}.ds-field:focus-visible{outline:2px solid #5430c8;outline-offset:2px}.ds-field:user-invalid{border-color:#c23a2e}"
+    },
+    {
+      "name": "Sheet Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Header nav as ruled cells with mono sheet numbers; the sheet in view is filled with ink.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\"><span class=\"ds-nav-n\">02</span>Proyectos</a><a class=\"ds-nav-link\" href=\"#\" aria-current=\"true\"><span class=\"ds-nav-n\">03</span>Experiencia</a><a class=\"ds-nav-link\" href=\"#\"><span class=\"ds-nav-n\">04</span>Capacidades</a></nav>",
+      "css": ".ds-nav{display:flex;height:64px;align-items:stretch;background:rgba(244,241,250,.94);border-bottom:1px solid rgba(26,20,48,.32)}.ds-nav-link{display:inline-flex;align-items:center;gap:.45rem;padding-inline:.95rem;border-left:1px solid rgba(26,20,48,.14);font-family:\"Archivo Condensed\",\"Arial Narrow\",sans-serif;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:rgba(26,20,48,.78);transition:color .2s ease,background-color .2s ease}.ds-nav-link:last-child{border-right:1px solid rgba(26,20,48,.14)}.ds-nav-n{font-family:\"Geist Mono\",ui-monospace,monospace;font-size:10.5px;font-weight:500;color:#5430c8}.ds-nav-link:hover{color:#1a1430;background:rgba(84,48,200,.06)}.ds-nav-link[aria-current=\"true\"]{color:#f4f1fa;background:#1a1430}.ds-nav-link[aria-current=\"true\"] .ds-nav-n{color:#c9bcf5}.ds-nav-link:focus-visible{outline:2px solid #5430c8;outline-offset:-2px}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Square mono tag for technology lists; not interactive.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip\">.NET 9</li><li class=\"ds-chip\">PostgreSQL</li><li class=\"ds-chip\">React Native</li></ul>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}.ds-chip{display:inline-flex;align-items:center;border:1px solid rgba(26,20,48,.32);padding:.2rem .5rem;font-family:\"Geist Mono\",ui-monospace,monospace;font-size:11.5px;font-weight:500;color:rgba(26,20,48,.8);background:#fbfaff}"
+    },
+    {
+      "name": "Cropped Sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "The container: sheet-white surface, 1px frame, violet crop marks at two corners, no shadow.",
+      "html": "<article class=\"ds-sheet\"><h3 class=\"ds-sheet-title\">ARCH</h3><p class=\"ds-sheet-body\">App iOS, API .NET 9, panel Vue 3 y pagos con Stripe.</p><ol class=\"ds-callouts\"><li><span class=\"ds-callout\">1</span>SignalR chat</li><li><span class=\"ds-callout\">2</span>Apple Wallet</li></ol></article>",
+      "css": ".ds-sheet{position:relative;max-width:26rem;margin:12px;padding:24px;background:#fbfaff;border:1px solid rgba(26,20,48,.32)}.ds-sheet::before,.ds-sheet::after{content:\"\";position:absolute;width:14px;height:14px;border-color:#5430c8;border-style:solid;pointer-events:none}.ds-sheet::before{top:-7px;left:-7px;border-width:1.5px 0 0 1.5px}.ds-sheet::after{bottom:-7px;right:-7px;border-width:0 1.5px 1.5px 0}.ds-sheet-title{margin:0;font-family:\"Archivo Condensed\",\"Arial Narrow\",sans-serif;font-weight:750;font-size:2.6rem;line-height:.88;text-transform:uppercase;color:#1a1430}.ds-sheet-body{margin:.75rem 0 1rem;font-family:Geist,system-ui,sans-serif;font-size:15px;line-height:1.625;color:rgba(26,20,48,.75)}.ds-callouts{list-style:none;margin:0;padding:0;display:grid;gap:.75rem;font-family:Geist,system-ui,sans-serif;font-size:14.5px;color:rgba(26,20,48,.85)}.ds-callouts li{display:flex;align-items:center;gap:.75rem}.ds-callout{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border:1.5px solid #5430c8;border-radius:50%;font-family:\"Geist Mono\",ui-monospace,monospace;font-size:11px;font-weight:600;color:#5430c8;background:#fbfaff}"
+    },
+    {
+      "name": "Title Block",
+      "kind": "custom",
+      "description": "Ruled data cells: mono uppercase key over a Geist 600 value. Used for sheet data, roles, education, facts.",
+      "html": "<dl class=\"ds-tb\"><div><dt>Autor</dt><dd>Gabriel Saiz</dd></div><div><dt>Base</dt><dd>Zaragoza · Remoto</dd></div><div><dt>Hoja</dt><dd>01 / 06</dd></div></dl>",
+      "css": ".ds-tb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:1px solid rgba(26,20,48,.32);border-left:1px solid rgba(26,20,48,.32)}.ds-tb>div{border-right:1px solid rgba(26,20,48,.32);border-bottom:1px solid rgba(26,20,48,.32);padding:.6rem .8rem;background:#fbfaff;min-width:0}.ds-tb dt{font-family:\"Geist Mono\",ui-monospace,monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(26,20,48,.78)}.ds-tb dd{margin:.2rem 0 0;font-family:Geist,system-ui,sans-serif;font-weight:600;font-size:14.5px;color:#1a1430}"
+    },
+    {
+      "name": "Revision Stamp",
+      "kind": "custom",
+      "refersTo": "stamp",
+      "description": "The single red-ink stamp per view (AVAILABLE, RECEIVED).",
+      "html": "<p class=\"ds-stamp\">Disponible</p>",
+      "css": ".ds-stamp{display:inline-flex;align-items:center;margin:12px;border:2px solid #c23a2e;padding:.3rem .7rem;font-family:\"Archivo Condensed\",\"Arial Narrow\",sans-serif;font-weight:750;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#c23a2e;background:#f4f1fa;transform:rotate(-3deg);box-shadow:inset 0 0 0 2px #f4f1fa,inset 0 0 0 3px rgba(194,58,46,.55)}"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "description": "Opening of every sheet: ink cut line, headline with nothing above it, closing row with the sheet-number cell.",
+      "html": "<div class=\"ds-head\"><h2 class=\"ds-h2\">Proyectos en producción</h2><p class=\"ds-lead\">Lo que he construido y dónde está.</p><div class=\"ds-head-foot\"><p class=\"ds-sheet-no\"><span>Proyectos</span><span>02 / 06</span></p></div></div>",
+      "css": ".ds-head{border-top:1.5px solid #1a1430;padding-top:2rem;max-width:44rem}.ds-h2{margin:0;max-width:18ch;font-family:\"Archivo Condensed\",\"Arial Narrow\",sans-serif;font-weight:720;text-transform:uppercase;font-size:clamp(2.3rem,8vw,4.5rem);letter-spacing:-.005em;line-height:.92;color:#1a1430}.ds-lead{margin:1.25rem 0 0;font-family:Geist,system-ui,sans-serif;font-size:1.125rem;line-height:1.6;color:rgba(26,20,48,.86)}.ds-head-foot{margin-top:2rem;display:flex;justify-content:flex-end;border-bottom:1px solid rgba(26,20,48,.3);padding-bottom:.75rem}.ds-sheet-no{margin:0;display:inline-grid;grid-auto-flow:column;border:1px solid rgba(26,20,48,.32);font-family:\"Geist Mono\",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(26,20,48,.72);background:#fbfaff}.ds-sheet-no>span{padding:.3rem .55rem}.ds-sheet-no>span+span{border-left:1px solid rgba(26,20,48,.32);color:#1a1430;font-weight:600}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Diazo Drawing Set",
+    "overview": "The site is a bound set of engineering drawings printed by the diazo (whiteprint) process: lilac-white paper ruled with a violet measuring grid, every line, frame, dimension and callout in one diazo violet, text in a deep violet-black ink, and a single red-ink revision stamp. Each home-page section is a numbered sheet (01 / 06 to 06 / 06) and opens like one: a ruled cut line, a lettered title, and a small title-block cell carrying the sheet name and number. The work is drawn, not decorated: the hero figure is the real architecture of a shipped product, plotted as line work.\n\nDensity is that of a drawing, not of a marketing page: hairline frames, tabular data cells, mono annotations at small size, and generous paper between sheets. Personality comes from the drawing conventions themselves (crop marks, numbered callouts, revision letters, dimension lines, a symmetry-axis view box), never from effects. The system replaced a dark \"violet glow\" theme and rejects everything that theme carried: dark-SaaS surfaces, glow, gradient text, rounded bento cards.\n\nMotion is one owned gesture: line work plots itself once, like a pen plotter; everything else is simply there, visible from the first paint. Reduced motion shows the finished drawing immediately.",
+    "keyCharacteristics": [
+      "Light only: lilac paper with a two-level CSS drawing grid (16px minor, 80px major); no dark mode.",
+      "One stroke colour (diazo violet) for all line work, links, active marks and primary actions.",
+      "Square corners everywhere; the only circles are callout numbers and connection dots.",
+      "Condensed engineering capitals for titles, Geist for reading, Geist Mono for annotations and data.",
+      "Flat paper: depth is drawn with frames and crop marks, not shadows.",
+      "Red appears only as the revision stamp and error ink."
+    ],
+    "rules": [
+      {
+        "name": "The One Stroke Rule",
+        "body": "All line work, in every figure, frame accent, callout and active mark, is Diazo Violet. A second stroke hue does not exist in this world.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Ink Rule",
+        "body": "Revision Red is the stamp and the error, nothing else. It never decorates, never fills a button, never colours a heading.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Ink Rule",
+        "body": "Text colour is flat ink or flat violet. No gradients on text, ever (the legacy `.text-metal` and `.text-gold` helpers are flattened to ink and violet for this reason).",
+        "section": "colors"
+      },
+      {
+        "name": "The Lettering Rule",
+        "body": "Condensed capitals are for lettering a sheet (names, titles, buttons, nav). Anything a reader must read as sentences is Geist in sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Annotation Rule",
+        "body": "Mono uppercase is for data about the drawing (numbers, dates, places, keys, captions). It labels content beside or below it; it never sits above a title as a kicker. Sheet titles have nothing above them but the cut line.",
+        "section": "typography"
+      },
+      {
+        "name": "The Drawn Depth Rule",
+        "body": "Sheets, cards and panels never cast shadows. If something needs to stand apart, frame it, crop-mark it, or rule it off.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Glow Rule",
+        "body": "No blur, glow, backdrop-filter or coloured shadow anywhere in the reading surface.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do draw every new figure, diagram or illustration as Diazo Violet line work on sheet white, with mono labels and square nodes.",
+      "Do open every new section with the section head: ink cut line, headline, closing row with the sheet-number cell; update the sheet total.",
+      "Do frame grouped content as a sheet (1px rule-strong, sheet white) and give primary sheets crop marks.",
+      "Do put data in title-block cells (mono key over Geist value) rather than in prose or pills.",
+      "Do keep anything a reader must read at ink 65% or stronger (it holds 5:1 on paper), and touch targets at 44px minimum on phones.",
+      "Do honour `prefers-reduced-motion`: drawings appear complete and the menu wipe is removed."
+    ],
+    "donts": [
+      "Don't round corners on sheets, buttons, chips or fields; the only circles are callouts and connection dots.",
+      "Don't use glow, blur, gradient text, dark surfaces or coloured shadows; this world replaced that theme on purpose.",
+      "Don't use Revision Red for anything but the stamp and errors, and never show more than one stamp per view.",
+      "Don't introduce a second accent hue; status, emphasis and selection all use Diazo Violet or ink.",
+      "Don't place mono labels above titles as kickers or eyebrows; annotations sit beside or below what they describe.",
+      "Don't add a second signature motion; the plotter draw is the only owned gesture."
+    ]
+  }
+}
