@@ -60,7 +60,7 @@ const label = 'note mb-1 block text-ink/80';
               href="#contacto-form"
               class="block break-all text-[clamp(1.1rem,3.6vw,1.35rem)] font-semibold tracking-tight text-ink hover:text-line"
             />
-            <p class="note mt-1.5 text-ink/80">{f.directEmail}</p>
+            <p class="note mt-1.5 text-ink/80">{es ? 'O escríbeme directamente' : 'Or email me directly'}</p>
             <div class="mt-5 flex gap-2">
               <Email label="Email" event="email" href="#contacto-form" class="btn btn-volt flex-1 !min-h-11 !py-2 !text-[15px]">
                 <Icon name="Mail" class="h-4 w-4" />

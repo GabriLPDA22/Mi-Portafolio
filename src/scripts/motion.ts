@@ -80,7 +80,7 @@ export function initAnchors() {
 /* Revelado al entrar en pantalla                                      */
 /* ------------------------------------------------------------------ */
 export function initReveal() {
-  const els = document.querySelectorAll<HTMLElement>('[data-reveal], [data-plot], [data-timeline] > li');
+  const els = document.querySelectorAll<HTMLElement>('[data-plot]');
   if (!('IntersectionObserver' in window) || reduced()) {
     els.forEach((el) => el.classList.add('is-in'));
     return;

@@ -446,16 +446,9 @@ html {
 }
 
 /* ============================================================
-   ANIMACIONES (solo con JS; sin JS todo es visible)
-   Un solo gesto propio: el trazo se dibuja como en un plotter. El resto aparece con un fundido.
+   ANIMACIÓN (solo con JS; sin JS todo es visible)
+   Un único gesto propio: el trazo del plano se dibuja como en un plotter.
    ============================================================ */
-.js [data-reveal] {
-  transition: opacity 0.7s var(--ease-out-quart);
-  transition-delay: var(--delay, 0s);
-}
-.js [data-reveal]:not(.is-in) {
-  opacity: 0;
-}
 
 /* Trazado de plotter: cualquier SVG con [data-plot] dibuja sus .plot al entrar */
 .js [data-plot] .plot {
@@ -489,9 +482,6 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal]:not(.is-in) {
-    opacity: 1;
-  }
   .js [data-plot] .plot {
     stroke-dashoffset: 0;
     transition: none;
@@ -502,9 +492,6 @@ html {
   }
   .intro {
     animation: none;
-  }
-  [data-reveal] {
-    transition: none !important;
   }
 }
 
