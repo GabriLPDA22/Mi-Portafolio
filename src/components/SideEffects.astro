@@ -5,6 +5,7 @@
  * (lo muestra easter-egg.ts); el juego también se abre con el código Konami.
  */
 import SectionHead from './ui/SectionHead.astro';
+import Icon from './Icon.astro';
 import type { Locale } from '@/i18n';
 import { getPro } from '@/lib/pro-content';
 
@@ -67,7 +68,7 @@ const L = es
       <div class="flex flex-col gap-3">
         <p class="text-[15px] font-bold text-white">{L.play}</p>
         <button type="button" data-arcade-open hidden data-umami-event="jugar-bug-run" class="coin self-start">
-          Insert coin <span aria-hidden="true">▶</span>
+          Insert coin <Icon name="Play" class="h-4 w-4" strokeWidth={2.4} />
         </button>
         <p class="note text-[#ddd6fe]">{hint}</p>
       </div>
@@ -88,6 +89,9 @@ const L = es
     font-size: 22px;
     text-transform: uppercase;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     transition: background-color 0.15s ease;
   }
   .coin:hover {

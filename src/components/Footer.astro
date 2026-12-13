@@ -8,6 +8,7 @@ import Icon from './Icon.astro';
 import { SOCIALS } from '@/data/socials';
 import Email from './ui/Email.astro';
 import { getT, localePath, type Locale } from '@/i18n';
+import { checkTable, code128B } from '@/lib/code128';
 
 interface Props {
   locale: Locale;
@@ -15,6 +16,10 @@ interface Props {
 const { locale } = Astro.props;
 const t = getT(locale);
 const es = locale === 'es';
+
+checkTable();
+const code = code128B('gabrielcodes.dev');
+const MOD = 1.5; // ancho de módulo en px
 
 const now = new Date();
 const revised = now.toLocaleDateString(es ? 'es-ES' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
@@ -38,6 +43,13 @@ const lnk = 'link-u -my-2 inline-flex min-h-11 items-center text-[15px] text-ink
   <div class="container-main">
     <div class="grid gap-6 border-t-2 border-ink pt-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-10">
       <div class="flex flex-col gap-2">
+        <!-- Código de barras real (Code 128 B) de la web; el texto va escrito debajo -->
+        <figure class="mb-3 w-fit bg-white px-1 pb-1.5 pt-2">
+          <svg viewBox={`0 0 ${code.width} 40`} width={code.width * MOD} height="54" class="block h-[54px] w-auto max-w-full" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+            {code.bars.map((b) => <rect x={b.x} y="0" width={b.w} height="40" fill="#16151a" />)}
+          </svg>
+          <figcaption class="note text-center tracking-[0.18em] text-ink">gabrielcodes.dev</figcaption>
+        </figure>
         <p class="text-[15px]"><b>{L.holder}:</b> {L.holderV}</p>
         <p class="text-[15px] text-[#3c3a44]">{L.revised}</p>
         <p class="text-[14px] text-[#3c3a44]">© {now.getFullYear()} Gabriel Saiz. {t.footer.copyright}</p>
