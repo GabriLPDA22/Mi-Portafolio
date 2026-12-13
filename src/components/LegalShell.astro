@@ -30,8 +30,8 @@ const linkCls = 'block py-2 pr-2 text-[0.8125rem] leading-snug text-ink/75 trans
     <div class="lg:grid lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] lg:gap-x-14 xl:grid-cols-[minmax(0,18rem)_minmax(0,42rem)] xl:gap-x-16">
       <aside class="min-w-0">
         <div class="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-4">
-          <div class="mb-8 border-b border-ink/25 pb-6 lg:mb-10">
-            <p class="font-display text-2xl font-bold uppercase text-ink sm:text-3xl">{hub.title}</p>
+          <div class="mb-8 border-b-[3px] border-ink pb-6 lg:mb-10">
+            <p class="font-display text-2xl uppercase text-ink sm:text-3xl">{hub.title}</p>
             <p class="mt-2 text-[0.875rem] leading-relaxed text-ink/75">{hub.description}</p>
           </div>
 
@@ -45,8 +45,8 @@ const linkCls = 'block py-2 pr-2 text-[0.8125rem] leading-snug text-ink/75 trans
                     href={localePath(locale, p.path)}
                     aria-current={active ? 'page' : undefined}
                     class:list={[
-                      'flex min-h-11 flex-1 items-center justify-center border px-3 py-2.5 text-center text-[0.75rem] font-medium leading-tight transition-colors sm:text-[0.8125rem]',
-                      active ? 'border-acid/30 bg-acid/[0.08] text-acid' : 'border-ink/25 bg-sheet text-ink/75 hover:border-ink/50 hover:text-ink',
+                      'flex min-h-11 flex-1 items-center justify-center border-[3px] px-3 py-2.5 text-center text-[0.75rem] font-medium leading-tight transition-colors sm:text-[0.8125rem]',
+                      active ? 'border-ink bg-accent font-bold text-ink' : 'border-ink bg-sheet text-ink hover:bg-[#ede9fe]',
                     ]}
                   >
                     {p.label}
@@ -58,7 +58,7 @@ const linkCls = 'block py-2 pr-2 text-[0.8125rem] leading-snug text-ink/75 trans
 
           <!-- Escritorio: lista de documentos -->
           <nav aria-label={hub.documents} class="mb-8 hidden lg:block">
-            <p class="mb-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-acid/80">{hub.documents}</p>
+            <p class="note mb-3 text-line">{hub.documents}</p>
             <ul class="space-y-1">
               {
                 pages.map((p) => {
@@ -70,7 +70,7 @@ const linkCls = 'block py-2 pr-2 text-[0.8125rem] leading-snug text-ink/75 trans
                         aria-current={active ? 'page' : undefined}
                         class:list={[
                           'block px-3 py-2.5 text-[0.875rem] transition-colors',
-                          active ? 'bg-acid/[0.06] font-medium text-acid' : 'text-ink/75 hover:bg-sheet hover:text-acid',
+                          active ? 'border-[3px] border-ink bg-accent font-bold text-ink' : 'text-ink hover:bg-[#ede9fe]',
                         ]}
                       >
                         {p.label}
@@ -83,11 +83,11 @@ const linkCls = 'block py-2 pr-2 text-[0.8125rem] leading-snug text-ink/75 trans
           </nav>
 
           <!-- Móvil: índice desplegable -->
-          <details class="mb-6 border border-ink/25 bg-sheet lg:hidden">
-            <summary class="cursor-pointer list-none px-4 py-3.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-acid/80 [&::-webkit-details-marker]:hidden">
+          <details class="mb-6 border-[3px] border-ink bg-sheet lg:hidden">
+            <summary class="note cursor-pointer list-none px-4 py-3.5 text-line [&::-webkit-details-marker]:hidden">
               {hub.onThisPage}
             </summary>
-            <div class="border-t border-ink/25 px-3 pb-3 pt-2">
+            <div class="border-t-[3px] border-ink px-3 pb-3 pt-2">
               <nav aria-label={hub.onThisPage}>
                 <ul class="space-y-0.5">
                   {sections.map((s) => <li><a href={`#${s.id}`} class={linkCls}>{strip(s.title)}</a></li>)}
@@ -106,10 +106,10 @@ const linkCls = 'block py-2 pr-2 text-[0.8125rem] leading-snug text-ink/75 trans
         </div>
       </aside>
 
-      <article class="min-w-0 lg:border-l lg:border-ink/25 lg:pl-14 xl:pl-16">
+      <article class="min-w-0 lg:border-l-[3px] lg:border-ink lg:pl-14 xl:pl-16">
         <header class="mb-8 sm:mb-10">
-          <h1 class="font-display text-[clamp(2.2rem,7vw,3.25rem)] font-bold uppercase leading-[1] text-ink">{title}</h1>
-          <div class="mt-5 border-t border-ink/25 pt-5">
+          <h1 class="font-display text-[clamp(2.2rem,7vw,3.25rem)] uppercase leading-[1] text-ink">{title}</h1>
+          <div class="mt-5 border-t-[3px] border-ink pt-5">
             <p class="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-ink/75">{lastUpdatedLabel}</p>
             <p class="mt-1 text-[0.9375rem] text-ink/75">{date}</p>
           </div>

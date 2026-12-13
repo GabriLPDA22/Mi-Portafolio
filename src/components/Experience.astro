@@ -33,9 +33,9 @@ const items = t.experience.items;
         items.map((x, i) => (
           <li class="grid border-b-[3px] border-ink last:border-b-0 md:grid-cols-[13rem_minmax(0,1fr)]">
             <!-- Fecha y lugar -->
-            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b-[3px] border-ink bg-accent/40 px-5 py-4 md:flex-col md:border-b-[3px]-0 md:border-r-[3px] md:border-ink md:px-6 md:py-7">
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b-[3px] border-ink bg-accent/40 px-5 py-4 md:flex-col md:border-b-0 md:border-r-[3px] md:border-ink md:px-6 md:py-7">
               <span class="note text-line">{String(items.length - i).padStart(2, '0')}</span>
-              <span class="font-display text-[1.6rem] font-bold leading-none text-ink">{x.period}</span>
+              <span class="font-display text-[1.6rem] leading-none text-ink">{x.period}</span>
               <span class="note text-[#2c2c29]">{x.location}</span>
             </div>
             <!-- Detalle -->

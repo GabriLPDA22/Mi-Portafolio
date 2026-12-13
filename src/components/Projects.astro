@@ -90,7 +90,7 @@ const projects = t.projects.items.map((item, i) => ({
               <span class="note border-r-[3px] border-ink bg-accent px-3 py-2">{p.n}</span>
               <span class="note border-r-[3px] border-ink px-3 py-2">{p.m.kind}</span>
               <span class="note flex items-center gap-2 px-3 py-2">
-                <span class="h-2.5 w-2.5 rounded-full bg-[#16a34a]" aria-hidden="true" />
+                <span class="h-2.5 w-2.5 rounded-full border-2 border-ink bg-accent" aria-hidden="true" />
                 {p.m.status}
               </span>
             </div>
@@ -205,9 +205,6 @@ const projects = t.projects.items.map((item, i) => ({
 </section>
 
 <style>
-  .view :global(img) {
-    filter: drop-shadow(8px 8px 0 #0a0a0a);
-  }
   .coin {
     min-height: 3rem;
     padding: 0.6rem 1.2rem;

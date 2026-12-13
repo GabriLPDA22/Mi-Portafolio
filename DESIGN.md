@@ -1,275 +1,297 @@
 ---
 name: gabriel.codes
-description: "Plano técnico: the portfolio as an engineer's dark blueprint drawing set, every sheet documenting something he built."
+description: "Brutalist developer portfolio: raw blocks, thick ink borders and huge lettering on concrete, with violet as the only colour."
 colors:
-  blueprint-lilac: "#a99af0"
-  blueprint-lilac-hover: "#c4b8f7"
-  revision-coral: "#ff8a7a"
-  blueprint-ink: "#ece8f8"
-  blueprint-night: "#120d24"
-  sheet-violet: "#1a1433"
+  violet-fill: "#a78bfa"
+  violet-ink: "#5b21b6"
+  violet-tint: "#ede9fe"
+  ink: "#0a0a0a"
+  concrete: "#e7e6e1"
+  concrete-deep: "#d8d7d1"
+  sheet-white: "#ffffff"
+  graphite: "#2c2c29"
+  graphite-mute: "#55554f"
+  signal-red: "#c8321f"
 typography:
   display:
-    fontFamily: "Archivo Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(4.4rem, 22vw, 8.6rem)"
-    fontWeight: 750
-    lineHeight: 0.88
-    letterSpacing: "-0.01em"
+    fontFamily: "Archivo Black, Arial Black, sans-serif"
+    fontSize: "clamp(3.4rem, 15.5vw, 9.25rem)"
+    fontWeight: 400
+    lineHeight: 0.84
+    letterSpacing: "-0.045em"
   headline:
-    fontFamily: "Archivo Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(2.3rem, 8vw, 4.5rem)"
-    fontWeight: 720
-    lineHeight: 0.92
-    letterSpacing: "-0.005em"
+    fontFamily: "Archivo Black, Arial Black, sans-serif"
+    fontSize: "clamp(2.4rem, 8.5vw, 5.25rem)"
+    fontWeight: 400
+    lineHeight: 0.88
+    letterSpacing: "-0.04em"
   title:
-    fontFamily: "Archivo Condensed, Arial Narrow, sans-serif"
-    fontSize: "1.55rem"
-    fontWeight: 700
-    lineHeight: 1
+    fontFamily: "Archivo Black, Arial Black, sans-serif"
+    fontSize: "1.6rem"
+    fontWeight: 400
+    lineHeight: 0.95
+    letterSpacing: "-0.025em"
+  button:
+    fontFamily: "Archivo Black, Arial Black, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    letterSpacing: "-0.01em"
   body-lead:
-    fontFamily: "Geist, system-ui, sans-serif"
+    fontFamily: "JetBrains Mono, ui-monospace, monospace"
     fontSize: "clamp(1rem, 2.4vw, 1.125rem)"
     fontWeight: 400
     lineHeight: 1.6
   body:
-    fontFamily: "Geist, system-ui, sans-serif"
+    fontFamily: "JetBrains Mono, ui-monospace, monospace"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.625
   label:
-    fontFamily: "Geist Mono, ui-monospace, monospace"
-    fontSize: "11.5px"
-    fontWeight: 500
-    letterSpacing: "0.06em"
-  button:
-    fontFamily: "Archivo Condensed, Arial Narrow, sans-serif"
-    fontSize: "16px"
+    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontSize: "12px"
     fontWeight: 700
     letterSpacing: "0.04em"
+  arcade:
+    fontFamily: "Tiny5, ui-monospace, monospace"
+    fontSize: "2.6rem"
+    fontWeight: 400
+    lineHeight: 1
 rounded:
   none: "0px"
-  full: "50%"
+  pill: "999px"
+  circle: "50%"
 spacing:
-  gutter-sm: "16px"
-  gutter-md: "24px"
-  gutter-lg: "32px"
-  section-sm: "56px"
-  section-md: "72px"
-  container-max: "1240px"
-  header: "64px"
+  block-gap: "1rem"
+  block-pad: "1.5rem"
+  block-pad-lg: "2rem"
+  gutter: "1rem"
+  gutter-sm: "1.5rem"
+  section: "3rem"
+  section-md: "4rem"
 components:
-  button-primary:
-    backgroundColor: "{colors.blueprint-lilac}"
-    textColor: "{colors.blueprint-night}"
+  button:
+    backgroundColor: "{colors.sheet-white}"
+    textColor: "{colors.ink}"
     typography: "{typography.button}"
     rounded: "{rounded.none}"
-    padding: "0.7rem 1.1rem"
-    height: "48px"
-  button-primary-hover:
-    backgroundColor: "{colors.blueprint-lilac-hover}"
-  button-ghost:
-    backgroundColor: "{colors.sheet-violet}"
-    textColor: "{colors.blueprint-ink}"
+    padding: "0.75rem 1.2rem"
+    height: "3.25rem"
+  button-volt:
+    backgroundColor: "{colors.violet-fill}"
+    textColor: "{colors.ink}"
     typography: "{typography.button}"
     rounded: "{rounded.none}"
-    padding: "0.7rem 1.1rem"
-    height: "48px"
-  button-ghost-hover:
-    backgroundColor: "{colors.blueprint-ink}"
-    textColor: "{colors.blueprint-night}"
+    padding: "0.75rem 1.2rem"
+    height: "3.25rem"
+  nav-pill:
+    backgroundColor: "{colors.sheet-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0.45rem 1rem"
+    height: "2.75rem"
+  nav-pill-hover:
+    backgroundColor: "{colors.violet-tint}"
+  nav-pill-active:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.sheet-white}"
   chip:
-    backgroundColor: "{colors.sheet-violet}"
-    textColor: "{colors.blueprint-ink}"
+    textColor: "{colors.ink}"
     typography: "{typography.label}"
     rounded: "{rounded.none}"
     padding: "0.2rem 0.5rem"
-  sheet:
-    backgroundColor: "{colors.sheet-violet}"
-    rounded: "{rounded.none}"
-    padding: "24px"
-  callout:
-    backgroundColor: "{colors.sheet-violet}"
-    textColor: "{colors.blueprint-lilac}"
-    rounded: "{rounded.full}"
-    size: "24px"
-  stamp:
-    textColor: "{colors.revision-coral}"
-    typography: "{typography.button}"
-    rounded: "{rounded.none}"
-    padding: "0.3rem 0.7rem"
   field:
-    backgroundColor: "transparent"
-    textColor: "{colors.blueprint-ink}"
+    backgroundColor: "{colors.sheet-white}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.none}"
-    padding: "0.55rem 0.1rem 0.6rem"
-  nav-link-active:
-    backgroundColor: "{colors.blueprint-ink}"
-    textColor: "{colors.blueprint-night}"
+    padding: "0.7rem 0.9rem"
+  block-sheet:
+    backgroundColor: "{colors.sheet-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.block-pad}"
+  block-dark:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.sheet-white}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.block-pad}"
+  block-accent:
+    backgroundColor: "{colors.violet-fill}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.block-pad}"
+  block-hatch:
+    backgroundColor: "{colors.concrete-deep}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.block-pad}"
+  section-tag:
+    backgroundColor: "{colors.sheet-white}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+    padding: "0.35rem 0.65rem"
+  stamp:
+    backgroundColor: "{colors.violet-fill}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0.35rem 0.75rem"
 ---
 
 # Design System: gabriel.codes
 
 ## Overview
 
-**Creative North Star: "The Blueprint Drawing Set"**
+**Creative North Star: "Poured Concrete, Printed Violet"**
 
-The site is a bound set of engineering drawings printed as a classic dark blueprint: near-black violet paper ruled with a lilac measuring grid, every line, frame, dimension and callout in one blueprint lilac, text in a deep near-white ink, and a single coral-ink revision stamp. Each home-page section is a numbered sheet (01 / 06 to 06 / 06) and opens like one: a ruled cut line, a lettered title, and a small title-block cell carrying the sheet name and number. The work is drawn, not decorated: the hero figure is the real architecture of a shipped product, plotted as line work.
+The portfolio is built like a brutalist poster wall: a light concrete-grey ground with white, black and violet blocks laid on it, each framed by the same thick ink border. Nothing floats, nothing glows, nothing is rounded except the navigation pills. Hierarchy comes from mass: lettering in Archivo Black capitals is set huge and tight, so the name, the project names and the section titles read in two seconds from across a room or on a phone. Everything else (body, labels, data, buttons' secondary text) is JetBrains Mono, which keeps the developer voice without decoration.
 
-Density is that of a drawing, not of a marketing page: hairline frames, tabular data cells, mono annotations at small size, and generous paper between sheets. Personality comes from the drawing conventions themselves (crop marks, numbered callouts, revision letters, dimension lines, a symmetry-axis view box), never from effects. The system replaced a dark "violet glow" theme and rejects everything that theme carried: glow, gradient text, glass, rounded bento cards. The paper is dark because a blueprint is, not because SaaS pages are.
+Violet is the only colour in the system. It appears in two strengths with strict jobs: a light violet that fills blocks and is allowed as text only on black, and a dark violet that carries text, links and numbers on light surfaces. Secondary blocks get a diagonal hatch on the deeper concrete instead of a new colour. Depth is never ambient: blocks are flat at rest and only "lift" with a hard offset shadow on hover.
 
-Motion is one owned gesture: line work plots itself once, like a pen plotter; everything else is simply there, visible from the first paint. Reduced motion shows the finished drawing immediately.
+One playful exception is fenced off: the hidden mini-game BUG RUN gets an arcade voice (Tiny5 pixel type, an "Insert coin" button). That voice belongs to BUG RUN only. The system rejects the dark-SaaS glow template and the generic minimal dev portfolio.
 
 **Key Characteristics:**
-- Dark only: near-black violet paper with a two-level CSS drawing grid (16px minor, 80px major); no light mode (the owner rejected the light version).
-- One stroke colour (blueprint lilac) for all line work, links, active marks and primary actions.
-- Square corners everywhere; the only circles are callout numbers and connection dots.
-- Condensed engineering capitals for titles, Geist for reading, Geist Mono for annotations and data.
-- Flat paper: depth is drawn with frames and crop marks, not shadows.
-- Coral appears only as the revision stamp and error ink.
+- Concrete ground, square blocks, 3px ink borders everywhere.
+- Huge, tight Archivo Black capitals for lettering; JetBrains Mono for everything else.
+- One hue: violet, as fill (light) or as text (dark), never both on light.
+- Flat at rest; hard offset shadow only as a hover response.
+- Pills only in the header; squares everywhere else.
+- Arcade (pixel type) reserved for BUG RUN.
 
 ## Colors
 
-A monochrome blueprint print: one lilac for line work, one near-white for ink, two near-black violet papers, and a single coral reserved for the stamp.
+A monochrome concrete-and-ink world with a single violet voice in two strengths.
 
 ### Primary
-- **Blueprint Lilac** (`blueprint-lilac`): the stroke of the whole drawing. Figure lines, dimension dots, callout circles, sheet numbers in the nav, link underlines (at 45% alpha), the reading-progress rule under the header, focus outlines, text selection, scrollbar thumb, and the fill of primary buttons and the App Store terminal box in the hero figure. It is also the brand hue required by PRODUCT.md. Contrast on the paper is 7.7:1, so it is safe for small mono text.
-- **Deep Blueprint Lilac** (`blueprint-lilac-hover`): hover state of primary buttons only.
-
-### Tertiary
-- **Revision Coral** (`revision-coral`): the coral-ink stamp (AVAILABLE in the hero, RECEIVED on form success), invalid-field underlines and the form error box (2px border, coral at 6% fill). 8.3:1 on paper.
+- **Violet Fill** (#a78bfa): block fill for the availability block, the primary button, the end node of the ARCH diagram, the number cell of section tags and project data strips, callout circles, text selection and the header's reading-progress bar. As text it appears only on black (the hero name, labels on dark tiles, diagram edge labels), where it reaches 7.3:1.
+- **Violet Ink** (#5b21b6): the text form of violet on light surfaces: section and list numbers, link text, icons in lists, the focus outline, the input caret and the focused field border. 7.2:1 on concrete.
+- **Violet Tint** (#ede9fe): hover wash for pills, the language switch and link rows. A softer wash (#f5f3ff) backs a focused form field.
 
 ### Neutral
-- **Blueprint Ink** (`blueprint-ink`): all text and the ghost button outline, at full strength for titles and values, stepped down by alpha for reading tiers: 86% lead, 85/80% body, 75% secondary, 78% labels and inactive nav. Never below 65% for anything a reader must read (65% holds 5:1). Also the active-sheet fill in the desktop nav and the mobile menu button.
-- **Blueprint Night** (`blueprint-night`): the page background beneath the grid, the header bar (at 94% opacity), the mobile menu, and the text colour on violet/ink fills.
-- **Sheet Violet** (`sheet-violet`): the surface of every framed sheet, title-block cell, chip, ghost button and figure box; one step brighter than the paper so a sheet reads as laid on top of it.
-- **Rules** (ink at 14% and 32% alpha, defined as `--rule` and `--rule-strong`): hairline separators and sheet frames. Within sheets, internal dividers use ink at 20 to 30%.
-- **Grid** (blueprint lilac at 6% minor and 13% major): the drawing grid on the body; project view boxes use a denser 24px grid at 12%.
+- **Concrete** (#e7e6e1): the page ground and the mobile menu ground; also the scrollbar track.
+- **Deep Concrete** (#d8d7d1): ground of hatched secondary blocks (BUG RUN, project image wells), under a 1px diagonal line every 15px at 9% ink.
+- **Sheet White** (#ffffff): the default block surface, buttons, fields, data-table cells, the header bar.
+- **Ink** (#0a0a0a): every border, all primary text on light, and the fill of dark blocks (hero name block, ARCH tile, diagram well). 15.8:1 on concrete.
+- **Graphite** (#2c2c29): secondary running text, leads and field labels on light blocks. Data-table keys use a slightly lighter graphite (#3d3d3a).
+- **Graphite Mute** (#55554f): placeholders only.
+
+### Signal
+- **Signal Red** (#c8321f): form errors only (invalid field border, error box border and text).
 
 ### Named Rules
-**The One Stroke Rule.** All line work, in every figure, frame accent, callout and active mark, is Blueprint Lilac. A second stroke hue does not exist in this world.
+**The One Hue Rule.** Violet is the only colour. Status, emphasis and secondary blocks are expressed with ink, white, concrete or hatch, never with a new hue.
 
-**The Coral Ink Rule.** Revision Coral is the stamp and the error, nothing else. It never decorates, never fills a button, never colours a heading.
-
-**The Flat Ink Rule.** Text colour is flat ink or flat violet. No gradients on text, ever (the legacy `.text-metal` and `.text-gold` helpers are flattened to ink and violet for this reason).
+**The Fill-or-Ink Rule.** Light violet is a fill; on light grounds it never carries text. Violet text on concrete or white is always Violet Ink. Light violet text is allowed only on black.
 
 ## Typography
 
-**Display Font:** Archivo Condensed (fixed instance, width 72, weights 500 to 800), falling back to Arial Narrow
-**Body Font:** Geist (variable 100 to 900), falling back to system-ui
-**Label/Mono Font:** Geist Mono (400 to 600), falling back to ui-monospace
+**Display Font:** Archivo Black (with Arial Black, sans-serif)
+**Body Font:** JetBrains Mono (with ui-monospace, monospace), variable 400–700
+**Arcade Font:** Tiny5 (with ui-monospace, monospace), BUG RUN only, never preloaded
 
-All three are self-hosted through Astro's font API. Tiny5 (pixel) is declared but used only by the hidden BUG RUN game and its annex title; it is not part of the reading system.
-
-**Character:** Condensed capitals letter the drawing like a draughtsman's title block; Geist reads plainly and quietly; Geist Mono carries every dimension, sheet number, label and data key, so annotation and content are always distinguishable at a glance.
+**Character:** A heavy grotesque shouting in capitals against a quiet, even monospace. The contrast in weight and width does all the hierarchy work; no italics, no third family in the main flow.
 
 ### Hierarchy
-- **Display** (750, clamp(4.4rem, 22vw, 8.6rem), 0.88, uppercase): the hero name only. Project titles reuse the display style at clamp(2.6rem, 9vw, 4rem); the footer sign-off at clamp(2.2rem, 6vw, 3rem).
-- **Headline** (720, clamp(2.3rem, 8vw, 4.5rem), 0.92, uppercase, balanced, max 18ch): section (sheet) titles.
-- **Title** (700, 1.55rem base, 1, uppercase): card and row titles; set larger in place (1.7rem experience roles, 1.75rem capability cells, 2rem the form title).
-- **Body lead** (400, clamp(1rem, 2.4vw, 1.125rem), 1.6, ink 86%): section leads and the hero lead, max about 42rem.
-- **Body** (400, 15px, 1.625): descriptions and paragraphs; list items at 14.5px; max line length 65 to 70ch (max-w-2xl / 68ch).
-- **Data value** (Geist 600, 14.5px): the value half of a title-block cell.
-- **Label** (Geist Mono 500, 11.5px, 0.06em, uppercase): annotations, figure captions, sheet numbers, data keys (keys use 0.08em), status strips, form labels.
-- **Button** (Archivo Condensed 700, 16px, 0.04em, uppercase): buttons and desktop nav links (15px in the nav).
+- **Display** (400, clamp(3.4rem, 15.5vw, 9.25rem), 0.84, -0.045em, uppercase): the hero name, the availability word, project names (clamp(2.6rem, 9vw, 4rem)), the 404 numeral. Always uppercase, always tight.
+- **Headline** (400, clamp(2.4rem, 8.5vw, 5.25rem), 0.88, -0.04em, uppercase, balanced, max 16ch): section titles.
+- **Title** (400, 1.6rem, 0.95, -0.025em, uppercase): experience roles, capability titles, form titles (up to 2rem).
+- **Button** (400, 17px, -0.01em, uppercase): every button and the header CTA (15px there).
+- **Body Lead** (400, clamp(1rem, 2.4vw, 1.125rem), 1.6): section leads in graphite, max ~42rem.
+- **Body** (400, 15px, relaxed 1.625): running text, project descriptions, lists (14–14.5px in dense lists); text-wrap pretty.
+- **Label** (700, 12px, 0.04em, uppercase): metadata, data strips, section tags, field labels, footer column heads, nav pills (13px). Data-table keys use 11.5px.
+- **Arcade** (Tiny5, 400, 2.6rem / 40px, 1): the BUG RUN name and its "Insert coin" buttons (20–22px).
 
 ### Named Rules
-**The Lettering Rule.** Condensed capitals are for lettering a sheet (names, titles, buttons, nav). Anything a reader must read as sentences is Geist in sentence case.
+**The Shout-and-Whisper Rule.** Archivo Black is only ever uppercase and tight (negative tracking); JetBrains Mono carries everything that is read rather than seen. Never set running text in the display face or headlines in the mono.
 
-**The Annotation Rule.** Mono uppercase is for data about the drawing (numbers, dates, places, keys, captions). It labels content beside or below it; it never sits above a title as a kicker. Sheet titles have nothing above them but the cut line.
+**The Arcade Fence Rule.** Tiny5 appears only on BUG RUN surfaces (its tile, its annex, its "Insert coin" buttons). Nowhere else.
 
 ## Layout
 
-A single centred column (max 1240px) with side gutters of 16px on phones, 24px from 640px and 32px from 1024px. Sections are sheets stacked vertically with 56px block padding (72px from 768px). The fixed header is 64px tall; anchor scrolling is offset by 88px.
+A single centred container (max 1320px) with a 1rem side gutter, 1.5rem from 640px. Sections stack vertically with 3rem of block padding, 4rem from 768px; the contact section closes at 3rem. Inside, content is composed of blocks on a 12-column grid at desktop (hero: 8 + 4; about: 4 + 8) that collapses to one column on phones, with a uniform 1rem gap between neighbouring blocks. Block interiors use 1.5rem padding, 2rem from 640px, up to 2.5rem on large project blocks.
 
-Each sheet opens with the section head: a 1.5px ink rule, 32 to 40px of air, the headline, optional lead, then a closing row with a hairline underline and the sheet-number cell flush right. Content below starts 48 to 56px later.
+Every section opens with a 3px ink rule across the full container, a headline, an optional lead, and closes its header with a section tag aligned right (name + "02 / 06"). Nothing sits above the headline. Multi-cell blocks (capabilities, footer, experience rows) divide their cells with 3px internal ink rules rather than gaps, so a group reads as one slab.
 
-Inside sheets the grid is 12 columns on desktop (hero 5 + 7, about 4 + 8) or asymmetric two-column splits (projects 0.9fr / 1.1fr, contact 0.85fr / 1.15fr, experience a fixed 13rem data column plus content). Everything collapses to one column on phones, with the drawing below the text in the hero. Sheet interiors pad 24px on phones, 32px from 640px, 40px for project text on desktop. Breakpoints are Tailwind's defaults: 640, 768, 1024, 1280px.
-
-The hero closes its viewport with a full-width title-block strip (2 columns on phones, 5 from 640px). Far sections use `content-visibility: auto` so phones skip painting them.
+The header is a fixed white bar (64px tall, 72px reserved) inset by the container and 0.75rem from the top; it hides on scroll down and returns on scroll up. Below 1024px the pill nav collapses into a full-screen concrete index of huge display-face links divided by 3px rules. Distant sections use content-visibility to defer paint. Breakpoints are the stock 640 / 768 / 1024 / 1280px.
 
 ## Elevation & Depth
 
-The paper is flat. Depth is drawn, not lit: a sheet sits on the page because it is one step whiter, framed by a 1px rule, and pinned by violet crop marks at two opposite corners. Nested hierarchy uses ruled cells (title blocks, revision rows) rather than raised layers.
+The system is flat. Depth is conveyed by contrast between ink, white, violet and concrete blocks and by the 3px borders that frame them, never by blur. The only shadow vocabulary is a hard, unblurred ink offset that appears as a response to hover, paired with a matching translate so the block appears to lift off the wall.
 
 ### Shadow Vocabulary
-- **Floating control** (`box-shadow: 0 8px 20px -10px rgba(26,20,48,.6)`): only the scroll-to-top and phone floating CTA buttons, which genuinely float over the page.
-- **Stamp double rule** (`box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px rgba(194,58,46,.55)`): an inset second rule that makes the stamp read as a rubber stamp impression; not an elevation.
+- **Lift** (`box-shadow: 5px 5px 0 #0a0a0a` with `transform: translate(-3px, -3px)`): buttons on hover. Pressed (`:active`) drops back to flat.
+- **Tile lift** (`box-shadow: 6px 6px 0 #0a0a0a` with `transform: translate(-3px, -3px)`): linked hero tiles and the availability block on hover.
 
 ### Named Rules
-**The Drawn Depth Rule.** Sheets, cards and panels never cast shadows. If something needs to stand apart, frame it, crop-mark it, or rule it off.
+**The Hover-Only Shadow Rule.** Surfaces are flat at rest. A hard ink offset shadow appears only as a hover response, and reduced-motion users get the shadow without the movement.
 
-**The No Glow Rule.** No blur, glow, backdrop-filter or coloured shadow anywhere in the reading surface.
+**The No-Blur Rule.** No blurred, coloured or ambient shadows and no glows.
 
 ## Shapes
 
-Square corners throughout: sheets, buttons, chips, fields, title-block cells, nav cells and figure boxes are all 0 radius. Borders are hairlines: 1px rules at ink 14 to 32%, 1.5px for buttons, the section cut line and the textarea frame, 2px for the stamp and the error box.
-
-Recurring drawing geometry:
-- **Crop marks:** 14px violet L-brackets, 1.5px, offset 7px outside the top-left and bottom-right corners of a framed sheet.
-- **Callouts:** 24px circles with a 1.5px violet stroke and a mono number; the only circles besides 3px connection dots.
-- **Dimension lines:** 1px ink line with oblique ticks and a mono uppercase label that cuts the line (paper-coloured stroke behind the text).
-- **Centre axes:** dash-dot violet lines crossing project view boxes, like symmetry axes.
-- **Bullet ticks:** a 12px violet hairline instead of a dot in revision lists.
-
-The one rounded shape is content, not system: the ARCH app icon keeps its own iOS squircle (22%).
+Square by default: blocks, buttons, fields, chips, data cells, section tags and the stamp have no radius. Every frame is a 3px ink border (2px for chips, pills, small badges and the label tag on project images). The only round forms are deliberate exceptions: header navigation, the language switch, the menu button and the header CTA are full pills; numbered callouts are 1.6rem circles in violet fill with a 2px ink ring. App icons keep their own squircle. Secondary blocks are marked by texture (135° diagonal hatch) rather than shape.
 
 ## Components
 
 ### Buttons
-Rectangles of line, lettered like a title block; confident and plain.
-- **Shape:** square (0 radius), 1.5px border, min height 48px (40 to 44px compact variants in the header and contact card).
-- **Primary (volt):** Blueprint Lilac fill and border, blueprint-night text, Archivo 700 16px uppercase, 0.7rem by 1.1rem padding, 12px gap to a trailing 16px arrow icon. Used for the CV download, contact CTA, App Store link and form submit.
-- **Ghost:** sheet-violet fill, ink border and text. Hover inverts to an ink fill with paper text.
-- **Hover / Focus:** colour transitions 0.25s ease; the trailing icon nudges 2px up and right on a 0.4s expo-out curve. Focus is the global 2px violet outline offset 3px.
-- On phones, full-width buttons justify label and icon to opposite ends.
+Heavy, square, shouting slabs that physically lift.
+- **Shape:** square (0px), 3px ink border, min height 3.25rem, padding 0.75rem 1.2rem, Archivo Black 17px uppercase, icon after the label with 0.75rem gap.
+- **Primary (volt):** Violet Fill ground, ink text. Used for the main action of each context (contact, App Store, send).
+- **Ghost:** Sheet White ground, ink text. Secondary actions (CV, view site, copy, bill of materials toggle).
+- **Hover / Focus:** translate(-3px, -3px) plus a 5px hard ink shadow over 0.15s; active returns flat; focus shows the global 3px Violet Ink outline offset 3px. The hero CV button scales up (4.5rem tall, 22px text).
+- **Header CTA:** the volt button reshaped as a pill (2px border, 2.75rem tall, 15px text).
 
 ### Chips
-- **Style:** sheet-violet, 1px rule-strong border, Geist Mono 500 11.5px in ink 80%, 0.2rem by 0.5rem padding, square. Technology lists only; never interactive.
+- **Style:** transparent ground, 2px border in the current text colour, JetBrains Mono 11.5px bold uppercase, padding 0.2rem 0.5rem. White on dark tiles, ink on light.
+- **State:** static tech tags; no selected state.
 
-### Sheets / Containers
-- **Corner Style:** square.
-- **Background:** sheet violet on the gridded paper.
-- **Shadow Strategy:** none (see Elevation & Depth).
-- **Border:** 1px rule-strong frame, plus crop marks on primary sheets.
-- **Internal Padding:** 24 / 32 / 40px by breakpoint; data strips and title blocks run edge to edge inside the frame.
+### Cards / Containers (Blocks)
+- **Corner Style:** square (0px).
+- **Background:** Sheet White by default; Ink for hero and ARCH blocks; Violet Fill for availability; hatched Deep Concrete for secondary/annex blocks.
+- **Shadow Strategy:** flat; linked tiles use Tile lift on hover (see Elevation).
+- **Border:** 3px ink; internal divisions are 3px ink rules.
+- **Internal Padding:** 1.5rem, 2rem from 640px.
+- **Data strip:** project blocks open with a row of label cells divided by 3px rules: number cell in violet fill, type, status.
 
-### Title Block (cajetín)
-A ruled grid of cells, each a mono uppercase key (11.5px, 0.08em, ink 78%) over a Geist 600 14.5px value, cells padded 0.6rem by 0.8rem. Used for the hero strip, project role and challenge, education, about facts and contact availability. The section head's sheet-number cell is its compact form: two inline mono cells, the number in full ink at 600.
-
-### Callouts and Stamp
-- **Callout:** numbered violet circle for project features and the about highlights.
-- **Stamp:** Revision Coral 2px frame with an inset double rule, Archivo 750 15px uppercase at 0.06em, rotated -3deg. Exactly one per view: AVAILABLE in the hero, RECEIVED after a sent form.
+### Data Table
+Label-and-value cells in a grid sharing 3px ink rules, white cells, padding 0.7rem 0.9rem. Key in 11.5px bold uppercase mono graphite; value in 15px bold ink. Used for the profile, project role/challenge, education and contact facts.
 
 ### Inputs / Fields
-- **Style:** lines of a technical form, not boxes: no fill, square, a 1.5px ink baseline at 55% alpha, 16px Geist text. The textarea is fully framed and ruled with faint violet lines that track each text line.
-- **Focus:** baseline turns Blueprint Lilac with a 5% violet wash, plus the 2px violet focus-visible outline.
-- **Error:** `:user-invalid` turns the baseline Revision Coral; the form error is a coral 2px box with a 6% coral wash and an alert icon. Labels are mono uppercase above each field.
+- **Style:** Sheet White, 3px ink border, square, padding 0.7rem 0.9rem, 16px text, Violet Ink caret. The message area adds faint ruled lines (12% ink) every 1.85rem that scroll with the text. Labels sit above in the label style.
+- **Focus:** border turns Violet Ink, ground turns #f5f3ff, plus a 2px Violet Ink outline offset 2px.
+- **Error:** border turns Signal Red after user interaction; the error box is a 2px red border on a 6% red wash with red text.
 
 ### Navigation
-- **Desktop:** a row of ruled cells in the header, each a 10.5px mono violet sheet number and a 15px Archivo 700 uppercase label in ink 78%. Hover adds a 6% violet wash; the sheet in view is marked active with an ink fill, paper text and a pale violet number.
-- **Header bar:** paper at 94% with a rule-strong bottom border; hides on scroll down, returns on scroll up (0.5s expo-out); a 2px violet rule along its bottom edge fills with reading progress. Language switch is a 44px mono cell (current locale in full ink).
-- **Mobile:** a 44px ink square menu button with a two-line burger that crosses; the menu is a full-screen gridded paper "sheet index" that wipes down by clip-path (0.6s), with large condensed links ruled off and staggered in at 50ms.
+- **Desktop:** a row of pill links inside the white header bar: 2px ink border, JetBrains Mono 13px bold uppercase, each preceded by its section number in Violet Ink at 11px. Hover fills Violet Tint; the section in view inverts to ink with white text and a violet number. A 3px Violet Fill bar along the header's bottom edge fills with reading progress.
+- **Mobile:** an ink pill burger opens a full-screen concrete index that wipes down (clip-path, 0.45s): huge display-face links (clamp(2rem, 10vw, 2.75rem)) separated by 3px rules, numbers in Violet Ink, a full-width volt button at the foot.
 
-### Architecture Figure (signature)
-The hero's Fig. 1: the real ARCH system drawn as inline SVG line work inside a cropped sheet. Nodes are square boxes (ink 1.25px stroke on sheet violet; main path in 2.25px violet; the release endpoint filled violet), titled in Archivo 17px caps with mono 11px subtitles; edges are 1.5px violet with mono protocol labels and 3px junction dots; WebSocket is dashed. A dimension line spans "From the API to the App Store". Two layouts: horizontal from 768px, vertical chain with a service bus on phones. On load the edges and boxes plot themselves once (stroke-dashoffset, 1.6s quart-out, 0.12s stagger) and labels fade in after.
+### Section Tag
+The closing mark of every section header: an inline two-cell tag with a 3px ink border, label-style text, the section name on white and "NN / 06" on Violet Fill.
 
-### Project Sheet (signature)
-A cropped sheet per project: a mono data strip on top (number 02.n in violet, type, a violet square status mark), then a view box (denser grid with dash-dot centre axes, real product image) beside the text column (display title, subtitle, role and challenge title block, numbered callout features, chips, one action button).
+### Stamp
+An inline Violet Fill block, 3px ink border, Archivo Black 16px uppercase. Marks a state ("Received" after the form sends).
+
+### ARCH Diagram (signature)
+The real ARCH architecture drawn as inline SVG on an ink well: white 2px boxes and edges, the main path (iOS app, API) stroked 3px in Violet Fill, the App Store end node filled violet with ink text, violet junction dots and mono edge labels in violet. Node names in Archivo Black 16px uppercase, sub-lines in mono 11px. Horizontal at 768px and up, vertical on phones. It draws its strokes once on entering the viewport (1.4s, ease-out-quart, staggered 0.1s) and is shown complete without JS or with reduced motion. This is the only entrance animation in the system.
+
+### Arcade Button (BUG RUN)
+Ink ground, Violet Fill text, Tiny5 20–22px uppercase, 3px ink border, "Insert coin" label. Hover inverts to violet ground with ink text (or Violet Ink ground with white text on the hero tile). Appears only with JS and only on BUG RUN surfaces.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** draw every new figure, diagram or illustration as Blueprint Lilac line work on sheet violet, with mono labels and square nodes.
-- **Do** open every new section with the section head: ink cut line, headline, closing row with the sheet-number cell; update the sheet total.
-- **Do** frame grouped content as a sheet (1px rule-strong, sheet violet) and give primary sheets crop marks.
-- **Do** put data in title-block cells (mono key over Geist value) rather than in prose or pills.
-- **Do** keep anything a reader must read at ink 65% or stronger (it holds 5:1 on paper), and touch targets at 44px minimum on phones.
-- **Do** honour `prefers-reduced-motion`: drawings appear complete and the menu wipe is removed.
+- **Do** frame every block, button, field and data cell with a 3px ink border (2px for chips and pills).
+- **Do** set lettering in Archivo Black uppercase with negative tracking (-0.045em display, -0.04em headline) and tight leading (0.84–0.95).
+- **Do** use Violet Fill (#a78bfa) as a fill, and as text only on ink; use Violet Ink (#5b21b6) for any violet text on concrete or white.
+- **Do** close each section header with the section tag (name + "NN / 06") and open it with a full-width 3px ink rule.
+- **Do** mark secondary blocks with the diagonal hatch on Deep Concrete instead of a new colour.
+- **Do** keep blocks flat at rest and lift them on hover with a hard ink offset (translate -3px plus 5–6px shadow), removing the movement under reduced motion.
+- **Do** keep text contrast at WCAG AA or better; the documented pairs are ink/concrete 15.8:1, violet fill on ink 7.3:1, Violet Ink on concrete 7.2:1.
 
 ### Don't:
-- **Don't** round corners on sheets, buttons, chips or fields; the only circles are callouts and connection dots.
-- **Don't** use glow, blur, gradient text, glass or coloured shadows; this world replaced the old glow theme on purpose. The dark paper is a blueprint, not a SaaS surface.
-- **Don't** use Revision Coral for anything but the stamp and errors, and never show more than one stamp per view.
-- **Don't** introduce a second accent hue; status, emphasis and selection all use Blueprint Lilac or ink.
-- **Don't** place mono labels above titles as kickers or eyebrows; annotations sit beside or below what they describe.
-- **Don't** add a second signature motion; the plotter draw is the only owned gesture.
+- **Don't** introduce a second hue, gradient or glow; the system has one colour.
+- **Don't** set light violet text on concrete or white.
+- **Don't** round blocks, buttons, fields or chips; pills belong to the header only.
+- **Don't** use blurred or ambient shadows, or show an offset shadow at rest.
+- **Don't** place a label, kicker or eyebrow above a section headline; the section tag closes the header instead.
+- **Don't** use Tiny5 or the "Insert coin" arcade voice outside BUG RUN.
+- **Don't** add entrance animations to text or blocks; the ARCH diagram draw is the only one.

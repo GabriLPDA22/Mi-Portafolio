@@ -118,7 +118,7 @@ const label = 'note mb-1 block text-[#2c2c29]';
           class="sheet crop relative scroll-mt-24 p-5 sm:p-8"
         >
           <div data-contact-success hidden class="flex flex-col items-center py-14 text-center" role="status">
-            <span class="stamp !rotate-[-4deg] !text-[20px]">{es ? 'Recibido' : 'Received'}</span>
+            <span class="stamp !text-[20px]">{es ? 'Recibido' : 'Received'}</span>
             <h3 class="h3 mt-7 text-[2rem]">{f.success.title}</h3>
             <p class="mt-2 text-[15px] text-[#2c2c29]">{f.success.message}</p>
             <button type="button" data-contact-again class="btn btn-ghost mt-8">{f.success.again}</button>
@@ -199,7 +199,7 @@ const label = 'note mb-1 block text-[#2c2c29]';
     height: 1px;
     overflow: hidden;
   }
-  /* Campos como líneas de un formulario técnico: sin caja, una línea base de tinta */
+  /* Campos recuadrados con borde grueso de tinta, fondo blanco */
   .field {
     width: 100%;
     border: 3px solid #0a0a0a;

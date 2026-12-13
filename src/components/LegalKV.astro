@@ -5,7 +5,7 @@ interface Props {
 import Email from './ui/Email.astro';
 ---
 
-<dl class="mt-4 divide-y divide-ink/25 border-y border-ink/25">
+<dl class="mt-4 divide-y-2 divide-ink border-y-[3px] border-ink">
   {
     Astro.props.items.map(({ label, value, email }) => (
       <div class="grid gap-1 py-3.5 sm:grid-cols-[minmax(0,8.5rem)_1fr] sm:gap-6 sm:py-4">
