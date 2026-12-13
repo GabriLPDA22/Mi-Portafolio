@@ -19,7 +19,7 @@ const es = locale === 'es';
 
 checkTable();
 const code = code128B('gabrielcodes.dev');
-const MOD = 1.5; // ancho de módulo en px
+// Módulo: 1,5 px en móvil (3 píxeles reales en pantallas 2x) y 2 px desde 640 px
 
 const now = new Date();
 const revised = now.toLocaleDateString(es ? 'es-ES' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
@@ -45,7 +45,7 @@ const lnk = 'link-u -my-2 inline-flex min-h-11 items-center text-[15px] text-ink
       <div class="flex flex-col gap-2">
         <!-- Código de barras real (Code 128 B) de la web; el texto va escrito debajo -->
         <figure class="mb-3 w-fit bg-white px-1 pb-1.5 pt-2">
-          <svg viewBox={`0 0 ${code.width} 40`} width={code.width * MOD} height="54" class="block h-[54px] w-auto max-w-full" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+          <svg viewBox={`0 0 ${code.width} 40`} width={code.width * 2} height="54" preserveAspectRatio="none" style={`--w-sm:${code.width * 1.5}px;--w:${code.width * 2}px`} class="barcode block h-[54px]" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
             {code.bars.map((b) => <rect x={b.x} y="0" width={b.w} height="40" fill="#16151a" />)}
           </svg>
           <figcaption class="note text-center tracking-[0.18em] text-ink">gabrielcodes.dev</figcaption>
@@ -54,7 +54,7 @@ const lnk = 'link-u -my-2 inline-flex min-h-11 items-center text-[15px] text-ink
         <p class="text-[15px] text-[#3c3a44]">{L.revised}</p>
         <p class="text-[14px] text-[#3c3a44]">© {now.getFullYear()} Gabriel Saiz. {t.footer.copyright}</p>
       </div>
-      <nav aria-label={L.links} class="flex flex-wrap items-start gap-x-6 gap-y-1 md:justify-end">
+      <nav aria-label={L.links} class="flex flex-wrap content-start items-start gap-x-6 gap-y-1 md:justify-end">
         <a href={localePath(locale, '/privacidad')} class={lnk}>{t.legalHub.privacy}</a>
         <a href={localePath(locale, '/aviso-legal')} class={lnk}>{t.legalHub.legalNotice}</a>
         <a href="/cv/Gabriel-Saiz-CV.pdf" download="Gabriel-Saiz-CV.pdf" data-umami-event="descargar-cv" class={lnk}>CV (PDF)</a>
@@ -74,6 +74,15 @@ const lnk = 'link-u -my-2 inline-flex min-h-11 items-center text-[15px] text-ink
 </footer>
 
 <style>
+  /* Ancho exacto en módulos enteros: si el navegador lo escalara, las barras dejarían de leerse */
+  .barcode {
+    width: var(--w-sm);
+  }
+  @media (min-width: 640px) {
+    .barcode {
+      width: var(--w);
+    }
+  }
   .coin-btn {
     display: inline-flex;
     align-items: center;
