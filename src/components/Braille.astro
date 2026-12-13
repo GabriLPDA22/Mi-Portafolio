@@ -1,0 +1,33 @@
+---
+/**
+ * Braille real (6 puntos) del texto que se le pase, como el relieve de las cajas de medicamentos.
+ * Es decorativo (aria-hidden): el mismo texto ya está escrito en la página.
+ * Celda: puntos 1-2-3 en la columna izquierda (de arriba abajo) y 4-5-6 en la derecha.
+ */
+interface Props {
+  text: string;
+  class?: string;
+}
+const { text, class: className } = Astro.props;
+
+const CELLS: Record<string, number[]> = {
+  a: [1], b: [1, 2], c: [1, 4], d: [1, 4, 5], e: [1, 5], f: [1, 2, 4], g: [1, 2, 4, 5], h: [1, 2, 5],
+  i: [2, 4], j: [2, 4, 5], k: [1, 3], l: [1, 2, 3], m: [1, 3, 4], n: [1, 3, 4, 5], o: [1, 3, 5],
+  p: [1, 2, 3, 4], q: [1, 2, 3, 4, 5], r: [1, 2, 3, 5], s: [2, 3, 4], t: [2, 3, 4, 5], u: [1, 3, 6],
+  v: [1, 2, 3, 6], w: [2, 4, 5, 6], x: [1, 3, 4, 6], y: [1, 3, 4, 5, 6], z: [1, 3, 5, 6], ' ': [],
+};
+// Posición de cada punto dentro de la celda (en unidades de rejilla)
+const POS: Record<number, [number, number]> = { 1: [0, 0], 2: [0, 1], 3: [0, 2], 4: [1, 0], 5: [1, 1], 6: [1, 2] };
+const STEP = 9; // distancia entre puntos
+const CELL = 24; // ancho de celda
+const R = 2.6;
+
+const chars = [...text.toLowerCase()].filter((c) => c in CELLS);
+const dots = chars.flatMap((c, i) => CELLS[c].map((d) => ({ x: i * CELL + POS[d][0] * STEP + R + 1, y: POS[d][1] * STEP + R + 1 })));
+const width = chars.length * CELL;
+const height = 2 * STEP + 2 * R + 2;
+---
+
+<svg class={className} viewBox={`0 0 ${width} ${height}`} width={width} height={height} aria-hidden="true" focusable="false">
+  {dots.map((p) => <circle cx={p.x} cy={p.y} r={R} />)}
+</svg>

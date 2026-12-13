@@ -1,31 +1,23 @@
 ---
 /**
- * Cabecera de sección brutalista: línea gruesa arriba, título enorme y, cerrando la cabecera,
- * la etiqueta con el nombre y el número de sección (02 / 06). Nada encima del título.
+ * Encabezado de apartado del prospecto: número en tinta violeta y título en negrita, como en un
+ * prospecto real ("2. Composición…"). Nada encima del título; la entradilla va debajo.
  */
+import type { Locale } from '@/i18n';
+import { leafletSection } from '@/lib/leaflet';
+
 interface Props {
-  /** Número de sección (2 = "02"). */
-  sheet: number;
-  /** Nombre corto en la etiqueta ("Proyectos"). */
-  label: string;
-  title: string;
+  locale: Locale;
+  /** Id del apartado (ver src/lib/leaflet.ts). */
+  section: string;
   lead?: string;
-  /** Id del h2, por si la sección lo usa en aria-labelledby. */
-  id?: string;
 }
-const { sheet, label, title, lead, id } = Astro.props;
-const TOTAL = 6;
-const pad = (n: number) => String(n).padStart(2, '0');
+const { locale, section, lead } = Astro.props;
+const s = leafletSection(locale, section);
 ---
 
-<div class="border-t-[3px] border-ink pt-6 sm:pt-8">
-  <h2 id={id} class="h2 max-w-[16ch]">{title}</h2>
-  {lead && <p class="lead mt-5 max-w-2xl">{lead}</p>}
+<div>
+  <h2 id={`${s.id}-title`} class="h2 max-w-[25ch]"><span class="sec-n">{s.n}.</span> {s.title}</h2>
+  {lead && <p class="lead mt-4 max-w-[60ch]">{lead}</p>}
   <slot />
-  <div class="mt-6 flex justify-end">
-    <p class="sheet-no">
-      <span>{label}</span>
-      <span>{pad(sheet)} / {pad(TOTAL)}</span>
-    </p>
-  </div>
 </div>

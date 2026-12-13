@@ -1,6 +1,7 @@
 ---
 /**
- * Contacto: tarjeta grande con titular, email copiable, redes y el formulario.
+ * Apartado 5 · Cómo contratarlo: la "posología" (dónde, cuándo responde, para qué escribir),
+ * el email copiable, las redes y el formulario.
  * El formulario va a nuestro propio endpoint (public/api/contact.php) con Cloudflare Turnstile,
  * honeypot y límites por IP; la lógica de envío está en src/scripts/ui.ts. El email nunca va en
  * claro en el HTML (ver src/lib/email.ts).
@@ -22,11 +23,17 @@ const t = getT(locale);
 const es = locale === 'es';
 const f = t.contact.form;
 
-const badges = [
-  { icon: 'Clock', text: t.contact.badges.response },
-  { icon: 'Briefcase', text: t.contact.badges.free },
-  { icon: 'MapPin', text: t.contact.badges.noCommitment },
-];
+const dose = es
+  ? [
+      { k: 'Vía de administración', v: 'Presencial en Zaragoza o en remoto' },
+      { k: 'Tiempo de respuesta', v: 'Menos de 24 horas' },
+      { k: 'Indicado para', v: 'Ofertas de empleo, colaboraciones o una charla técnica' },
+    ]
+  : [
+      { k: 'Route of administration', v: 'On site in Zaragoza or remote' },
+      { k: 'Response time', v: 'Under 24 hours' },
+      { k: 'Indicated for', v: 'Job offers, collaborations or a technical chat' },
+    ];
 const options = CONTACT_PROJECTS;
 const msg = es
   ? {
@@ -43,26 +50,36 @@ const msg = es
       links: 'Your message has too many links. Remove some and send it again.',
       invalid: 'Check your details: a name, a valid email and a message of at least 10 characters.',
     };
-const label = 'note mb-1 block text-[#2c2c29]';
+const label = 'mb-1.5 block text-[15px] font-bold text-ink';
 ---
 
-<section id="contacto" class="section !pb-12" aria-labelledby="contacto-title">
-  <div class="container-main">
-    <SectionHead id="contacto-title" sheet={6} label={es ? 'Contacto' : 'Contact'} title={t.contact.headline} lead={getPro(locale).contact.lead} />
+<section id="contacto" class="section pad !pb-16" aria-labelledby="contacto-title">
+  <SectionHead locale={locale} section="contacto" lead={getPro(locale).contact.lead} />
 
-    <div class="mt-12 grid gap-8 sm:mt-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
-        <!-- Contacto directo -->
-        <div class="flex flex-col gap-6">
-          <div class="sheet crop p-5 sm:p-6">
+  <div class="mt-10 grid gap-10 sm:mt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
+        <!-- Posología y contacto directo -->
+        <div class="flex flex-col gap-8">
+          <dl class="tb">
+            {
+              dose.map((d) => (
+                <div>
+                  <dt>{d.k}</dt>
+                  <dd>{d.v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <div>
+            <p class="text-[15px] font-bold">{es ? 'Email directo' : 'Direct email'}</p>
             <Email
               event="email"
               fallback={es ? 'Ver email' : 'Show email'}
               href="#contacto-form"
-              class="block break-all text-[clamp(1.1rem,3.6vw,1.35rem)] font-semibold tracking-tight text-ink hover:text-line"
+              class="mt-1 block break-all text-[clamp(1.15rem,3.6vw,1.4rem)] font-bold tracking-tight text-line hover:underline"
             />
-            <p class="note mt-1.5 text-[#2c2c29]">{es ? 'O escríbeme directamente' : 'Or email me directly'}</p>
-            <div class="mt-5 flex gap-2">
-              <Email label="Email" event="email" href="#contacto-form" class="btn btn-volt flex-1 !min-h-11 !py-2 !text-[15px]">
+            <div class="mt-4 flex gap-2">
+              <Email label="Email" event="email" href="#contacto-form" class="btn btn-ghost flex-1 !min-h-11 !py-2 !text-[15px]">
                 <Icon name="Mail" class="h-4 w-4" />
               </Email>
               <button
@@ -77,25 +94,15 @@ const label = 'note mb-1 block text-[#2c2c29]';
             </div>
           </div>
 
-          <ul class="tb">
-            {
-              badges.map((b) => (
-                <li class="flex items-center gap-3 bg-sheet">
-                  <Icon name={b.icon} class="h-4 w-4 shrink-0 text-line" />
-                  <span class="text-[15px] font-semibold text-ink">{b.text}</span>
-                </li>
-              ))
-            }
-          </ul>
-
-          <ul class="sheet">
+          <ul class="border-t-2 border-ink">
             {
               SOCIALS.map((s) => (
-                <li class="border-b-[3px] border-ink last:border-b-0">
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="group flex min-h-[3.25rem] items-center gap-3.5 px-4 py-3 transition-colors hover:bg-line/[0.06]">
+                <li class="border-b border-[var(--rule)]">
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="group flex min-h-[3.25rem] items-center gap-3.5 py-3 transition-colors hover:text-line">
                     <Icon name={s.icon} class="h-5 w-5 text-line" strokeWidth={1.7} />
-                    <span class="flex-1 text-[15px] font-semibold text-ink">{s.label}</span>
-                    <Icon name="ArrowUpRight" class="h-4 w-4 text-ink/70 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <span class="flex-1 text-[16px] font-bold">{s.label}</span>
+                    <span class="note text-mute">{s.handle}</span>
+                    <Icon name="ArrowUpRight" class="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                 </li>
               ))
@@ -115,22 +122,19 @@ const label = 'note mb-1 block text-[#2c2c29]';
           data-msg-rate={msg.rate}
           data-msg-links={msg.links}
           data-msg-invalid={msg.invalid}
-          class="sheet crop relative scroll-mt-24 p-5 sm:p-8"
+          class="formsheet relative scroll-mt-24 p-5 sm:p-8"
         >
           <div data-contact-success hidden class="flex flex-col items-center py-14 text-center" role="status">
             <span class="stamp !text-[20px]">{es ? 'Recibido' : 'Received'}</span>
-            <h3 class="h3 mt-7 text-[2rem]">{f.success.title}</h3>
-            <p class="mt-2 text-[15px] text-[#2c2c29]">{f.success.message}</p>
+            <h3 class="h3 mt-6 !text-[1.8rem]">{f.success.title}</h3>
+            <p class="mt-2 text-[15px] text-mute">{f.success.message}</p>
             <button type="button" data-contact-again class="btn btn-ghost mt-8">{f.success.again}</button>
           </div>
 
           <form action={CONTACT_ENDPOINT} method="POST" class="flex flex-col gap-5">
-            <div class="border-b-[3px] border-ink pb-4">
-              <div class="flex items-baseline justify-between gap-3">
-                <h3 class="h3 text-[2rem]">{f.title}</h3>
-                <span class="note shrink-0 border-2 border-ink bg-accent px-2 py-1">{es ? 'Formulario' : 'Form'}</span>
-              </div>
-              <p class="mt-1.5 text-[15px] text-[#2c2c29]">{f.description}</p>
+            <div class="border-b-2 border-ink pb-4">
+              <h3 class="h3 !text-[1.6rem]">{f.title}</h3>
+              <p class="mt-1 text-[15px] text-mute">{f.description}</p>
             </div>
             <div class="grid gap-5 sm:grid-cols-2">
               <div>
@@ -149,13 +153,13 @@ const label = 'note mb-1 block text-[#2c2c29]';
                   <option value="">{f.projectOptions.select}</option>
                   {options.map((o) => <option value={o}>{f.projectOptions[o]}</option>)}
                 </select>
-                <Icon name="ChevronDown" class="pointer-events-none absolute right-1 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/70" />
+                <Icon name="ChevronDown" class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink" />
               </div>
             </div>
             <div>
               <label for="message" class={label}>{f.message}</label>
               <textarea id="message" name="message" required minlength="10" maxlength="5000" rows="5" aria-describedby="message-hint" class="field resize-none" placeholder={f.messagePlaceholder}></textarea>
-              <p id="message-hint" class="note mt-2 text-[#2c2c29]">{es ? 'Mínimo 10 caracteres.' : 'At least 10 characters.'}</p>
+              <p id="message-hint" class="mt-1.5 text-[14px] text-mute">{es ? 'Mínimo 10 caracteres.' : 'At least 10 characters.'}</p>
             </div>
 
             <!-- Trampa para bots (honeypot): una persona no la ve ni la rellena; si llega con texto, se descarta -->
@@ -167,7 +171,7 @@ const label = 'note mb-1 block text-[#2c2c29]';
             <!-- Cloudflare Turnstile: se carga al tocar el formulario y solo se ve si pide interacción -->
             <div data-turnstile class="empty:hidden"></div>
             <noscript>
-              <p class="text-[14px] text-[#2c2c29]">
+              <p class="text-[14px] text-mute">
                 {es ? 'El formulario necesita JavaScript. También puedes escribirme por LinkedIn.' : 'The form needs JavaScript. You can also reach me on LinkedIn.'}
               </p>
             </noscript>
@@ -188,7 +192,6 @@ const label = 'note mb-1 block text-[#2c2c29]';
           </form>
         </div>
     </div>
-  </div>
 </section>
 
 <style>
@@ -199,40 +202,41 @@ const label = 'note mb-1 block text-[#2c2c29]';
     height: 1px;
     overflow: hidden;
   }
-  /* Campos recuadrados con borde grueso de tinta, fondo blanco */
+  .formsheet {
+    background: var(--color-tint);
+    border: 1.5px solid var(--ink);
+  }
+  /* Campos de formulario impreso: blancos con filete de tinta */
   .field {
     width: 100%;
-    border: 3px solid #0a0a0a;
+    border: 1.5px solid #16151a;
     border-radius: 0;
     background: #fff;
-    padding: 0.7rem 0.9rem;
+    padding: 0.75rem 0.9rem;
     font-size: 16px;
     color: var(--ink);
     outline: none;
     transition:
       border-color 0.2s ease,
-      background-color 0.2s ease;
+      box-shadow 0.2s ease;
   }
   textarea.field {
-    border: 3px solid #0a0a0a;
-    padding: 0.7rem 0.8rem;
     line-height: 1.85rem;
-    /* Renglón al pie de cada línea de texto: el patrón empieza en la caja de contenido y se
-       desplaza con el texto */
-    background-image: repeating-linear-gradient(transparent 0 calc(1.85rem - 1px), rgba(10, 10, 10, 0.12) calc(1.85rem - 1px) 1.85rem);
+    /* Renglón al pie de cada línea de texto */
+    background-image: repeating-linear-gradient(transparent 0 calc(1.85rem - 1px), rgba(22, 21, 26, 0.1) calc(1.85rem - 1px) 1.85rem);
     background-origin: content-box;
     background-clip: content-box;
     background-attachment: local;
   }
   .field::placeholder {
-    color: #55554f;
+    color: #6a6873;
   }
   .field:user-invalid {
-    border-color: #c8321f;
+    border-color: #b42318;
   }
   .field:focus {
     border-color: var(--line);
-    background-color: #f5f3ff;
+    box-shadow: 0 0 0 1px var(--line);
   }
   .field:focus-visible {
     outline: 2px solid var(--line);

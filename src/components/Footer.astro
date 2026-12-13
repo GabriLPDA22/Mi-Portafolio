@@ -1,77 +1,62 @@
 ---
 /**
- * Pie: bloques con la llamada a contactar, índice, redes y legal; abajo la línea final (©, lugar)
- * y, muy discreto, el acceso al minijuego oculto (también se abre con el código Konami).
+ * Pie: la letra pequeña del final del prospecto, sobre el mostrador. Titular, enlaces (legal, CV,
+ * redes), la fecha de la última revisión (la del build) y, discreto, el acceso al minijuego
+ * oculto (también se abre con el código Konami).
  */
 import Icon from './Icon.astro';
 import { SOCIALS } from '@/data/socials';
 import Email from './ui/Email.astro';
-import { getT, homePath, localePath, type Locale } from '@/i18n';
+import { getT, localePath, type Locale } from '@/i18n';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const t = getT(locale);
-const home = homePath(locale);
 const es = locale === 'es';
 
-const routes = [
-  { href: `${home}#proyectos`, label: t.nav.projects },
-  { href: `${home}#experiencia`, label: es ? 'Experiencia' : 'Experience' },
-  { href: `${home}#sobre-mi`, label: t.nav.about },
-  { href: `${home}#servicios`, label: es ? 'Capacidades' : 'Skills' },
-  { href: `${home}#contacto`, label: t.nav.contact },
-];
-const year = new Date().getFullYear();
-const col = 'note mb-3 text-[#2c2c29]';
-const lnk = 'link-u -my-2 inline-block py-2 text-[15px] text-[#1f1f1d] hover:text-line';
+const now = new Date();
+const revised = now.toLocaleDateString(es ? 'es-ES' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
+const L = es
+  ? {
+      holder: 'Titular',
+      holderV: 'Gabriel Saiz de la Maza Bajo · Zaragoza, España',
+      revised: `Fecha de la última revisión de este prospecto: ${revised}.`,
+      links: 'Enlaces',
+    }
+  : {
+      holder: 'Holder',
+      holderV: 'Gabriel Saiz de la Maza Bajo · Zaragoza, Spain',
+      revised: `This leaflet was last revised in ${revised}.`,
+      links: 'Links',
+    };
+const lnk = 'link-u -my-2 inline-flex min-h-11 items-center text-[15px] text-ink hover:text-line';
 ---
 
-<footer class="pb-8 pt-10 sm:pt-16">
+<footer class="pb-10 pt-8 sm:pt-10">
   <div class="container-main">
-    <div class="sheet crop grid sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-      <div class="flex flex-col items-start gap-5 border-b-[3px] border-ink p-6 sm:col-span-2 sm:p-8 lg:col-span-1 lg:border-b-0 lg:border-r-[3px]">
-        <p class="display max-w-[11ch] text-[clamp(2rem,4vw,2.5rem)] !leading-[0.95]">
-          {es ? '¿Construimos algo juntos?' : 'Shall we build something together?'}
-        </p>
-        <a href={`${home}#contacto`} class="btn btn-volt">
-          {es ? 'Hablemos' : "Let's talk"}
-          <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} /></span>
-        </a>
+    <div class="grid gap-6 border-t-2 border-ink pt-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-10">
+      <div class="flex flex-col gap-2">
+        <p class="text-[15px]"><b>{L.holder}:</b> {L.holderV}</p>
+        <p class="text-[15px] text-[#3c3a44]">{L.revised}</p>
+        <p class="text-[14px] text-[#3c3a44]">© {now.getFullYear()} Gabriel Saiz. {t.footer.copyright}</p>
       </div>
-      <nav aria-label={es ? 'Pie de página' : 'Footer'} class="border-b-[3px] border-ink p-6 sm:border-r-[3px] sm:p-8 lg:border-b-0">
-        <p class={col}>{es ? 'Índice' : 'Index'}</p>
-        <ul class="flex flex-col gap-3">{routes.map((r) => <li><a href={r.href} class={lnk}>{r.label}</a></li>)}</ul>
+      <nav aria-label={L.links} class="flex flex-wrap items-start gap-x-6 gap-y-1 md:justify-end">
+        <a href={localePath(locale, '/privacidad')} class={lnk}>{t.legalHub.privacy}</a>
+        <a href={localePath(locale, '/aviso-legal')} class={lnk}>{t.legalHub.legalNotice}</a>
+        <a href="/cv/Gabriel-Saiz-CV.pdf" download="Gabriel-Saiz-CV.pdf" data-umami-event="descargar-cv" class={lnk}>CV (PDF)</a>
+        {SOCIALS.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class={lnk}>{s.label}</a>)}
+        <Email label="Email" event="email" class={lnk} />
       </nav>
-      <div class="border-b-[3px] border-ink p-6 sm:p-8 lg:border-b-0 lg:border-r-[3px]">
-        <p class={col}>{es ? 'Redes' : 'Social'}</p>
-        <ul class="flex flex-col gap-3">
-          {SOCIALS.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class={lnk}>{s.label}</a></li>)}
-          <li><Email label="Email" event="email" class={lnk} /></li>
-        </ul>
-      </div>
-      <div class="p-6 sm:col-span-2 sm:p-8 lg:col-span-1">
-        <p class={col}>Legal</p>
-        <ul class="flex flex-col gap-3">
-          <li><a href={localePath(locale, '/privacidad')} class={lnk}>{t.legalHub.privacy}</a></li>
-          <li><a href={localePath(locale, '/aviso-legal')} class={lnk}>{t.legalHub.legalNotice}</a></li>
-          <li><a href="/cv/Gabriel-Saiz-CV.pdf" download="Gabriel-Saiz-CV.pdf" data-umami-event="descargar-cv" class={lnk}>CV (PDF)</a></li>
-        </ul>
-      </div>
     </div>
 
-    <!-- Línea final: ©, lugar y el acceso al minijuego -->
-    <div class="mt-4 flex flex-col-reverse items-start justify-between gap-3 text-[13px] text-[#2c2c29] sm:flex-row sm:items-center">
-      <p>© {year} Gabriel Saiz. {t.footer.copyright}</p>
-      <div class="flex items-center gap-4">
-        <span class="note">Zaragoza, {es ? 'España' : 'Spain'} · {es ? 'Hecho a mano' : 'Handmade'}</span>
-        <!-- Easter egg: solo aparece con JS (lo muestra easter-egg.ts) -->
-        <button type="button" data-arcade-open hidden data-umami-event="jugar-bug-run" class="coin-btn" title={es ? 'Hay un minijuego escondido…' : 'There is a hidden mini game…'}>
-          <Icon name="Gamepad2" class="h-4 w-4" strokeWidth={1.8} />
-          <span>Insert coin</span>
-        </button>
-      </div>
+    <!-- Easter egg: solo aparece con JS (lo muestra easter-egg.ts) -->
+    <div class="mt-6 flex">
+      <button type="button" data-arcade-open hidden data-umami-event="jugar-bug-run" class="coin-btn" title={es ? 'Hay un minijuego escondido…' : 'There is a hidden mini game…'}>
+        <Icon name="Gamepad2" class="h-4 w-4" strokeWidth={1.8} />
+        <span>Insert coin</span>
+      </button>
     </div>
   </div>
 </footer>
@@ -83,11 +68,11 @@ const lnk = 'link-u -my-2 inline-block py-2 text-[15px] text-[#1f1f1d] hover:tex
     gap: 0.4rem;
     min-height: 2.75rem;
     padding: 0.3rem 0.75rem;
-    border: 3px solid var(--ink);
+    border: 1.5px solid var(--ink);
     font-family: var(--font-pixel);
     font-size: 13px;
     color: var(--ink);
-    background: var(--color-sheet);
+    background: #fff;
     transition:
       color 0.2s ease,
       border-color 0.2s ease;

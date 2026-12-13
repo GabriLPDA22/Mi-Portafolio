@@ -1,7 +1,7 @@
 ---
 /**
- * Figura: la arquitectura real de ARCH ("de la API a la App Store") dibujada como diagrama sobre
- * un bloque negro. El trazo se dibuja una vez al entrar en pantalla (solo CSS + clase .is-in);
+ * Figura: la arquitectura real de ARCH ("de la API a la App Store") dibujada como lámina de
+ * prospecto, a una tinta sobre papel. El trazo se dibuja una vez al entrar en pantalla (solo CSS + clase .is-in);
  * sin JS o con movimiento reducido se ve entera. Dos versiones: horizontal (≥ md) y vertical
  * (móvil), ambas SVG inline con texto real.
  */
@@ -18,7 +18,7 @@ const uid = 'arch';
 
 const L = es
   ? {
-      fig: 'Fig. 1 — ARCH: arquitectura en producción',
+      fig: 'Fig. 2 · ARCH: arquitectura en producción',
       figAlt:
         'Diagrama de la arquitectura de ARCH: la app iOS (React Native y Expo) habla por HTTPS con una API en .NET 9 que guarda los datos en PostgreSQL; el chat en tiempo real va por SignalR; los pagos con Stripe; los tickets con Apple Wallet; un panel de administración en Vue 3; y la app se publica en App Store.',
       dim: 'De la API a la App Store',
@@ -35,7 +35,7 @@ const L = es
       e: { https: 'HTTPS', sql: 'SQL', ws: 'WebSocket', pub: 'publicación' },
     }
   : {
-      fig: 'Fig. 1 — ARCH: architecture in production',
+      fig: 'Fig. 2 · ARCH: architecture in production',
       figAlt:
         'Architecture diagram of ARCH: the iOS app (React Native and Expo) talks over HTTPS to a .NET 9 API that stores data in PostgreSQL; real-time chat runs on SignalR; payments on Stripe; tickets on Apple Wallet; a Vue 3 admin panel; and the app is published on the App Store.',
       dim: 'From the API to the App Store',
@@ -175,29 +175,29 @@ const figs = [
         </svg>
       ))
     }
-    <figcaption id={`fig-${uid}`} class="mt-4 flex items-center justify-between gap-3 border-t-2 border-white/30 pt-3">
-      <span class="note text-white/80">{L.fig}</span>
-      <a href={LINKS.appStore} target="_blank" rel="noopener noreferrer" data-umami-event="app-store" class="note link-u -my-3 inline-flex min-h-11 shrink-0 items-center gap-1 text-accent">
+    <figcaption id={`fig-${uid}`} class="mt-4 flex items-center justify-between gap-3 border-t border-[var(--rule)] pt-3">
+      <span class="note text-mute">{L.fig}</span>
+      <a href={LINKS.appStore} target="_blank" rel="noopener noreferrer" data-umami-event="app-store" class="note link-u -my-3 inline-flex min-h-11 shrink-0 items-center gap-1 text-line">
         App Store <Icon name="ArrowUpRight" class="h-3.5 w-3.5" strokeWidth={2} />
       </a>
     </figcaption>
   </figure>
 
 <style>
-  /* Sobre bloque negro: cajas en blanco, camino principal y destino en violeta */
+  /* Lámina a una tinta: cajas con filete negro, camino principal en violeta y destino relleno */
   .fig {
     font-family: var(--font-display);
     overflow: visible;
   }
   .n-t {
-    word-spacing: 0.12em;
+    word-spacing: 0.06em;
   }
   .fig[data-fig='tall'] .n-s {
-    font-size: 10px;
+    font-size: 12px;
   }
   .fig .edges path {
-    stroke: #fff;
-    stroke-width: 2;
+    stroke: #16151a;
+    stroke-width: 1.5;
   }
   .fig .edges path.dash {
     stroke-dasharray: 6 5;
@@ -211,60 +211,59 @@ const figs = [
     opacity: 1;
   }
   .node rect {
-    fill: #0a0a0a;
-    stroke: #fff;
-    stroke-width: 2;
+    fill: #fff;
+    stroke: #16151a;
+    stroke-width: 1.5;
   }
   .node.main rect {
-    stroke: var(--accent);
-    stroke-width: 3;
+    fill: #f5f3ff;
+    stroke: var(--line);
+    stroke-width: 2.5;
   }
   .node.end rect {
-    fill: var(--accent);
-    stroke: var(--accent);
+    fill: var(--line);
+    stroke: var(--line);
   }
   .n-t {
     font-size: 16px;
-    text-transform: uppercase;
-    letter-spacing: -0.02em;
-    fill: #fff;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    fill: #16151a;
   }
   .n-s {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    fill: rgba(255, 255, 255, 0.78);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    fill: #55535e;
   }
   .node.end .n-t,
   .node.end .n-s {
-    fill: #0a0a0a;
+    fill: #fff;
   }
   .e-t {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
-    fill: var(--accent);
+    fill: var(--line);
   }
   .dot {
-    fill: var(--accent);
+    fill: var(--line);
   }
   .dim {
-    stroke: rgba(255, 255, 255, 0.7);
-    stroke-width: 1.5;
+    stroke: #55535e;
+    stroke-width: 1;
     fill: none;
   }
   .dim-t {
     font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    fill: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    fill: #16151a;
   }
   .dims {
     paint-order: stroke;
   }
   .dims .dim-t {
-    stroke: #0a0a0a;
+    stroke: #fff;
     stroke-width: 6px;
     stroke-linejoin: round;
   }

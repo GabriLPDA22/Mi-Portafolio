@@ -36,33 +36,34 @@ Todo lo que cuenta es verificable: las apps están en las stores y las webs, onl
 
 ## Diseño
 
-**Brutalista con un toque arcade.** Bloques blancos y negros con borde grueso sobre gris hormigón, letra enorme y un único color: el violeta de la marca.
+**Un prospecto de medicamento.** La web es «Prospecto: información para el reclutador»: una hoja blanca impresa en negro y una sola tinta (el violeta de la marca), con sus apartados numerados, el recuadro de «Lea todo el prospecto…» y la letra pequeña al final. La estructura la reconoce cualquiera en España; los datos van en serio.
 
 <p>
-<img src="https://img.shields.io/badge/-%23e7e6e1-e7e6e1?style=flat-square" alt="#e7e6e1">
+<img src="https://img.shields.io/badge/-%23dddbe5-dddbe5?style=flat-square" alt="#dddbe5">
 <img src="https://img.shields.io/badge/-%23ffffff-ffffff?style=flat-square" alt="#ffffff">
-<img src="https://img.shields.io/badge/-%230a0a0a-0a0a0a?style=flat-square" alt="#0a0a0a">
-<img src="https://img.shields.io/badge/-%23a78bfa-a78bfa?style=flat-square" alt="#a78bfa">
-<img src="https://img.shields.io/badge/-%235b21b6-5b21b6?style=flat-square" alt="#5b21b6">
+<img src="https://img.shields.io/badge/-%2316151a-16151a?style=flat-square" alt="#16151a">
+<img src="https://img.shields.io/badge/-%236d28d9-6d28d9?style=flat-square" alt="#6d28d9">
+<img src="https://img.shields.io/badge/-%23ede9fe-ede9fe?style=flat-square" alt="#ede9fe">
 </p>
 
 - **Paleta:**
-  - Fondo hormigón `#e7e6e1`, bloques blancos y negros, tinta `#0a0a0a`.
-  - Violeta `#a78bfa` como relleno, y en texto solo sobre negro (7,3:1).
-  - Violeta oscuro `#5b21b6` para texto y enlaces sobre claro (7,2:1).
+  - Mostrador gris lila `#dddbe5`, hoja blanca y tinta `#16151a`.
+  - Una sola tinta directa: violeta `#6d28d9` para números de apartado, el panel del índice y la acción principal (7,1:1 sobre blanco, y blanco sobre violeta).
+  - Violeta claro `#ede9fe` solo como relleno.
 - **Tipografía:**
-  - Archivo Black para la rotulación (19 KB).
-  - JetBrains Mono para todo lo demás (variable recortada a 400–700, 30 KB).
+  - Atkinson Hyperlegible Next (del Braille Institute, pensada para leerse bien) para todo el texto (variable recortada a 400–800, 28 KB).
+  - Atkinson Hyperlegible Mono para códigos, cifras y pies de figura (17 KB, sin precarga).
   - Tiny5 (pixel) solo en BUG RUN.
-  
+
   Todas autoalojadas.
 - **Piezas con carácter:**
-  - Portada en bloques: nombre gigante en violeta sobre negro, "DISPONIBLE" y el CV.
-  - Tres bloques de resumen (ARCH, Deveco.it y BUG RUN).
-  - Diagrama SVG de la arquitectura real de ARCH, que se dibuja al entrar en pantalla.
-  - Botones que se "levantan" con una sombra dura al pasar el ratón.
-  - "Insert coin" en letra pixel para abrir el minijuego.
-- **Sin efectos de plantilla:** sin degradados, brillos, cristal ni marquees. Con "reducir movimiento" no hay animaciones.
+  - Cabecera del prospecto: nombre, función, «principios activos» (stack) y el recuadro de advertencia con el CV y el contacto.
+  - Panel violeta con el nombre en Braille real y el índice del prospecto, que es también la navegación.
+  - Pliegues entre apartados, como un prospecto que estuvo doblado.
+  - «Fig. 2»: la arquitectura real de ARCH como lámina a una tinta, que se traza al entrar en pantalla.
+  - BUG RUN contado como «posibles efectos adversos (frecuencia no conocida)».
+  - Al pie, «Fecha de la última revisión de este prospecto», que sale de la fecha del build.
+- **Sin efectos de plantilla:** sin degradados de color, brillos, cristal ni marquees. Con "reducir movimiento" no hay animaciones.
 - **Mobile first de verdad:**
   - Cada sección se diseña primero a 360 px.
   - Índice a pantalla completa y scroll nativo en táctil, que gasta menos batería que uno simulado.

@@ -11,27 +11,27 @@ export default defineConfig({
     // CSS inline en el HTML: sin petición bloqueante antes del primer pintado.
     inlineStylesheets: 'always',
   },
-  // Fuentes autoalojadas (estilo brutalista):
-  // - Archivo Black: rotulación (titulares, botones).
-  // - JetBrains Mono (variable recortada a wght 400–700): todo lo demás.
+  // Fuentes autoalojadas (estilo prospecto):
+  // - Atkinson Hyperlegible Next (variable recortada a wght 400–800): todo el texto.
+  // - Atkinson Hyperlegible Mono (wght 400–700): códigos, cifras y pies de figura.
   // Tiny5 solo la usa el minijuego oculto: se declara pero no se precarga.
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Archivo Black',
-      cssVariable: '--font-archivo-black',
-      fallbacks: ['Arial Black', 'sans-serif'],
+      name: 'Atkinson Hyperlegible Next',
+      cssVariable: '--font-atkinson',
+      fallbacks: ['system-ui', 'sans-serif'],
       options: {
-        variants: [{ src: ['./src/assets/fonts/archivo-black-latin-400-normal.woff2'], weight: '400', style: 'normal' }],
+        variants: [{ src: ['./src/assets/fonts/atkinson-next-latin-wght-normal.woff2'], weight: '400 800', style: 'normal' }],
       },
     },
     {
       provider: fontProviders.local(),
-      name: 'JetBrains Mono',
-      cssVariable: '--font-jetbrains',
+      name: 'Atkinson Hyperlegible Mono',
+      cssVariable: '--font-atkinson-mono',
       fallbacks: ['ui-monospace', 'monospace'],
       options: {
-        variants: [{ src: ['./src/assets/fonts/jetbrains-mono-latin-wght-normal.woff2'], weight: '400 700', style: 'normal' }],
+        variants: [{ src: ['./src/assets/fonts/atkinson-mono-latin-wght-normal.woff2'], weight: '400 700', style: 'normal' }],
       },
     },
     {
