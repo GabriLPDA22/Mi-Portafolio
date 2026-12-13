@@ -1,0 +1,52 @@
+---
+/**
+ * Sobre mí: presentación corta a la izquierda y, a la derecha, tres pruebas en tarjetas de color
+ * escalonadas (apps publicadas, publicación automática y un producto completo).
+ */
+import type { Locale } from '@/i18n';
+import { getPro } from '@/lib/pro-content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const es = locale === 'es';
+const about = getPro(locale).about;
+
+const tones = [
+  { cls: 'bg-lime text-night', r: '-2deg' },
+  { cls: 'bg-lilac text-night', r: '1.5deg' },
+  { cls: 'bg-white text-night', r: '-1deg' },
+];
+---
+
+<section id="sobre-mi" class="section cv-auto" aria-labelledby="sobre-mi-title">
+  <div class="container-main grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <p class="kicker">✦ {about.title}</p>
+      <h2 id="sobre-mi-title" class="h2 mt-3 max-w-[11ch]">{es ? 'Me gusta el producto entero.' : 'I like owning the whole product.'}</h2>
+      <div class="mt-8 flex max-w-[52ch] flex-col gap-4 text-[clamp(1.05rem,1.6vw,1.2rem)] leading-relaxed text-mute">
+        {about.body.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+
+    <ul class="flex flex-col gap-5 lg:col-span-6 lg:pt-6" aria-label={about.proofTitle}>
+      {
+        about.proof.map((p, i) => (
+          <li class:list={['proof', tones[i].cls, i === 1 && 'sm:ml-10', i === 2 && 'sm:ml-4']} data-reveal style={`--r:${tones[i].r};--d:${i * 0.08}s`}>
+            <p class="text-[clamp(1.7rem,3.6vw,2.4rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">{p.big}</p>
+            <p class="mt-2 text-[16px] leading-snug">{p.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .proof {
+    border-radius: 28px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.7);
+  }
+</style>

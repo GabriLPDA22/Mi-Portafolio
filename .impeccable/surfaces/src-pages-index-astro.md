@@ -7,18 +7,18 @@ related_targets: ["src/pages/en/index.astro"]
 
 # Surface brief: home (ES `/` and EN `/en`)
 
-Scope: the portfolio home page, Experience mode (the work leads). Audience: technical recruiters skimming on a phone, then hiring managers checking depth. Action: download the CV or send the contact form. Proof: ARCH end to end, Deveco.it store automation, BUG RUN backend. Constraints: Lighthouse 100, WCAG AA, bilingual, no invented claims. Content: short and direct (owner's choice): leaflet header, 1 what he is, 2 projects, 3 experience, 4 side effects (BUG RUN), 5 how to hire (contact), footer as "other information".
+Scope: the portfolio home page, Experience mode (the work leads). Audience: technical recruiters skimming on a phone, then hiring managers checking depth. Action: download the CV or send the contact form. Proof: ARCH end to end, the two client websites, Deveco.it store automation, BUG RUN backend. Constraints: Lighthouse 100, WCAG AA, bilingual, no invented claims. Content: short and direct: hero, stack tape, projects, about (three proofs), experience + education, contact, footer.
 
 ## Direction contract
 
-THESIS: The portfolio is a Spanish medicine package leaflet ("prospecto"): "Prospecto: información para el reclutador". Every reader in Spain knows its numbered sections, warning box and dry voice, so the structure reads instantly and the joke lands once; the facts stay serious. It refuses the dark glow dev portfolio and the minimal card grid.
+THESIS: "Noche y lima": a loud, friendly, sticker-board portfolio. The owner chose it visually (option C of three rendered mockups) after rejecting four concept-led directions; it is meant to be remembered and to show taste without reading as a template.
 
-OWN-WORLD: One printed sheet on a cool lilac-grey counter: thin white leaflet paper, black text, one spot ink (violet #6d28d9) for section numbers, the index panel and the primary action; light violet tint only as a fill. Fold creases split the sections. Atkinson Hyperlegible Next (bold, sentence case) for headings and text, Atkinson Hyperlegible Mono for codes, lot and figure labels. Square rules, 2px ink boxes, composition tables, "Figura 1" single-ink diagrams, Braille dots, a real Code 128 barcode. Tiny5 only for BUG RUN.
+OWN-WORLD: Near-black violet night (#120a24) with raised surfaces #1c1236/#2a1d4d. Electric lime (#d4ff3a) for every action, accent headline and active nav; lilac (#c4b5fd) from the logo as the second card colour; white as the third. Text on coloured cards is always night. Bricolage Grotesque 800, very tight tracking, for everything; Tiny5 only for BUG RUN. Pieces: tilted colour cards, pill stickers, a white-framed tilted photo, a diagonal lime stack tape, buttons with a solid drop shadow that press in.
 
-STORY: The visitor reads name, role and composition (stack), sees the warning box with the CV and contact actions, and uses the leaflet's own index to jump to projects, experience, side effects or contact; it ends at the form.
+STORY: Greeting and claim ("Hola, soy Gabriel. Llevo apps a producción."), the photo sticker with availability, the CTAs; the tape; the projects as cards (ARCH wide, the two webs with phones, BUG RUN dark); about with three proof cards; experience cards with big lime dates; a huge lime "¿Hablamos?" with email, socials and the form; footer wordmark.
 
-FIRST VIEWPORT: Desktop: header strip with wordmark, running head and CV button; left 7/12 the leaflet title (GABRIEL SAIZ huge, role, active ingredients) and the bordered warning box holding "Descargar CV" and "Escribirme"; right 5/12 a violet panel with Braille, availability and the numbered "Contenido del prospecto" index (1–5, links). Mobile: title, role, warning box with both actions in view; index follows.
+FIRST VIEWPORT: Desktop: header (wordmark, nav, EN, CV), headline left 8/12, photo sticker right 4/12, lead and both CTAs below, tape peeking at the bottom. Mobile: headline, lead and both CTAs in view; photo follows.
 
-FORM: Pharmaceutical package leaflet; position 7 of 7 on the ranked list; seed:09bb5f11395793f2 (degraded roll, no challengers).
+FORM: Owner-picked from three rendered mockups (A glow/bento, B editorial serif, C bold stickers); C chosen.
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+FINISH: tests 40/40, Lighthouse mobile 100/100/96*/100 (* Umami blocked in the sandbox), no horizontal overflow at 390 and 1440, reduced motion leaves everything static and visible.

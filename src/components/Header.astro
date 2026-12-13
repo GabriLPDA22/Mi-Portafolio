@@ -1,15 +1,15 @@
 ---
 /**
- * Cabecera del prospecto: tira blanca alineada con la hoja, con la marca, el índice numerado del
- * prospecto (la sección visible se marca sola), idioma y el CV. Una línea violeta muestra el
- * progreso de lectura. En móvil/tablet, el índice a pantalla completa.
+ * Cabecera: marca, secciones (la visible se marca en lima), idioma y CV. Al bajar se esconde y al
+ * subir vuelve (motion.ts); una línea lima muestra el progreso de lectura.
+ * En móvil/tablet, menú a pantalla completa en lima con las secciones en letra enorme.
  */
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import logo from '@/assets/img/logo-g.webp';
-import { getT, homePath, localePath, otherLocale, type Locale } from '@/i18n';
+import { homePath, localePath, otherLocale, type Locale } from '@/i18n';
 import { SOCIALS } from '@/data/socials';
-import { leafletIndex } from '@/lib/leaflet';
+import { navSections } from '@/lib/nav';
 
 interface Props {
   locale: Locale;
@@ -18,98 +18,92 @@ interface Props {
 }
 
 const { locale, path = '/' } = Astro.props;
-const t = getT(locale);
 const es = locale === 'es';
 const home = homePath(locale);
 const other = otherLocale(locale);
 // La 404 solo existe en español: el cambio de idioma lleva a la portada del otro idioma.
 const switchPath = path === '/404' ? '/' : path;
 
-const items = leafletIndex(locale).map((l) => ({ ...l, href: `${home}#${l.id}` }));
+const items = navSections(locale).map((l) => ({ ...l, href: `${home}#${l.id}` }));
 
 const langLabel = other === 'en' ? 'Read in English' : 'Leer en español';
-const labels = es ? { open: 'Abrir índice', close: 'Cerrar índice' } : { open: 'Open index', close: 'Close index' };
+const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Open menu', close: 'Close menu' };
 ---
 
 <header class="site-header fixed inset-x-0 top-0 z-50 w-full" data-site-header>
-  <div data-header-bar class="header-wrap container-main">
-    <div class="header-bar relative flex h-16 items-center justify-between gap-3 pl-4 pr-2 sm:pl-6">
-      <!-- Marca -->
-      <a
-        href={home}
-        data-home-link
-        class="flex min-w-0 items-center gap-2 py-2 text-[18px] font-extrabold tracking-[-0.02em] text-ink"
-        aria-label={es ? 'gabriel.codes — Gabriel Saiz, inicio' : 'gabriel.codes — Gabriel Saiz, home'}
-      >
-        <Image src={logo} alt="" height={28} widths={[28, 56]} sizes="28px" class="h-7 w-auto shrink-0" loading="eager" />
-        <span class="truncate">gabriel<span class="text-line">.</span>codes</span>
-      </a>
-
-      <!-- Índice del prospecto (escritorio) -->
-      <nav class="hidden items-center lg:flex" aria-label={es ? 'Contenido del prospecto' : 'Leaflet contents'}>
-        {
-          items.map((item) => (
-            <a href={item.href} data-nav-link={item.id} class="nav-link">
-              <span class="nav-n" aria-hidden="true">{item.n}.</span>
-              {item.short}
-            </a>
-          ))
-        }
-      </nav>
-
-      <div class="flex shrink-0 items-center gap-2">
-        <a href={localePath(other, switchPath)} hreflang={other} data-lang-switch class="lang-btn" title={langLabel}>
-          <span class="font-bold text-ink">{locale.toUpperCase()}</span><span class="text-mute" aria-hidden="true">/</span><span class="text-mute">{other.toUpperCase()}</span>
-          <span class="sr-only" lang={other}> — {langLabel}</span>
-        </a>
-        <a href="/cv/Gabriel-Saiz-CV.pdf" download="Gabriel-Saiz-CV.pdf" data-umami-event="descargar-cv" class="btn btn-volt hidden !min-h-11 !px-4 !py-1.5 !text-[15px] sm:inline-flex">
-          {es ? 'CV en PDF' : 'CV (PDF)'}
-          <span class="btn-icon"><Icon name="ArrowDown" class="h-4 w-4" strokeWidth={2.2} /></span>
-        </a>
-        <button
-          type="button"
-          data-menu-toggle
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          aria-label={labels.open}
-          data-label-open={labels.open}
-          data-label-close={labels.close}
-          class="menu-btn grid h-11 w-11 place-items-center lg:hidden"
+  <div data-header-bar class="header-wrap">
+    <div class="header-bar">
+      <div class="container-main relative flex h-[72px] items-center justify-between gap-3">
+        <!-- Marca -->
+        <a
+          href={home}
+          data-home-link
+          class="relative z-10 flex min-w-0 items-center gap-2.5 py-2 text-[20px] font-extrabold tracking-[-0.035em] text-ink"
+          aria-label={es ? 'gabriel.codes — Gabriel Saiz, inicio' : 'gabriel.codes — Gabriel Saiz, home'}
         >
-          <span class="burger" aria-hidden="true"><span></span><span></span></span>
-        </button>
-      </div>
+          <Image src={logo} alt="" height={34} widths={[34, 68]} sizes="34px" class="h-[34px] w-auto shrink-0" loading="eager" />
+          <span class="truncate">gabriel.codes</span>
+        </a>
 
+        <!-- Secciones (escritorio) -->
+        <nav class="hidden items-center gap-1 lg:flex" aria-label={es ? 'Secciones' : 'Sections'}>
+          {
+            items.map((item) => (
+              <a href={item.href} data-nav-link={item.id} class="nav-link">
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="relative z-10 flex shrink-0 items-center gap-2">
+          <a href={localePath(other, switchPath)} hreflang={other} data-lang-switch class="lang-btn" title={langLabel}>
+            {other.toUpperCase()}
+            <span class="sr-only" lang={other}> — {langLabel}</span>
+          </a>
+          <a href="/cv/Gabriel-Saiz-CV.pdf" download="Gabriel-Saiz-CV.pdf" data-umami-event="descargar-cv" class="btn btn-volt hidden !min-h-11 !rounded-[14px] sm:inline-flex !px-4 !py-1.5 !text-[16px]">
+            CV
+            <span class="btn-icon"><Icon name="ArrowDown" class="h-4 w-4" strokeWidth={2.6} /></span>
+          </a>
+          <button
+            type="button"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label={labels.open}
+            data-label-open={labels.open}
+            data-label-close={labels.close}
+            class="menu-btn grid h-11 w-11 place-items-center lg:hidden"
+          >
+            <span class="burger" aria-hidden="true"><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
       <!-- Progreso de lectura -->
       <span class="header-progress" aria-hidden="true"></span>
     </div>
   </div>
 
-  <!-- Índice a pantalla completa (móvil/tablet) -->
+  <!-- Menú a pantalla completa (móvil/tablet) -->
   <div id="mobile-menu" data-menu data-open="false" inert aria-hidden="true" class="mobile-menu lg:hidden">
-    <div class="container-main flex h-full flex-col pb-8 pt-24">
-      <p class="mb-3 text-[15px] font-bold text-ink">{es ? 'Contenido del prospecto' : 'What is in this leaflet'}</p>
-      <nav aria-label={es ? 'Índice' : 'Index'} class="flex flex-col border-t-2 border-ink">
+    <div class="container-main flex h-full flex-col pb-8 pt-28">
+      <nav aria-label={es ? 'Secciones' : 'Sections'} class="flex flex-col">
         {
           items.map((item, i) => (
             <a href={item.href} class="menu-link" style={`--i:${i}`}>
-              <span class="menu-n">{item.n}.</span>
-              <span class="flex-1">{item.short}</span>
-              <Icon name="ArrowRight" class="h-5 w-5 text-line" strokeWidth={2} />
+              <span class="flex-1">{item.label}</span>
+              <Icon name="ArrowUpRight" class="h-8 w-8" strokeWidth={2.4} />
             </a>
           ))
         }
       </nav>
-      <div class="mt-auto flex flex-col gap-5 pt-10">
-        <a href="/cv/Gabriel-Saiz-CV.pdf" download="Gabriel-Saiz-CV.pdf" data-umami-event="descargar-cv" class="btn btn-volt w-full justify-between">
+      <div class="mt-auto flex flex-col gap-6 pt-10">
+        <a href="/cv/Gabriel-Saiz-CV.pdf" download="Gabriel-Saiz-CV.pdf" data-umami-event="descargar-cv" class="menu-cv">
           {es ? 'Descargar CV' : 'Download CV'}
-          <span class="btn-icon"><Icon name="ArrowDown" class="h-4 w-4" strokeWidth={2.2} /></span>
+          <Icon name="ArrowDown" class="h-5 w-5" strokeWidth={2.6} />
         </a>
-        <div class="flex items-center justify-between gap-4 text-[15px] text-ink">
-          <div class="flex gap-5">
-            {SOCIALS.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="-my-3 inline-flex min-h-11 items-center hover:text-line">{s.label}</a>)}
-          </div>
-          <span class="note text-mute">Zaragoza · {es ? 'remoto' : 'remote'}</span>
+        <div class="flex flex-wrap gap-x-6 gap-y-1 text-[17px] font-bold">
+          {SOCIALS.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="-my-2 inline-flex min-h-11 items-center underline decoration-2 underline-offset-4">{s.label}</a>)}
         </div>
       </div>
     </div>
@@ -118,9 +112,25 @@ const labels = es ? { open: 'Abrir índice', close: 'Cerrar índice' } : { open:
 
 <style>
   .header-bar {
-    background: rgba(255, 255, 255, 0.97);
+    position: relative;
+    background: rgba(18, 10, 36, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--rule);
-    box-shadow: 0 1px 2px rgba(22, 21, 26, 0.06);
+  }
+  /* Con el menú abierto la barra se funde con la cortina lima */
+  .site-header:has([data-menu][data-open='true']) .header-bar {
+    background: transparent;
+    border-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .site-header:has([data-menu][data-open='true']) :is([data-home-link], .lang-btn, .menu-btn) {
+    color: var(--night);
+    border-color: rgba(18, 10, 36, 0.35);
+  }
+  .site-header:has([data-menu][data-open='true']) .header-progress {
+    opacity: 0;
   }
   /* Al bajar se esconde; al subir vuelve (lo decide motion.ts) */
   :global(.site-header[data-hidden='true']) .header-wrap {
@@ -134,53 +144,53 @@ const labels = es ? { open: 'Abrir índice', close: 'Cerrar índice' } : { open:
     left: 0;
     right: 0;
     bottom: -1px;
-    height: 2px;
+    height: 3px;
     transform-origin: left;
     transform: scaleX(0);
     will-change: transform;
-    background: var(--line);
+    background: var(--lime);
   }
   .nav-link {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
     min-height: 2.75rem;
-    padding: 0.4rem 0.7rem;
-    font-size: 15px;
+    padding: 0.4rem 0.9rem;
+    border-radius: 12px;
+    font-size: 16px;
     font-weight: 600;
-    color: var(--ink);
-    border-bottom: 2px solid transparent;
+    color: var(--color-mute);
     transition:
       color 0.15s ease,
-      border-color 0.15s ease;
-  }
-  .nav-n {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--line);
+      background-color 0.15s ease;
   }
   .nav-link:hover {
-    color: var(--line);
+    color: var(--ink);
+    background: rgba(246, 242, 255, 0.07);
   }
   .nav-link[aria-current='true'] {
-    color: var(--line);
-    border-bottom-color: var(--line);
+    color: var(--night);
+    background: var(--lime);
   }
   .lang-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.2rem;
+    display: inline-grid;
+    place-items: center;
     height: 2.75rem;
-    padding-inline: 0.7rem;
-    font-family: var(--font-mono);
-    font-size: 13px;
+    min-width: 2.75rem;
+    padding-inline: 0.6rem;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    border: 2px solid rgba(246, 242, 255, 0.22);
+    transition: border-color 0.15s ease;
   }
   .lang-btn:hover {
-    background: var(--color-tint);
+    border-color: var(--ink);
   }
   .menu-btn {
-    border: 2px solid var(--ink);
-    background: #fff;
+    border-radius: 12px;
+    border: 2px solid rgba(246, 242, 255, 0.22);
     color: var(--ink);
   }
   .burger {
@@ -193,7 +203,8 @@ const labels = es ? { open: 'Abrir índice', close: 'Cerrar índice' } : { open:
     position: absolute;
     left: 0;
     width: 100%;
-    height: 2px;
+    height: 2.5px;
+    border-radius: 2px;
     background: currentColor;
     transition:
       transform 0.3s var(--ease-out-expo),
@@ -214,14 +225,15 @@ const labels = es ? { open: 'Abrir índice', close: 'Cerrar índice' } : { open:
     transform: rotate(-45deg);
   }
 
-  /* El índice se despliega como una hoja que baja */
+  /* Menú: una cortina lima que baja; los enlaces entran escalonados */
   .mobile-menu {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: #fff;
+    background: var(--lime);
+    color: var(--night);
     clip-path: inset(0 0 100% 0);
-    transition: clip-path 0.45s var(--ease-out-expo);
+    transition: clip-path 0.5s var(--ease-out-expo);
   }
   .mobile-menu[data-open='true'] {
     clip-path: inset(0 0 0 0);
@@ -230,21 +242,43 @@ const labels = es ? { open: 'Abrir índice', close: 'Cerrar índice' } : { open:
     display: flex;
     align-items: center;
     gap: 1rem;
-    border-bottom: 1px solid var(--rule);
-    padding-block: 1.05rem;
-    font-size: clamp(1.6rem, 7vw, 2.1rem);
+    border-bottom: 2px solid rgba(18, 10, 36, 0.18);
+    padding-block: 0.9rem;
+    font-size: clamp(2.4rem, 11vw, 3.6rem);
     font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.05;
-    color: var(--ink);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    transform: translateY(24px);
+    opacity: 0;
+    transition:
+      transform 0.5s var(--ease-out-expo),
+      opacity 0.4s ease;
+    transition-delay: calc(0.1s + var(--i) * 0.05s);
   }
-  .menu-n {
-    width: 2rem;
-    color: var(--line);
+  .mobile-menu[data-open='true'] .menu-link {
+    transform: none;
+    opacity: 1;
+  }
+  .menu-cv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.5rem;
+    padding: 0.8rem 1.3rem;
+    border-radius: 16px;
+    background: var(--night);
+    color: var(--lime);
+    font-size: 18px;
+    font-weight: 800;
   }
   @media (prefers-reduced-motion: reduce) {
-    .mobile-menu {
+    .mobile-menu,
+    .menu-link {
       transition: none;
+    }
+    .menu-link {
+      transform: none;
+      opacity: 1;
     }
   }
 </style>

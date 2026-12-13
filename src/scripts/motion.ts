@@ -3,7 +3,7 @@
  * contenido está visible.
  * - Scroll nativo (sin librerías de inercia: responde al instante a la rueda y al táctil).
  *   Los saltos a secciones son suaves con scroll-behavior del propio navegador.
- * - Trazado del plano (IntersectionObserver añade .is-in a [data-plot]).
+ * - Revelado al entrar en pantalla (IntersectionObserver añade .is-in a [data-reveal]).
  * - Cabecera que se esconde al bajar.
  * Las lecturas de layout se agrupan en un único frame por scroll (sin reflows forzados).
  */
@@ -56,7 +56,7 @@ export function initAnchors() {
 /* Revelado al entrar en pantalla                                      */
 /* ------------------------------------------------------------------ */
 export function initReveal() {
-  const els = document.querySelectorAll<HTMLElement>('[data-plot]');
+  const els = document.querySelectorAll<HTMLElement>('[data-plot], [data-reveal]');
   if (!('IntersectionObserver' in window) || reduced()) {
     els.forEach((el) => el.classList.add('is-in'));
     return;

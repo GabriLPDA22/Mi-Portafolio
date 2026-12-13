@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from './Hero.astro';
-import WhatIs from './WhatIs.astro';
+import StackTape from './StackTape.astro';
 import Projects from './Projects.astro';
+import About from './About.astro';
 import Experience from './Experience.astro';
-import SideEffects from './SideEffects.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
 import { personData, organizationData, websiteData, breadcrumbsData, profilePageData } from '@/lib/structured-data';
@@ -21,21 +21,13 @@ const jsonLd = {
 ---
 
 <BaseLayout locale={locale} jsonLd={jsonLd} scrollTop>
-  <main id="main-content" class="container-main pt-16 max-sm:!px-2">
-    <!-- La hoja del prospecto: cada apartado empieza en un pliegue -->
-    <div class="leaflet">
-      <Hero locale={locale} />
-      <div class="crease" aria-hidden="true"></div>
-      <WhatIs locale={locale} />
-      <div class="crease" aria-hidden="true"></div>
-      <Projects locale={locale} />
-      <div class="crease" aria-hidden="true"></div>
-      <Experience locale={locale} />
-      <div class="crease" aria-hidden="true"></div>
-      <SideEffects locale={locale} />
-      <div class="crease" aria-hidden="true"></div>
-      <Contact locale={locale} />
-    </div>
+  <main id="main-content">
+    <Hero locale={locale} />
+    <StackTape locale={locale} />
+    <Projects locale={locale} />
+    <About locale={locale} />
+    <Experience locale={locale} />
+    <Contact locale={locale} />
   </main>
   <Footer locale={locale} />
 </BaseLayout>

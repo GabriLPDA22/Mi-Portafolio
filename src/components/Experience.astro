@@ -1,10 +1,9 @@
 ---
 /**
- * Apartado 3 · Antes de empezar: experiencia. Una fila por etapa (la más reciente arriba) con la
- * fecha en cifras mono a la izquierda; debajo, la formación y el CV.
+ * Experiencia: una tarjeta oscura por etapa (la más reciente arriba) con la fecha en lima y
+ * enorme; debajo, la formación en dos pegatinas y el CV.
  */
 import Icon from './Icon.astro';
-import SectionHead from './ui/SectionHead.astro';
 import { getT, type Locale } from '@/i18n';
 import { getPro, LINKS } from '@/lib/pro-content';
 
@@ -18,63 +17,99 @@ const pro = getPro(locale).experience;
 const items = t.experience.items;
 ---
 
-<section id="experiencia" class="section pad cv-auto" aria-labelledby="experiencia-title">
-  <SectionHead locale={locale} section="experiencia" lead={pro.intro} />
+<section id="experiencia" class="section cv-auto" aria-labelledby="experiencia-title">
+  <div class="container-main">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="kicker">✦ {pro.title}</p>
+        <h2 id="experiencia-title" class="h2 mt-3 max-w-[12ch]">{es ? 'Publicando desde el primer día.' : 'Shipping since day one.'}</h2>
+      </div>
+      <p class="lead max-w-[34ch] md:text-right">{pro.intro}</p>
+    </div>
 
-  <ol class="mt-10 border-t-2 border-ink sm:mt-12" aria-label={es ? 'Experiencia' : 'Experience'}>
-    {
-      items.map((x) => (
-        <li class="grid gap-x-10 gap-y-2 border-b border-[var(--rule)] py-7 md:grid-cols-[11rem_minmax(0,1fr)]">
-          <p class="flex flex-wrap items-baseline gap-x-3 md:flex-col md:gap-1">
-            <span class="font-mono text-[17px] font-bold text-ink">{x.period}</span>
-            <span class="text-[14px] text-mute">{x.location}</span>
-          </p>
-          <div class="max-w-[68ch]">
-            <h3 class="h3 !text-[1.3rem]">
-              {x.role}
-              <span class="font-semibold text-mute"> · </span>
-              {'url' in x && x.url ? (
-                <a href={x.url} target="_blank" rel="noopener noreferrer" class="link-u inline-flex items-center gap-1 text-line">
-                  {x.company}
-                  <Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} />
-                </a>
-              ) : (
-                <span class="text-line">{x.company}</span>
-              )}
-            </h3>
-            <p class="mt-2 text-[15.5px] leading-relaxed text-[#2b2a31]">{x.description}</p>
-            <ul class="mt-3 flex flex-col gap-1.5 text-[15px] text-[#2b2a31]">
-              {x.bullets.map((b) => (
-                <li class="flex gap-2.5">
-                  <span class="mt-[0.72em] h-[2px] w-2.5 shrink-0 bg-line" aria-hidden="true" />
-                  {b}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </li>
-      ))
-    }
-  </ol>
+    <ol class="mt-12 flex flex-col gap-5 lg:mt-16" aria-label={pro.title}>
+      {
+        items.map((x, i) => (
+          <li class="job grid gap-x-10 gap-y-4 md:grid-cols-[14rem_minmax(0,1fr)]" data-reveal style={`--d:${i * 0.06}s`}>
+            <div>
+              <p class="text-[clamp(2rem,4vw,2.8rem)] font-extrabold leading-none tracking-[-0.045em] text-lime">{x.period}</p>
+              <p class="mt-2 text-[15px] text-mute">{x.location}</p>
+            </div>
+            <div class="max-w-[70ch]">
+              <h3 class="text-[clamp(1.4rem,2.6vw,1.8rem)] font-extrabold leading-tight tracking-[-0.03em]">
+                {x.role}
+                <span class="text-mute"> · </span>
+                {'url' in x && x.url ? (
+                  <a href={x.url} target="_blank" rel="noopener noreferrer" class="link-u inline-flex items-center gap-1 text-lilac">
+                    {x.company}
+                    <Icon name="ArrowUpRight" class="h-5 w-5" strokeWidth={2.4} />
+                  </a>
+                ) : (
+                  <span class="text-lilac">{x.company}</span>
+                )}
+              </h3>
+              <p class="mt-3 text-[16.5px] leading-relaxed text-mute">{x.description}</p>
+              <ul class="mt-4 flex flex-col gap-2 text-[16px]">
+                {x.bullets.map((b) => (
+                  <li class="flex gap-3">
+                    <svg class="mt-[0.3em] h-3.5 w-3.5 shrink-0 text-lime" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12Z" fill="currentColor" /></svg>
+                    {b}
+                  </li>
+                ))}
+              </ul>
+              <ul class="mt-5 flex flex-wrap gap-2 text-lilac" aria-label="Stack">
+                {x.chips.map((c) => <li class="chip">{c}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
 
-  <!-- Formación + CV -->
-  <div class="mt-8 grid gap-6 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-x-10">
-    <h3 class="font-bold">{pro.educationTitle}</h3>
-    <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-      <ul class="flex flex-col gap-3">
-        {
-          pro.education.map((e) => (
-            <li>
-              <span class="block font-bold leading-snug">{e.title}</span>
-              <span class="block text-[14.5px] text-mute">{e.kind} · {e.school}</span>
-            </li>
-          ))
-        }
-      </ul>
-      <a href={LINKS.cv} download="Gabriel-Saiz-CV.pdf" data-umami-event="descargar-cv" class="btn btn-ghost w-full shrink-0 justify-between sm:w-auto">
+    <!-- Formación + CV -->
+    <div class="mt-12 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <h3 class="text-[15px] font-bold uppercase tracking-[0.08em] text-mute">{pro.educationTitle}</h3>
+        <ul class="mt-4 flex flex-col gap-4 sm:flex-row">
+          {
+            pro.education.map((e, i) => (
+              <li class:list={['edu', i === 0 ? 'bg-lilac' : 'bg-white']} style={`--r:${i === 0 ? '-1.5deg' : '1.5deg'}`}>
+                <span class="block text-[17px] font-extrabold leading-snug tracking-[-0.02em]">{e.title}</span>
+                <span class="mt-1 block text-[14.5px]">{e.kind} · {e.school}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <a href={LINKS.cv} download="Gabriel-Saiz-CV.pdf" data-umami-event="descargar-cv" class="btn btn-volt w-full justify-between sm:w-auto">
         {t.hero.ctaCv}
-        <span class="btn-icon"><Icon name="ArrowDown" class="h-5 w-5" strokeWidth={2.2} /></span>
+        <span class="btn-icon"><Icon name="ArrowDown" class="h-5 w-5" strokeWidth={2.6} /></span>
       </a>
     </div>
   </div>
 </section>
+
+<style>
+  .job {
+    border-radius: 28px;
+    padding: 1.75rem;
+    background: var(--color-night-2);
+    border: 2px solid var(--color-night-3);
+    transition: border-color 0.3s ease;
+  }
+  @media (min-width: 640px) {
+    .job {
+      padding: 2.25rem 2.5rem;
+    }
+  }
+  .job:hover {
+    border-color: rgba(212, 255, 58, 0.5);
+  }
+  .edu {
+    color: var(--night);
+    border-radius: 20px;
+    padding: 1rem 1.25rem;
+    transform: rotate(var(--r));
+    max-width: 24rem;
+  }
+</style>

@@ -20,7 +20,7 @@ C# y .NET en el backend · Vue y Astro en la web · React Native en el móvil.
 
 ## La idea
 
-Un portfolio no debería limitarse a decir que sabes hacer webs rápidas, accesibles y cuidadas: **debería serlo**. Esta web es la primera pieza del portfolio. Es estática, pesa poco, carga al instante en un móvil de gama media y aun así tiene personalidad: scroll con inercia, titulares que se revelan palabra a palabra, haces de luz, tarjetas que se apilan y un minijuego escondido con ranking global.
+Un portfolio no debería limitarse a decir que sabes hacer webs rápidas, accesibles y cuidadas: **debería serlo**. Esta web es la primera pieza del portfolio. Es estática, pesa poco, carga al instante en un móvil de gama media y aun así tiene personalidad: titular enorme, tarjetas de color como pegatinas, una cinta con el stack y un minijuego escondido con ranking global.
 
 Todo lo que cuenta es verificable: las apps están en las stores y las webs, online.
 
@@ -36,37 +36,34 @@ Todo lo que cuenta es verificable: las apps están en las stores y las webs, onl
 
 ## Diseño
 
-**Un prospecto de medicamento.** La web es «Prospecto: información para el reclutador»: una hoja blanca impresa en negro y una sola tinta (el violeta de la marca), con sus apartados numerados, el recuadro de «Lea todo el prospecto…» y la letra pequeña al final. La estructura la reconoce cualquiera en España; los datos van en serio.
+**Noche y lima.** Fondo morado casi negro, lima eléctrico para todo lo que se pulsa y el lila del logo como apoyo. Letra muy gruesa y apretada, tarjetas de color inclinadas como pegatinas, la foto con marco blanco y una cinta en diagonal con el stack. Que se recuerde, sin perder legibilidad.
 
 <p>
-<img src="https://img.shields.io/badge/-%23dddbe5-dddbe5?style=flat-square" alt="#dddbe5">
-<img src="https://img.shields.io/badge/-%23ffffff-ffffff?style=flat-square" alt="#ffffff">
-<img src="https://img.shields.io/badge/-%2316151a-16151a?style=flat-square" alt="#16151a">
-<img src="https://img.shields.io/badge/-%236d28d9-6d28d9?style=flat-square" alt="#6d28d9">
-<img src="https://img.shields.io/badge/-%23ede9fe-ede9fe?style=flat-square" alt="#ede9fe">
+<img src="https://img.shields.io/badge/-%23120a24-120a24?style=flat-square" alt="#120a24">
+<img src="https://img.shields.io/badge/-%23d4ff3a-d4ff3a?style=flat-square" alt="#d4ff3a">
+<img src="https://img.shields.io/badge/-%23c4b5fd-c4b5fd?style=flat-square" alt="#c4b5fd">
+<img src="https://img.shields.io/badge/-%237c3aed-7c3aed?style=flat-square" alt="#7c3aed">
+<img src="https://img.shields.io/badge/-%23f6f2ff-f6f2ff?style=flat-square" alt="#f6f2ff">
 </p>
 
 - **Paleta:**
-  - Mostrador gris lila `#dddbe5`, hoja blanca y tinta `#16151a`.
-  - Una sola tinta directa: violeta `#6d28d9` para números de apartado, el panel del índice y la acción principal (7,1:1 sobre blanco, y blanco sobre violeta).
-  - Violeta claro `#ede9fe` solo como relleno.
+  - Fondo `#120a24`, superficies `#1c1236` y `#2a1d4d`, texto `#f6f2ff` (17:1) y secundario `#b7abd6` (8,9:1).
+  - Lima `#d4ff3a` para la acción principal, los titulares de acento y la navegación activa.
+  - Tarjetas en lila `#c4b5fd`, lima y blanco, siempre con texto en el morado del fondo (≥ 11:1).
 - **Tipografía:**
-  - Atkinson Hyperlegible Next (del Braille Institute, pensada para leerse bien) para todo el texto (variable recortada a 400–800, 28 KB).
-  - Atkinson Hyperlegible Mono para códigos, cifras y pies de figura (17 KB, sin precarga).
+  - Bricolage Grotesque para todo (variable recortada a 400–800, 39 KB, autoalojada y precargada).
   - Tiny5 (pixel) solo en BUG RUN.
-
-  Todas autoalojadas.
 - **Piezas con carácter:**
-  - Cabecera del prospecto: nombre, función, «principios activos» (stack) y el recuadro de advertencia con el CV y el contacto.
-  - Panel violeta con el nombre en Braille real y el índice del prospecto, que es también la navegación.
-  - Pliegues entre apartados, como un prospecto que estuvo doblado.
-  - «Fig. 2»: la arquitectura real de ARCH como lámina a una tinta, que se traza al entrar en pantalla.
-  - BUG RUN contado como «posibles efectos adversos (frecuencia no conocida)».
-  - Al pie, «Fecha de la última revisión de este prospecto», que sale de la fecha del build.
-- **Sin efectos de plantilla:** sin degradados de color, brillos, cristal ni marquees. Con "reducir movimiento" no hay animaciones.
+  - Titular enorme: «Hola, soy Gabriel. Llevo apps a producción.», con la segunda mitad en lima.
+  - La foto como pegatina inclinada, con «Disponible» y «Zaragoza / remoto» pegados encima.
+  - Cinta lima en diagonal con el stack, que se desliza sin fin.
+  - Proyectos como tarjetas de color: ARCH a lo ancho, las webs con su captura en un móvil y BUG RUN en letra de píxeles.
+  - Botones con sombra sólida que se hunden al pulsar.
+  - Menú móvil a pantalla completa como una cortina lima.
+- **Movimiento:** las tarjetas suben y aparecen al entrar en pantalla, y los móviles y el icono de ARCH se enderezan al pasar el ratón. Con "reducir movimiento" todo queda quieto.
 - **Mobile first de verdad:**
-  - Cada sección se diseña primero a 360 px.
-  - Índice a pantalla completa y scroll nativo en táctil, que gasta menos batería que uno simulado.
+  - Cada sección se diseña primero a 360 px; en móvil los botones del hero entran en la primera pantalla.
+  - Scroll nativo, que gasta menos batería que uno simulado.
   - Ni un píxel de scroll horizontal.
 
 ## Rendimiento: 100 sin trucos
@@ -93,7 +90,6 @@ Lighthouse móvil da **100 / 100 / 100 / 100** en español y en inglés, con **C
 - Con **"reducir movimiento"** activado, todo se ve igual, sin animaciones.
 - **Sin JavaScript** la web funciona igual: el contenido es visible y el formulario se envía con un POST normal.
 - Menú móvil con `inert`, cierre con Escape y bloqueo de scroll.
-- Los titulares partidos en palabras mantienen el texto completo para los lectores de pantalla.
 
 ## SEO y datos
 

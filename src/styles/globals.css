@@ -6,53 +6,60 @@
 @source "../scripts";
 
 /* ============================================================
-   DESIGN TOKENS — "PROSPECTO"
-   La web es un prospecto de medicamento: una hoja blanca impresa en negro y una sola tinta
-   directa (violeta) sobre un mostrador gris lila. Pliegues entre secciones, recuadros de
-   advertencia, tablas de composición y figuras a una tinta.
-   Letra: Atkinson Hyperlegible Next (todo) + Atkinson Hyperlegible Mono (códigos y cifras).
-   Contrastes: ink/blanco 18:1 · violeta/blanco 7.1:1 · blanco/violeta 7.1:1 · mute/blanco 7.6:1.
-   Alias heredados (páginas legales, minijuego): line = violeta de texto, accent = tinte violeta,
-   paper = mostrador, sheet = hoja, acid = violeta.
+   DESIGN TOKENS — "NOCHE Y LIMA"
+   Morado casi negro de fondo, lima eléctrico como color de acción y lila de apoyo (el violeta del
+   logo). Letra muy gruesa (Bricolage Grotesque), tarjetas de color inclinadas como pegatinas,
+   una cinta con el stack y fotos con marco blanco.
+   Contrastes sobre night (#120a24): ink 17:1 · mute 8.9:1 · lilac 10:1 · lima 16:1.
+   Sobre lima / lila / blanco el texto siempre es night (≥ 11:1).
+   Alias heredados (páginas legales, minijuego): line = lila (texto de acento), acid = lila,
+   volt = lima, paper = fondo, sheet/tint/accent = superficies elevadas.
    ============================================================ */
 @theme {
-  --font-sans: var(--font-atkinson), system-ui, sans-serif;
-  --font-display: var(--font-atkinson), system-ui, sans-serif;
-  --font-mono: var(--font-atkinson-mono), ui-monospace, monospace;
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-pixel: var(--font-tiny), ui-monospace, monospace;
-  --font-code: var(--font-atkinson-mono), ui-monospace, monospace;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --color-paper: #dddbe5;
-  --color-paper-2: #cfccda;
-  --color-sheet: #ffffff;
-  --color-ink: #16151a;
-  --color-line: #6d28d9;
-  --color-spot: #6d28d9;
-  --color-spot-dark: #5b21b6;
-  --color-accent: #ede9fe;
-  --color-tint: #f5f3ff;
-  --color-mute: #55535e;
-  --color-red: #b42318;
+  --color-night: #120a24;
+  --color-night-2: #1c1236;
+  --color-night-3: #2a1d4d;
+  --color-lime: #d4ff3a;
+  --color-lime-dark: #8fb300;
+  --color-lilac: #c4b5fd;
+  --color-violet: #7c3aed;
+  --color-ink: #f6f2ff;
+  --color-mute: #b7abd6;
+  --color-red: #ff9b8f;
+
   /* Alias heredados */
-  --color-acid: #6d28d9;
-  --color-acid-light: #6d28d9;
-  --color-acid-dark: #5b21b6;
-  --color-volt: #6d28d9;
-  --color-noir: #dddbe5;
+  --color-paper: #120a24;
+  --color-sheet: #1c1236;
+  --color-tint: #1c1236;
+  --color-accent: #2a1d4d;
+  --color-line: #c4b5fd;
+  --color-spot: #c4b5fd;
+  --color-acid: #c4b5fd;
+  --color-acid-light: #c4b5fd;
+  --color-acid-dark: #a78bfa;
+  --color-volt: #d4ff3a;
+  --color-noir: #120a24;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 :root {
-  --paper: #dddbe5;
-  --ink: #16151a;
-  --line: #6d28d9;
-  --accent: #ede9fe;
-  --rule: rgba(22, 21, 26, 0.16);
-  --header-height: 64px;
-  --container-max: 1240px;
-  color-scheme: light;
+  --night: #120a24;
+  --ink: #f6f2ff;
+  --line: #c4b5fd;
+  --lime: #d4ff3a;
+  --rule: rgba(246, 242, 255, 0.14);
+  --header-height: 72px;
+  --container-max: 1280px;
+  color-scheme: dark;
 }
 
 /* ============================================================
@@ -67,11 +74,12 @@
 html {
   overflow-x: clip;
   max-width: 100vw;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 88px;
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
-  scrollbar-color: #6d28d9 #dddbe5;
+  scrollbar-color: #7c3aed #120a24;
+  background-color: var(--night);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -81,29 +89,29 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.55;
-  background-color: var(--paper);
+  font-size: 17px;
+  line-height: 1.5;
+  background-color: var(--night);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
   max-width: 100vw;
   position: relative;
-  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
-  background-color: #ddd6fe;
-  color: #16151a;
+  background-color: var(--lime);
+  color: var(--night);
 }
 :focus-visible {
-  outline: 3px solid #6d28d9;
+  outline: 3px solid var(--lime);
   outline-offset: 3px;
+  border-radius: 6px;
 }
 input,
 textarea {
-  caret-color: #6d28d9;
+  caret-color: var(--lime);
 }
 
 img,
@@ -117,6 +125,11 @@ li,
 dd {
   text-wrap: pretty;
 }
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
 
 .img-fill {
   position: absolute;
@@ -127,29 +140,33 @@ dd {
 
 @layer components {
   /* ============================================================
-     LAYOUT: el mostrador y la hoja del prospecto
+     LAYOUT
      ============================================================ */
   .container-main {
     margin-inline: auto;
     width: 100%;
     max-width: var(--container-max);
-    padding-inline: 1rem;
+    padding-inline: 1.25rem;
   }
   @media (min-width: 640px) {
     .container-main {
-      padding-inline: 1.5rem;
+      padding-inline: 2rem;
     }
   }
-
-  /* La hoja: blanca, con la sombra suave del papel sobre el mostrador */
-  .leaflet {
-    position: relative;
-    background: #fff;
-    box-shadow:
-      0 1px 2px rgba(22, 21, 26, 0.08),
-      0 18px 48px -20px rgba(44, 30, 90, 0.28);
+  .section {
+    padding-block: 5rem;
   }
-  /* Margen interior de la hoja */
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 7.5rem;
+    }
+  }
+  /* Tarjeta oscura (páginas legales y 404) */
+  .leaflet {
+    background: var(--color-night-2);
+    border: 1px solid var(--rule);
+    border-radius: 28px;
+  }
   .pad {
     padding-inline: 1.25rem;
   }
@@ -158,264 +175,147 @@ dd {
       padding-inline: 2.5rem;
     }
   }
-  @media (min-width: 1024px) {
-    .pad {
-      padding-inline: 3.5rem;
-    }
-  }
-
-  .section {
-    position: relative;
-    padding-block: 3rem 3.5rem;
-  }
-  @media (min-width: 768px) {
-    .section {
-      padding-block: 4rem 4.5rem;
-    }
-  }
-
-  /* Pliegue: la hoja estuvo doblada en acordeón; cada sección empieza en un pliegue */
-  .crease {
-    position: relative;
-    height: 2.25rem;
-    background: linear-gradient(to bottom, rgba(22, 21, 26, 0) 0%, rgba(44, 30, 90, 0.06) 49.5%, rgba(255, 255, 255, 1) 50%, rgba(22, 21, 26, 0) 100%);
-  }
-  .crease::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    top: 50%;
-    height: 1px;
-    background: rgba(22, 21, 26, 0.12);
-  }
 
   /* ============================================================
      TIPOGRAFÍA
      ============================================================ */
   .display {
-    font-family: var(--font-display);
     font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 0.92;
+    letter-spacing: -0.055em;
+    line-height: 0.88;
   }
   .h2 {
-    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 8.5vw, 6rem);
     font-weight: 800;
-    font-size: clamp(1.85rem, 5.2vw, 3.1rem);
-    letter-spacing: -0.03em;
-    line-height: 1.04;
-    text-wrap: balance;
-  }
-  /* Número de sección del prospecto, en la tinta violeta */
-  .sec-n {
-    color: var(--line);
-    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
   }
   .h3 {
-    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.6rem);
     font-weight: 800;
-    font-size: 1.4rem;
-    letter-spacing: -0.015em;
-    line-height: 1.15;
-    text-wrap: balance;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
   }
-  /* Códigos, cifras y pies de figura */
-  .note {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0;
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--lime);
   }
   .lead {
-    font-size: clamp(1.05rem, 2.2vw, 1.2rem);
-    line-height: 1.6;
-    color: #34323b;
-  }
-  .prose-leaflet {
-    max-width: 68ch;
-    font-size: 16.5px;
-    line-height: 1.65;
-    color: #2b2a31;
-  }
-  .prose-leaflet b,
-  .prose-leaflet strong {
-    font-weight: 700;
-    color: var(--ink);
-  }
-  /* Compatibilidad con marcas antiguas */
-  .text-metal {
-    color: var(--ink);
-  }
-  .text-gold {
-    color: var(--line);
-  }
-  .serif {
-    font-family: var(--font-display);
-    font-style: normal;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    line-height: 1.45;
+    color: var(--color-mute);
   }
 
   /* ============================================================
      PIEZAS
      ============================================================ */
-  /* Panel blanco con filete de tinta (páginas legales, formulario) */
-  .sheet {
-    position: relative;
-    background: #fff;
-    border: 1.5px solid var(--ink);
-  }
-  .card {
-    position: relative;
-    background: #fff;
-    border: 1.5px solid var(--ink);
-  }
-  .crop {
-    /* sin marcas en este estilo: clase mantenida por compatibilidad */
-  }
-
-  /* Recuadro de advertencia del prospecto ("Lea todo el prospecto…") */
-  .warn {
-    border: 2px solid var(--ink);
-    background: #fff;
-  }
-
-  /* Tabla de composición: filas con filete fino, clave a la izquierda */
-  .tb {
-    display: grid;
-    border-top: 2px solid var(--ink);
-  }
-  .tb > * {
-    border-bottom: 1px solid var(--rule);
-    padding: 0.7rem 0;
-    min-width: 0;
-  }
-  .tb dt,
-  .tb .k {
-    font-size: 14px;
-    font-weight: 400;
-    color: var(--color-mute);
-  }
-  .tb dd,
-  .tb .v {
-    margin-top: 0.15rem;
-    font-weight: 700;
-    font-size: 16px;
-    color: var(--ink);
-  }
-
-  /* Botones: rectángulos impresos, sin sombras */
+  /* Botón: pastilla gruesa con sombra sólida que "se hunde" al pulsar */
   .btn {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
-    min-height: 3.1rem;
-    padding: 0.7rem 1.25rem;
-    border: 2px solid var(--ink);
-    font-family: var(--font-sans);
-    font-size: 16.5px;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: 16px;
+    font-size: 17px;
     font-weight: 700;
-    letter-spacing: -0.005em;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
     white-space: nowrap;
+    border: 2px solid rgba(246, 242, 255, 0.28);
     color: var(--ink);
-    background: #fff;
     transition:
-      background-color 0.18s ease,
-      color 0.18s ease,
-      border-color 0.18s ease;
+      transform 0.25s var(--ease-spring),
+      box-shadow 0.25s var(--ease-out-quart),
+      background-color 0.2s ease,
+      border-color 0.2s ease;
   }
   .btn:hover {
-    background: var(--color-tint);
+    border-color: var(--ink);
   }
   .btn-icon {
-    display: inline-grid;
-    place-items: center;
-    transition: transform 0.25s var(--ease-out-expo);
+    display: inline-flex;
+    transition: transform 0.3s var(--ease-spring);
   }
   .btn:hover .btn-icon {
     transform: translateX(3px);
   }
   .btn-volt {
-    background: var(--line);
-    border-color: var(--line);
-    color: #fff;
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--night);
+    box-shadow: 0 5px 0 var(--color-lime-dark);
   }
   .btn-volt:hover {
-    background: #5b21b6;
-    border-color: #5b21b6;
+    border-color: var(--lime);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--color-lime-dark);
+  }
+  .btn-volt:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--color-lime-dark);
   }
   .btn-ghost {
-    background: #fff;
+    background: transparent;
   }
   @media (prefers-reduced-motion: reduce) {
-    .btn:hover .btn-icon {
+    .btn,
+    .btn-icon {
+      transition: none;
+    }
+    .btn:hover .btn-icon,
+    .btn-volt:hover {
       transform: none;
     }
   }
 
-  /* Etiqueta de tecnología: texto mono con filete fino */
+  /* Pegatina: pastilla inclinada con sombra */
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.55rem 1.05rem;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.35rem 0.8rem;
+    font-size: 14px;
+    font-weight: 700;
+    background: var(--night);
+    color: #fff;
+  }
   .chip {
     display: inline-flex;
     align-items: center;
-    border: 1px solid rgba(22, 21, 26, 0.35);
-    padding: 0.15rem 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    font-weight: 500;
-    color: #34323b;
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1.5px solid currentColor;
   }
-
   .link-u {
     text-decoration: underline;
-    text-decoration-thickness: 1.5px;
+    text-decoration-thickness: 2px;
     text-underline-offset: 4px;
-    text-decoration-color: rgba(109, 40, 217, 0.55);
-    transition: text-decoration-color 0.15s ease;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition: text-decoration-color 0.2s ease;
   }
   .link-u:hover {
     text-decoration-color: currentColor;
-  }
-
-  /* Compatibilidad con páginas legales y 404 */
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border: 1.5px solid var(--ink);
-    padding: 0.25rem 0.6rem;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    background: #fff;
-  }
-  .stamp {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border: 2px solid var(--line);
-    padding: 0.3rem 0.75rem;
-    font-weight: 800;
-    font-size: 16px;
-    color: var(--line);
-    background: #fff;
-  }
-  .callout {
-    display: inline-grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 1.6rem;
-    height: 1.6rem;
-    border-radius: 50%;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    background: var(--accent);
-    color: var(--line);
-  }
-
-  .scrollbar-hide {
-    scrollbar-width: none;
-  }
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
   }
 }
 
@@ -429,35 +329,42 @@ dd {
 }
 
 /* ============================================================
-   ANIMACIÓN (solo con JS; sin JS todo es visible)
-   Un único gesto: la figura de ARCH se traza al entrar en pantalla, como una lámina impresa.
+   MOVIMIENTO (solo con JS; sin JS o con "reducir movimiento" todo es visible y quieto)
+   - [data-reveal]: sube y aparece al entrar en pantalla (--d = retraso).
+   - .marquee: la cinta del stack se desliza sin fin.
    ============================================================ */
-.js [data-plot] .plot {
-  stroke-dasharray: var(--len, 1200);
-  stroke-dashoffset: var(--len, 1200);
-  transition: stroke-dashoffset 1.4s var(--ease-out-quart);
-  transition-delay: calc(var(--delay, 0s) + var(--o, 0) * 0.1s);
-}
-.js [data-plot].is-in .plot {
-  stroke-dashoffset: 0;
-}
-.js [data-plot] .plot-fade {
+.js [data-reveal] {
   opacity: 0;
-  transition: opacity 0.5s ease;
-  transition-delay: calc(0.4s + var(--o, 0) * 0.1s);
+  transform: translateY(36px) rotate(var(--r, 0deg));
+  transition:
+    opacity 0.7s var(--ease-out-quart),
+    transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--d, 0s);
 }
-.js [data-plot].is-in .plot-fade {
+.js [data-reveal].is-in {
   opacity: 1;
+  transform: translateY(0) rotate(var(--r, 0deg));
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js [data-plot] .plot {
-    stroke-dashoffset: 0;
+  .js [data-reveal] {
+    opacity: 1;
+    transform: rotate(var(--r, 0deg));
     transition: none;
   }
-  .js [data-plot] .plot-fade {
-    opacity: 1;
-    transition: none;
+  .marquee-track {
+    animation: none;
   }
 }
 
@@ -465,7 +372,7 @@ dd {
    PÁGINAS LEGALES
    ============================================================ */
 .legal-prose a {
-  color: #6d28d9;
+  color: var(--lime);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

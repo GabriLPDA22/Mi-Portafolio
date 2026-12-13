@@ -1,0 +1,46 @@
+---
+/**
+ * La cinta lima en diagonal con el stack. Se desliza sin fin (se detiene con "reducir
+ * movimiento"); la segunda copia solo existe para cerrar el bucle y no se lee.
+ */
+import type { Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const items = ['C# · .NET 9', 'Vue 3', 'Astro', 'React Native + Expo', 'PostgreSQL', 'TypeScript', 'SignalR', 'Stripe', 'CI/CD'];
+---
+
+<div class="tape" role="region" aria-label={locale === 'es' ? 'Tecnologías que uso' : 'Tech I use'}>
+  <div class="marquee-track">
+    {
+      [0, 1].map((copy) => (
+        <ul class="flex shrink-0" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {items.map((item) => (
+            <li class="flex items-center">
+              <span class="px-6 sm:px-8">{item}</span>
+              <svg class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12Z" fill="currentColor" /></svg>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .tape {
+    margin-inline: -2rem;
+    transform: rotate(-2deg);
+    background: var(--lime);
+    color: var(--night);
+    padding-block: 1rem;
+    overflow: hidden;
+    font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+  }
+</style>

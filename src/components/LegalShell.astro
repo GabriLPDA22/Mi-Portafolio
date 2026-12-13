@@ -22,15 +22,15 @@ const pages = [
 ];
 const strip = (s: string) => s.replace(/^\d+(\.\d+)?\.\s*/, '');
 const date = new Date().toLocaleDateString(locale === 'es' ? 'es-ES' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
-const linkCls = 'block py-2 pr-2 text-[0.875rem] leading-snug text-mute transition-colors hover:text-line';
+const linkCls = 'block py-2 pr-2 text-[0.875rem] leading-snug text-mute transition-colors hover:text-lime';
 ---
 
-<main id="main-content" class="container-main min-h-screen pb-8 pt-16 max-sm:!px-2">
+<main id="main-content" class="container-main min-h-screen pb-12 pt-24 max-sm:!px-2">
   <div class="leaflet pad py-10 sm:py-14">
     <div class="mx-auto max-w-6xl lg:grid lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] lg:gap-x-14 xl:grid-cols-[minmax(0,18rem)_minmax(0,42rem)] xl:gap-x-16">
       <aside class="min-w-0">
         <div class="lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-4">
-          <div class="mb-8 border-b-2 border-ink pb-6 lg:mb-10">
+          <div class="mb-8 border-b-2 border-night-3 pb-6 lg:mb-10">
             <p class="text-2xl font-extrabold tracking-[-0.02em] text-ink sm:text-3xl">{hub.title}</p>
             <p class="mt-2 text-[0.9375rem] leading-relaxed text-mute">{hub.description}</p>
           </div>
@@ -45,8 +45,8 @@ const linkCls = 'block py-2 pr-2 text-[0.875rem] leading-snug text-mute transiti
                     href={localePath(locale, p.path)}
                     aria-current={active ? 'page' : undefined}
                     class:list={[
-                      'flex min-h-11 flex-1 items-center justify-center border-2 px-3 py-2.5 text-center text-[0.8125rem] font-semibold leading-tight transition-colors sm:text-[0.875rem]',
-                      active ? 'border-line bg-line font-bold text-white' : 'border-ink bg-white text-ink hover:bg-tint',
+                      'flex min-h-11 flex-1 items-center justify-center rounded-xl border-2 px-3 py-2.5 text-center text-[0.8125rem] font-semibold leading-tight transition-colors sm:text-[0.875rem]',
+                      active ? 'border-lime bg-lime font-bold text-night' : 'border-night-3 text-ink hover:border-ink',
                     ]}
                   >
                     {p.label}
@@ -69,8 +69,8 @@ const linkCls = 'block py-2 pr-2 text-[0.875rem] leading-snug text-mute transiti
                         href={localePath(locale, p.path)}
                         aria-current={active ? 'page' : undefined}
                         class:list={[
-                          'block px-3 py-2.5 text-[0.9375rem] transition-colors',
-                          active ? 'bg-line font-bold text-white' : 'text-ink hover:bg-tint',
+                          'block rounded-xl px-3 py-2.5 text-[0.9375rem] transition-colors',
+                          active ? 'bg-lime font-bold text-night' : 'text-ink hover:bg-night-3',
                         ]}
                       >
                         {p.label}
@@ -83,7 +83,7 @@ const linkCls = 'block py-2 pr-2 text-[0.875rem] leading-snug text-mute transiti
           </nav>
 
           <!-- Móvil: índice desplegable -->
-          <details class="mb-6 border-2 border-ink bg-white lg:hidden">
+          <details class="mb-6 rounded-2xl border-2 border-night-3 bg-night lg:hidden">
             <summary class="cursor-pointer list-none px-4 py-3.5 text-[15px] font-bold text-line [&::-webkit-details-marker]:hidden">
               {hub.onThisPage}
             </summary>
@@ -109,7 +109,7 @@ const linkCls = 'block py-2 pr-2 text-[0.875rem] leading-snug text-mute transiti
       <article class="min-w-0 lg:border-l lg:border-[var(--rule)] lg:pl-14 xl:pl-16">
         <header class="mb-8 sm:mb-10">
           <h1 class="display text-[clamp(2.2rem,7vw,3.25rem)] text-ink">{title}</h1>
-          <div class="mt-5 border-t-2 border-ink pt-5">
+          <div class="mt-5 border-t-2 border-night-3 pt-5">
             <p class="text-[15px] font-bold text-ink">{lastUpdatedLabel}</p>
             <p class="mt-1 text-[0.9375rem] text-mute">{date}</p>
           </div>

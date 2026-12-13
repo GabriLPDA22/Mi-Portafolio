@@ -1,13 +1,11 @@
 ---
 /**
- * Apartado 5 · Cómo contratarlo: la "posología" (dónde, cuándo responde, para qué escribir),
- * el email copiable, las redes y el formulario.
+ * Contacto: titular gigante en lima, el email copiable, las redes y el formulario en una tarjeta.
  * El formulario va a nuestro propio endpoint (public/api/contact.php) con Cloudflare Turnstile,
  * honeypot y límites por IP; la lógica de envío está en src/scripts/ui.ts. El email nunca va en
  * claro en el HTML (ver src/lib/email.ts).
  */
 import Icon from './Icon.astro';
-import SectionHead from './ui/SectionHead.astro';
 import Email from './ui/Email.astro';
 import { SOCIALS } from '@/data/socials';
 import { CONTACT_ENDPOINT, CONTACT_PROJECTS, TURNSTILE_SITE_KEY } from '@/data/contact';
@@ -23,17 +21,6 @@ const t = getT(locale);
 const es = locale === 'es';
 const f = t.contact.form;
 
-const dose = es
-  ? [
-      { k: 'Vía de administración', v: 'Presencial en Zaragoza o en remoto' },
-      { k: 'Tiempo de respuesta', v: 'Menos de 24 horas' },
-      { k: 'Indicado para', v: 'Ofertas de empleo, colaboraciones o una charla técnica' },
-    ]
-  : [
-      { k: 'Route of administration', v: 'On site in Zaragoza or remote' },
-      { k: 'Response time', v: 'Under 24 hours' },
-      { k: 'Indicated for', v: 'Job offers, collaborations or a technical chat' },
-    ];
 const options = CONTACT_PROJECTS;
 const msg = es
   ? {
@@ -50,59 +37,51 @@ const msg = es
       links: 'Your message has too many links. Remove some and send it again.',
       invalid: 'Check your details: a name, a valid email and a message of at least 10 characters.',
     };
-const label = 'mb-1.5 block text-[15px] font-bold text-ink';
+const label = 'mb-2 block text-[15px] font-bold text-ink';
 ---
 
-<section id="contacto" class="section pad !pb-16" aria-labelledby="contacto-title">
-  <SectionHead locale={locale} section="contacto" lead={getPro(locale).contact.lead} />
+<section id="contacto" class="section !pb-20" aria-labelledby="contacto-title">
+  <div class="container-main">
+  <p class="kicker">✦ {es ? 'Contacto' : 'Contact'}</p>
+  <h2 id="contacto-title" class="display mt-3 text-[clamp(3.6rem,13vw,11rem)] text-lime">{getPro(locale).contact.title}</h2>
+  <p class="lead mt-6 max-w-[44ch]">{getPro(locale).contact.lead}</p>
 
-  <div class="mt-10 grid gap-10 sm:mt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
-        <!-- Posología y contacto directo -->
+  <div class="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
+        <!-- Contacto directo -->
         <div class="flex flex-col gap-8">
-          <dl class="tb">
-            {
-              dose.map((d) => (
-                <div>
-                  <dt>{d.k}</dt>
-                  <dd>{d.v}</dd>
-                </div>
-              ))
-            }
-          </dl>
-
           <div>
-            <p class="text-[15px] font-bold">{es ? 'Email directo' : 'Direct email'}</p>
+            <p class="text-[15px] font-bold uppercase tracking-[0.08em] text-mute">{es ? 'Email directo' : 'Direct email'}</p>
             <Email
               event="email"
               fallback={es ? 'Ver email' : 'Show email'}
               href="#contacto-form"
-              class="mt-1 block break-all text-[clamp(1.15rem,3.6vw,1.4rem)] font-bold tracking-tight text-line hover:underline"
+              class="mt-2 block break-all text-[clamp(1.35rem,3.6vw,1.9rem)] font-extrabold tracking-[-0.03em] text-ink hover:text-lime"
             />
-            <div class="mt-4 flex gap-2">
-              <Email label="Email" event="email" href="#contacto-form" class="btn btn-ghost flex-1 !min-h-11 !py-2 !text-[15px]">
-                <Icon name="Mail" class="h-4 w-4" />
+            <div class="mt-5 flex gap-3">
+              <Email label="Email" event="email" href="#contacto-form" class="btn btn-ghost flex-1 !min-h-12 !text-[16px]">
+                <Icon name="Mail" class="h-5 w-5" />
               </Email>
               <button
                 type="button"
                 data-copy-email={EMAIL_ENCODED}
                 data-copied={es ? '¡Copiado!' : 'Copied!'}
-                class="btn btn-ghost flex-1 !min-h-11 !px-4 !py-2 !text-[15px]"
+                class="btn btn-ghost flex-1 !min-h-12 !text-[16px]"
               >
-                <Icon name="Copy" class="h-4 w-4" />
+                <Icon name="Copy" class="h-5 w-5" />
                 <span data-copy-label>{es ? 'Copiar' : 'Copy'}</span>
               </button>
             </div>
           </div>
 
-          <ul class="border-t-2 border-ink">
+          <ul class="flex flex-col gap-3">
             {
               SOCIALS.map((s) => (
-                <li class="border-b border-[var(--rule)]">
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="group flex min-h-[3.25rem] items-center gap-3.5 py-3 transition-colors hover:text-line">
-                    <Icon name={s.icon} class="h-5 w-5 text-line" strokeWidth={1.7} />
-                    <span class="flex-1 text-[16px] font-bold">{s.label}</span>
-                    <span class="note text-mute">{s.handle}</span>
-                    <Icon name="ArrowUpRight" class="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <li>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="social group">
+                    <Icon name={s.icon} class="h-6 w-6" strokeWidth={1.9} />
+                    <span class="flex-1 text-[18px] font-extrabold tracking-[-0.02em]">{s.label}</span>
+                    <span class="text-[15px] opacity-80">{s.handle}</span>
+                    <Icon name="ArrowUpRight" class="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2.4} />
                   </a>
                 </li>
               ))
@@ -125,15 +104,15 @@ const label = 'mb-1.5 block text-[15px] font-bold text-ink';
           class="formsheet relative scroll-mt-24 p-5 sm:p-8"
         >
           <div data-contact-success hidden class="flex flex-col items-center py-14 text-center" role="status">
-            <span class="stamp !text-[20px]">{es ? 'Recibido' : 'Received'}</span>
-            <h3 class="h3 mt-6 !text-[1.8rem]">{f.success.title}</h3>
+            <span class="sticker -rotate-6 bg-lime text-night !text-[18px]">{es ? '¡Recibido!' : 'Received!'}</span>
+            <h3 class="h3 mt-6">{f.success.title}</h3>
             <p class="mt-2 text-[15px] text-mute">{f.success.message}</p>
             <button type="button" data-contact-again class="btn btn-ghost mt-8">{f.success.again}</button>
           </div>
 
           <form action={CONTACT_ENDPOINT} method="POST" class="flex flex-col gap-5">
-            <div class="border-b-2 border-ink pb-4">
-              <h3 class="h3 !text-[1.6rem]">{f.title}</h3>
+            <div class="pb-1">
+              <h3 class="h3 !text-[clamp(1.6rem,3vw,2rem)]">{f.title}</h3>
               <p class="mt-1 text-[15px] text-mute">{f.description}</p>
             </div>
             <div class="grid gap-5 sm:grid-cols-2">
@@ -176,7 +155,7 @@ const label = 'mb-1.5 block text-[15px] font-bold text-ink';
               </p>
             </noscript>
 
-            <div data-contact-error hidden role="alert" class="flex items-center gap-2 border-2 border-red bg-red/[0.06] px-4 py-3 text-[14px] font-medium text-red">
+            <div data-contact-error hidden role="alert" class="flex items-center gap-2 rounded-xl border-2 border-red bg-red/[0.08] px-4 py-3 text-[15px] font-medium text-red">
               <Icon name="AlertCircle" class="h-4 w-4 flex-shrink-0" />
               <span data-error-text></span>
             </div>
@@ -192,6 +171,7 @@ const label = 'mb-1.5 block text-[15px] font-bold text-ink';
           </form>
         </div>
     </div>
+  </div>
 </section>
 
 <style>
@@ -203,16 +183,37 @@ const label = 'mb-1.5 block text-[15px] font-bold text-ink';
     overflow: hidden;
   }
   .formsheet {
-    background: var(--color-tint);
-    border: 1.5px solid var(--ink);
+    background: var(--color-night-2);
+    border: 2px solid var(--color-night-3);
+    border-radius: 32px;
   }
-  /* Campos de formulario impreso: blancos con filete de tinta */
+  .social {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 3.75rem;
+    padding: 0.9rem 1.25rem;
+    border-radius: 20px;
+    background: var(--color-night-2);
+    border: 2px solid var(--color-night-3);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.3s var(--ease-spring);
+  }
+  .social:hover {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--night);
+    transform: rotate(-1deg);
+  }
   .field {
     width: 100%;
-    border: 1.5px solid #16151a;
-    border-radius: 0;
-    background: #fff;
-    padding: 0.75rem 0.9rem;
+    border: 2px solid var(--color-night-3);
+    border-radius: 14px;
+    background: var(--night);
+    padding: 0.8rem 1rem;
     font-size: 16px;
     color: var(--ink);
     outline: none;
@@ -220,26 +221,28 @@ const label = 'mb-1.5 block text-[15px] font-bold text-ink';
       border-color 0.2s ease,
       box-shadow 0.2s ease;
   }
-  textarea.field {
-    line-height: 1.85rem;
-    /* Renglón al pie de cada línea de texto */
-    background-image: repeating-linear-gradient(transparent 0 calc(1.85rem - 1px), rgba(22, 21, 26, 0.1) calc(1.85rem - 1px) 1.85rem);
-    background-origin: content-box;
-    background-clip: content-box;
-    background-attachment: local;
+  select.field option {
+    background: var(--night);
   }
   .field::placeholder {
-    color: #6a6873;
+    color: #8f84ad;
   }
   .field:user-invalid {
-    border-color: #b42318;
+    border-color: var(--color-red);
   }
   .field:focus {
-    border-color: var(--line);
-    box-shadow: 0 0 0 1px var(--line);
+    border-color: var(--lime);
   }
   .field:focus-visible {
-    outline: 2px solid var(--line);
+    outline: 2px solid var(--lime);
     outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .social {
+      transition: none;
+    }
+    .social:hover {
+      transform: none;
+    }
   }
 </style>
