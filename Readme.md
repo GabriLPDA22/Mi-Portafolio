@@ -36,35 +36,36 @@ Todo lo que cuenta es verificable: las apps están en las stores y las webs, onl
 
 ## Diseño
 
-La web es **un plano técnico**, un *blueprint* oscuro: papel violeta casi negro con cuadrícula y todo el trazo en un único lila, el violeta de la marca. Cada sección es una hoja numerada del plano (01 / 06 … 06 / 06) que documenta algo construido de verdad.
+**Brutalista con un toque arcade.** Bloques blancos y negros con borde grueso sobre gris hormigón, letra enorme y un único color: el violeta de la marca.
 
 <p>
-<img src="https://img.shields.io/badge/-%23120d24-120d24?style=flat-square" alt="#120d24">
-<img src="https://img.shields.io/badge/-%231a1433-1a1433?style=flat-square" alt="#1a1433">
-<img src="https://img.shields.io/badge/-%23ece8f8-ece8f8?style=flat-square" alt="#ece8f8">
-<img src="https://img.shields.io/badge/-%23a99af0-a99af0?style=flat-square" alt="#a99af0">
-<img src="https://img.shields.io/badge/-%23ff8a7a-ff8a7a?style=flat-square" alt="#ff8a7a">
+<img src="https://img.shields.io/badge/-%23e7e6e1-e7e6e1?style=flat-square" alt="#e7e6e1">
+<img src="https://img.shields.io/badge/-%23ffffff-ffffff?style=flat-square" alt="#ffffff">
+<img src="https://img.shields.io/badge/-%230a0a0a-0a0a0a?style=flat-square" alt="#0a0a0a">
+<img src="https://img.shields.io/badge/-%23a78bfa-a78bfa?style=flat-square" alt="#a78bfa">
+<img src="https://img.shields.io/badge/-%235b21b6-5b21b6?style=flat-square" alt="#5b21b6">
 </p>
 
-- **Paleta:** papel `#120d24`, tinta `#ece8f8`, trazo `#a99af0` y un coral de revisión `#ff8a7a` que solo aparece en el sello de "Disponible". Todos los textos cumplen AA (tinta 15,7:1; trazo 7,7:1; coral 8,3:1).
+- **Paleta:**
+  - Fondo hormigón `#e7e6e1`, bloques blancos y negros, tinta `#0a0a0a`.
+  - Violeta `#a78bfa` como relleno, y en texto solo sobre negro (7,3:1).
+  - Violeta oscuro `#5b21b6` para texto y enlaces sobre claro (7,2:1).
 - **Tipografía:**
-  - Archivo condensada para la rotulación, en una instancia fija recortada a 32 KB.
-  - Geist para leer.
-  - Geist Mono para cotas, anotaciones y datos de las hojas.
+  - Archivo Black para la rotulación (19 KB).
+  - JetBrains Mono para todo lo demás (variable recortada a 400–700, 30 KB).
+  - Tiny5 (pixel) solo en BUG RUN.
   
-  Las tres van autoalojadas y recortadas a latín.
+  Todas autoalojadas.
 - **Piezas con carácter:**
-  - Figura 1: la arquitectura real de ARCH (app iOS → API .NET 9 → PostgreSQL, SignalR, Stripe, Wallet, panel Vue y App Store), en SVG, que se dibuja como un plotter al cargar.
-  - Proyectos como láminas, con la vista real y las características como llamadas numeradas.
-  - Experiencia como cuadro de revisiones (Rev. A, B, C).
-  - Lista de materiales con todo el stack y dónde se ha usado.
-  - Foto como copia en lila, a juego con el trazo.
-  - Contacto como hoja de solicitud.
-  - Pie como el cajetín del plano.
-- **Sin efectos de plantilla:** sin degradados en el texto, brillos, cristal, marquees ni bordes que giran. El único movimiento propio es el trazado del plano, y con "reducir movimiento" se ve entero desde el principio.
+  - Portada en bloques: nombre gigante en violeta sobre negro, "DISPONIBLE" y el CV.
+  - Tres bloques de resumen (ARCH, Deveco.it y BUG RUN).
+  - Diagrama SVG de la arquitectura real de ARCH, que se dibuja al entrar en pantalla.
+  - Botones que se "levantan" con una sombra dura al pasar el ratón.
+  - "Insert coin" en letra pixel para abrir el minijuego.
+- **Sin efectos de plantilla:** sin degradados, brillos, cristal ni marquees. Con "reducir movimiento" no hay animaciones.
 - **Mobile first de verdad:**
   - Cada sección se diseña primero a 360 px.
-  - Índice de hojas a pantalla completa y scroll nativo en táctil, que gasta menos batería que uno simulado.
+  - Índice a pantalla completa y scroll nativo en táctil, que gasta menos batería que uno simulado.
   - Ni un píxel de scroll horizontal.
 
 ## Rendimiento: 100 sin trucos

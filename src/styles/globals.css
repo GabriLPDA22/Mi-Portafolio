@@ -6,50 +6,51 @@
 @source "../scripts";
 
 /* ============================================================
-   DESIGN TOKENS — "PLANO TÉCNICO" (blueprint oscuro)
-   Papel violeta casi negro con cuadrícula de dibujo, todo el trazo en un único lila claro,
-   tinta casi blanca para el texto y un coral de revisión que solo aparece en el sello.
-   Contrastes sobre --paper: ink 15.7:1 · line 7.7:1 · coral 8.3:1 · ink/65 ≥ 6.7:1.
-   Los nombres acid / ink / noir se mantienen (páginas legales, minijuego):
-   acid = trazo violeta, ink = tinta, noir = papel.
+   DESIGN TOKENS — "BRUTALISTA"
+   Hormigón gris claro, bloques blancos y negros con borde grueso, el violeta de la marca
+   como relleno (y en texto solo sobre negro) y un violeta oscuro para texto y enlaces sobre
+   claro. Letra: Archivo Black (rotulación) + JetBrains Mono (todo lo demás).
+   Contrastes: ink/concrete 15.8:1 · accent/negro 7.3:1 · violet-ink/concrete 7.2:1.
+   Los nombres acid / ink / noir / line se mantienen (páginas legales, minijuego, componentes):
+   line = violeta de texto, accent = violeta de relleno, ink = tinta, noir = hormigón.
    ============================================================ */
 @theme {
-  --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-jetbrains), ui-monospace, monospace;
+  --font-display: var(--font-archivo-black), "Arial Black", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --font-pixel: var(--font-tiny), ui-monospace, monospace;
-  --font-code: var(--font-geist-mono), ui-monospace, monospace;
+  --font-code: var(--font-jetbrains), ui-monospace, monospace;
 
-  --color-paper: #120d24;
-  --color-paper-2: #221a42;
-  --color-sheet: #1a1433;
-  --color-ink: #ece8f8;
-  --color-line: #a99af0;
-  --color-line-soft: #7d6ad8;
-  --color-red: #ff8a7a;
+  --color-paper: #e7e6e1;
+  --color-paper-2: #d8d7d1;
+  --color-sheet: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-line: #5b21b6;
+  --color-accent: #a78bfa;
+  --color-red: #c8321f;
   /* Alias heredados */
-  --color-acid: #a99af0;
-  --color-acid-light: #a99af0;
-  --color-acid-dark: #c4b8f7;
-  --color-volt: #a99af0;
-  --color-noir: #120d24;
-  --color-mute: #a29eb3;
+  --color-acid: #5b21b6;
+  --color-acid-light: #5b21b6;
+  --color-acid-dark: #4c1d95;
+  --color-volt: #a78bfa;
+  --color-noir: #e7e6e1;
+  --color-mute: #55554f;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 :root {
-  --paper: #120d24;
-  --ink: #ece8f8;
-  --line: #a99af0;
-  --grid-minor: rgba(169, 154, 240, 0.07);
-  --grid-major: rgba(169, 154, 240, 0.15);
-  --rule: rgba(236, 232, 248, 0.14);
-  --rule-strong: rgba(236, 232, 248, 0.32);
-  --header-height: 64px;
-  --container-max: 1240px;
-  color-scheme: dark;
+  --paper: #e7e6e1;
+  --ink: #0a0a0a;
+  --line: #5b21b6;
+  --accent: #a78bfa;
+  --rule: rgba(10, 10, 10, 0.18);
+  --rule-strong: #0a0a0a;
+  --bw: 3px;
+  --header-height: 72px;
+  --container-max: 1320px;
+  color-scheme: light;
 }
 
 /* ============================================================
@@ -64,12 +65,11 @@
 html {
   overflow-x: clip;
   max-width: 100vw;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
-}
-html {
   scroll-behavior: smooth;
+  scrollbar-color: #0a0a0a #e7e6e1;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -77,21 +77,10 @@ html {
   }
 }
 
-/* Papel con cuadrícula de dibujo: menor cada 16 px, mayor cada 80 px (todo CSS, 0 imágenes) */
 body {
   font-family: var(--font-sans);
+  font-size: 15px;
   background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
-  background-size:
-    80px 80px,
-    80px 80px,
-    16px 16px,
-    16px 16px;
-  background-position: -1px -1px;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -101,16 +90,16 @@ body {
 }
 
 ::selection {
-  background-color: #a99af0;
-  color: #120d24;
+  background-color: #a78bfa;
+  color: #0a0a0a;
 }
 :focus-visible {
-  outline: 2px solid #a99af0;
+  outline: 3px solid #5b21b6;
   outline-offset: 3px;
 }
 input,
 textarea {
-  caret-color: #a99af0;
+  caret-color: #5b21b6;
 }
 
 img,
@@ -147,64 +136,59 @@ dd {
       padding-inline: 1.5rem;
     }
   }
-  @media (min-width: 1024px) {
-    .container-main {
-      padding-inline: 2rem;
-    }
-  }
 
   .section {
     position: relative;
-    padding-block: 3.5rem;
+    padding-block: 3rem;
   }
   @media (min-width: 768px) {
     .section {
-      padding-block: 4.5rem;
+      padding-block: 4rem;
     }
   }
 
   /* ============================================================
-     TIPOGRAFÍA DE PLANO
+     TIPOGRAFÍA
      ============================================================ */
-  /* Rotulación: capitales condensadas, como el título de un plano */
   .display {
     font-family: var(--font-display);
-    font-weight: 750;
+    font-weight: 400;
     text-transform: uppercase;
-    letter-spacing: -0.01em;
-    line-height: 0.88;
+    letter-spacing: -0.045em;
+    line-height: 0.84;
   }
   .h2 {
     font-family: var(--font-display);
-    font-weight: 720;
+    font-weight: 400;
     text-transform: uppercase;
-    font-size: clamp(2.3rem, 8vw, 4.5rem);
-    letter-spacing: -0.005em;
-    line-height: 0.92;
+    font-size: clamp(2.4rem, 8.5vw, 5.25rem);
+    letter-spacing: -0.04em;
+    line-height: 0.88;
     text-wrap: balance;
   }
   .h3 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 400;
     text-transform: uppercase;
-    font-size: 1.55rem;
-    line-height: 1;
+    font-size: 1.6rem;
+    letter-spacing: -0.025em;
+    line-height: 0.95;
     text-wrap: balance;
   }
-  /* Anotación: monoespaciada pequeña, para cotas, números de hoja y datos */
+  /* Etiqueta: mono pequeña en mayúsculas */
   .note {
     font-family: var(--font-mono);
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
   }
   .lead {
     font-size: clamp(1rem, 2.4vw, 1.125rem);
     line-height: 1.6;
-    color: rgba(236, 232, 248, 0.86);
+    color: #2c2c29;
   }
-  /* Compatibilidad: antes eran degradados; en el plano la tinta es plana */
+  /* Compatibilidad con marcas antiguas */
   .text-metal {
     color: var(--ink);
   }
@@ -217,180 +201,176 @@ dd {
   }
 
   /* ============================================================
-     PIEZAS DEL PLANO
+     BLOQUES
      ============================================================ */
-  /* Lámina: superficie de papel con marco fino y marcas de corte en las esquinas */
+  /* Bloque: superficie blanca con borde grueso de tinta */
   .sheet {
     position: relative;
-    background: var(--color-sheet);
-    border: 1px solid var(--rule-strong);
+    background: #fff;
+    border: var(--bw) solid var(--ink);
   }
-  .crop::before,
-  .crop::after {
-    content: "";
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    pointer-events: none;
-    border-color: var(--line);
-    border-style: solid;
+  /* Variantes de bloque */
+  .block-dark {
+    background: #0a0a0a;
+    color: #fff;
   }
-  .crop::before {
-    top: -7px;
-    left: -7px;
-    border-width: 1.5px 0 0 1.5px;
+  .block-accent {
+    background: var(--accent);
+    color: #0a0a0a;
   }
-  .crop::after {
-    bottom: -7px;
-    right: -7px;
-    border-width: 0 1.5px 1.5px 0;
+  /* Trama de líneas diagonales (bloques secundarios) */
+  .hatch {
+    background-color: #d8d7d1;
+    background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgba(10, 10, 10, 0.09) 14px 15px);
+  }
+  .crop {
+    /* En brutalista el bloque no lleva marcas: se mantiene la clase por compatibilidad */
   }
 
-  /* Cajetín: tabla de datos del plano (celdas con etiqueta mono + valor) */
+  /* Tabla de datos: celdas con etiqueta mono + valor */
   .tb {
     display: grid;
-    border-top: 1px solid var(--rule-strong);
-    border-left: 1px solid var(--rule-strong);
+    border-top: var(--bw) solid var(--ink);
+    border-left: var(--bw) solid var(--ink);
+    background: #fff;
   }
   .tb > * {
-    border-right: 1px solid var(--rule-strong);
-    border-bottom: 1px solid var(--rule-strong);
-    padding: 0.6rem 0.8rem;
+    border-right: var(--bw) solid var(--ink);
+    border-bottom: var(--bw) solid var(--ink);
+    padding: 0.7rem 0.9rem;
     min-width: 0;
   }
   .tb dt,
   .tb .k {
     font-family: var(--font-mono);
     font-size: 11.5px;
-    letter-spacing: 0.08em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: rgba(236, 232, 248, 0.78);
+    color: #3d3d3a;
   }
   .tb dd,
   .tb .v {
-    margin-top: 0.2rem;
-    font-weight: 600;
-    font-size: 14.5px;
+    margin-top: 0.25rem;
+    font-weight: 700;
+    font-size: 15px;
     color: var(--ink);
   }
 
-  /* Cabecera de sección: número de hoja a la derecha del título, en su propio cajetín */
+  /* Etiqueta de sección (nombre + número) */
   .sheet-no {
     display: inline-grid;
     grid-auto-flow: column;
-    border: 1px solid var(--rule-strong);
+    border: var(--bw) solid var(--ink);
     font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: rgba(236, 232, 248, 0.72);
-    background: var(--color-sheet);
+    background: #fff;
   }
   .sheet-no > span {
-    padding: 0.3rem 0.55rem;
+    padding: 0.35rem 0.65rem;
   }
   .sheet-no > span + span {
-    border-left: 1px solid var(--rule-strong);
-    color: var(--ink);
-    font-weight: 600;
+    border-left: var(--bw) solid var(--ink);
+    background: var(--accent);
   }
 
-  /* Llamada numerada (círculo con número), como en un plano de detalle */
+  /* Número en círculo */
   .callout {
     display: inline-grid;
     place-items: center;
     flex-shrink: 0;
-    width: 1.5rem;
-    height: 1.5rem;
-    border: 1.5px solid var(--line);
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 2px solid var(--ink);
     border-radius: 50%;
     font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--line);
-    background: var(--color-sheet);
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--accent);
+    color: var(--ink);
   }
 
-  /* Sello de revisión en tinta roja (solo para el estado: disponible) */
+  /* Sello: bloque violeta con texto en negro (estado "disponible") */
   .stamp {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    border: 2px solid var(--color-red);
-    padding: 0.3rem 0.7rem;
+    border: var(--bw) solid var(--ink);
+    padding: 0.35rem 0.75rem;
     font-family: var(--font-display);
-    font-weight: 750;
-    font-size: 15px;
-    letter-spacing: 0.06em;
+    font-size: 16px;
+    letter-spacing: 0;
     text-transform: uppercase;
-    color: var(--color-red);
-    transform: rotate(-3deg);
-    box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px rgba(255, 138, 122, 0.55);
+    color: var(--ink);
+    background: var(--accent);
   }
 
-  /* Botones: rectángulos de trazo, esquinas vivas */
+  /* Botones: rectángulos de borde grueso; al pasar, sombra dura que "levanta" el bloque */
   .btn {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    min-height: 3rem;
-    padding: 0.7rem 1.1rem;
-    border: 1.5px solid var(--ink);
+    min-height: 3.25rem;
+    padding: 0.75rem 1.2rem;
+    border: var(--bw) solid var(--ink);
     font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-size: 17px;
+    letter-spacing: -0.01em;
     text-transform: uppercase;
     white-space: nowrap;
     color: var(--ink);
-    background: var(--color-sheet);
+    background: #fff;
     transition:
-      background-color 0.25s ease,
-      color 0.25s ease,
-      border-color 0.25s ease;
+      transform 0.15s ease,
+      box-shadow 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .btn:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .btn:active {
+    transform: none;
+    box-shadow: none;
   }
   .btn-icon {
     display: inline-grid;
     place-items: center;
-    transition: transform 0.4s var(--ease-out-expo);
-  }
-  .btn:hover .btn-icon {
-    transform: translate(2px, -2px);
   }
   .btn-volt {
-    border-color: var(--line);
-    background: var(--line);
-    color: var(--paper);
+    background: var(--accent);
   }
-  .btn-volt:hover {
-    background: var(--color-acid-dark);
-    border-color: var(--color-acid-dark);
+  .btn-ghost {
+    background: #fff;
   }
-  .btn-ghost:hover {
-    background: var(--ink);
-    color: var(--paper);
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover {
+      transform: none;
+    }
   }
 
   .chip {
     display: inline-flex;
     align-items: center;
-    border: 1px solid var(--rule-strong);
+    border: 2px solid currentColor;
     padding: 0.2rem 0.5rem;
     font-family: var(--font-mono);
     font-size: 11.5px;
-    font-weight: 500;
-    color: rgba(236, 232, 248, 0.8);
-    background: var(--color-sheet);
+    font-weight: 700;
+    text-transform: uppercase;
   }
 
   .link-u {
     text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: 2px;
     text-underline-offset: 4px;
-    text-decoration-color: rgba(169, 154, 240, 0.45);
-    transition: text-decoration-color 0.2s ease;
+    text-decoration-color: var(--accent);
+    transition: text-decoration-color 0.15s ease;
   }
   .link-u:hover {
     text-decoration-color: currentColor;
@@ -401,19 +381,18 @@ dd {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    border: 1px solid var(--rule-strong);
+    border: 2px solid var(--ink);
     padding: 0.3rem 0.6rem;
     font-family: var(--font-mono);
-    font-size: 11.5px;
-    letter-spacing: 0.06em;
+    font-size: 12px;
+    font-weight: 700;
     text-transform: uppercase;
-    color: rgba(236, 232, 248, 0.75);
-    background: var(--color-sheet);
+    background: #fff;
   }
   .card {
     position: relative;
-    background: var(--color-sheet);
-    border: 1px solid var(--rule-strong);
+    background: #fff;
+    border: var(--bw) solid var(--ink);
   }
 
   .scrollbar-hide {
@@ -433,45 +412,26 @@ dd {
   content-visibility: visible;
 }
 
-/* Barra de scroll y elementos del navegador en el mismo trazo */
-html {
-  scrollbar-color: rgba(169, 154, 240, 0.55) var(--paper);
-}
-
 /* ============================================================
    ANIMACIÓN (solo con JS; sin JS todo es visible)
-   Un único gesto propio: el trazo del plano se dibuja como en un plotter.
+   Un único gesto: el diagrama de ARCH se dibuja al entrar en pantalla.
    ============================================================ */
-
-/* Trazado de plotter: cualquier SVG con [data-plot] dibuja sus .plot al entrar */
 .js [data-plot] .plot {
   stroke-dasharray: var(--len, 1200);
   stroke-dashoffset: var(--len, 1200);
-  transition: stroke-dashoffset 1.6s var(--ease-out-quart);
-  transition-delay: calc(var(--delay, 0s) + var(--o, 0) * 0.12s);
+  transition: stroke-dashoffset 1.4s var(--ease-out-quart);
+  transition-delay: calc(var(--delay, 0s) + var(--o, 0) * 0.1s);
 }
 .js [data-plot].is-in .plot {
   stroke-dashoffset: 0;
 }
 .js [data-plot] .plot-fade {
   opacity: 0;
-  transition: opacity 0.6s ease;
-  transition-delay: calc(0.5s + var(--o, 0) * 0.12s);
+  transition: opacity 0.5s ease;
+  transition-delay: calc(0.4s + var(--o, 0) * 0.1s);
 }
 .js [data-plot].is-in .plot-fade {
   opacity: 1;
-}
-
-/* Entrada inicial del hero (CSS puro: no espera al JS) */
-.intro {
-  animation: intro 0.9s var(--ease-out-expo) both;
-  animation-delay: var(--d, 0s);
-}
-@keyframes intro {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -483,16 +443,13 @@ html {
     opacity: 1;
     transition: none;
   }
-  .intro {
-    animation: none;
-  }
 }
 
 /* ============================================================
    PÁGINAS LEGALES
    ============================================================ */
 .legal-prose a {
-  color: #a99af0;
+  color: #5b21b6;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

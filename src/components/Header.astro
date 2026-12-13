@@ -1,8 +1,8 @@
 ---
 /**
- * Cabecera: franja de plano con la marca, navegación por hojas numeradas (la hoja visible se
- * marca sola), idioma y CTA. Una regla violeta en el borde inferior muestra el progreso de
- * lectura. En móvil/tablet, índice de hojas a pantalla completa.
+ * Cabecera brutalista: barra blanca con borde grueso, marca, navegación en píldoras numeradas (la
+ * sección visible se marca sola), idioma y CTA. Una barra violeta muestra el progreso de lectura.
+ * En móvil/tablet, índice a pantalla completa.
  */
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
@@ -24,7 +24,7 @@ const other = otherLocale(locale);
 // La 404 solo existe en español: el cambio de idioma lleva a la portada del otro idioma.
 const switchPath = path === '/404' ? '/' : path;
 
-// Mismo orden y número de hoja que en la portada (la 01 es la propia portada)
+// Mismo orden y número de sección que en la portada (la 01 es la propia portada)
 const items = [
   { id: 'proyectos', label: t.nav.projects },
   { id: 'experiencia', label: es ? 'Experiencia' : 'Experience' },
@@ -37,21 +37,21 @@ const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Op
 ---
 
 <header class="site-header fixed inset-x-0 top-0 z-50 w-full" data-site-header>
-  <div data-header-bar class="header-bar relative">
-    <div class="container-main flex h-16 items-center justify-between gap-3">
+  <div data-header-bar class="header-wrap container-main pt-3">
+    <div class="header-bar relative flex h-16 items-center justify-between gap-3 pl-4 pr-2">
       <!-- Marca -->
       <a
         href={home}
         data-home-link
-        class="flex min-w-0 items-center gap-2.5 py-2 text-[15px] font-semibold tracking-tight text-ink"
+        class="flex min-w-0 items-center gap-2 py-2 font-display text-[16px] uppercase tracking-[-0.03em] text-ink sm:gap-2.5 sm:text-[19px]"
         aria-label={es ? 'gabriel.codes — Gabriel Saiz, inicio' : 'gabriel.codes — Gabriel Saiz, home'}
       >
         <Image src={logo} alt="" height={28} widths={[28, 56]} sizes="28px" class="h-7 w-auto shrink-0" loading="eager" />
-        <span class="truncate">gabriel<span class="text-ink/65">.codes</span></span>
+        <span class="truncate">Gabriel.codes</span>
       </a>
 
-      <!-- Navegación de escritorio: cada sección es una hoja del plano -->
-      <nav class="hidden items-stretch self-stretch lg:flex" aria-label={es ? 'Navegación principal' : 'Main navigation'}>
+      <!-- Navegación de escritorio: píldoras numeradas por sección -->
+      <nav class="hidden items-center gap-2 lg:flex" aria-label={es ? 'Navegación principal' : 'Main navigation'}>
         {
           items.map((item) => (
             <a href={item.href} data-nav-link={item.id} class="nav-link">
@@ -67,7 +67,7 @@ const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Op
           <span class="text-ink">{locale.toUpperCase()}</span><span class="text-ink/45" aria-hidden="true">/</span><span class="text-ink/65">{other.toUpperCase()}</span>
           <span class="sr-only" lang={other}> — {langLabel}</span>
         </a>
-        <a href={`${home}#contacto`} class="btn btn-volt hidden !min-h-10 !px-4 !py-1.5 !text-[15px] sm:inline-flex">
+        <a href={`${home}#contacto`} class="btn btn-volt hidden !min-h-11 !rounded-full !border-2 !px-5 !py-1.5 !text-[15px] sm:inline-flex">
           {t.nav.contact}
           <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} /></span>
         </a>
@@ -84,17 +84,17 @@ const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Op
           <span class="burger" aria-hidden="true"><span></span><span></span></span>
         </button>
       </div>
-    </div>
 
-    <!-- Progreso de lectura: una regla de escala que se llena -->
-    <span class="header-progress" aria-hidden="true"></span>
+      <!-- Progreso de lectura: una barra violeta que se llena -->
+      <span class="header-progress" aria-hidden="true"></span>
+    </div>
   </div>
 
-  <!-- Menú móvil: índice de hojas a pantalla completa -->
+  <!-- Menú móvil: índice a pantalla completa -->
   <div id="mobile-menu" data-menu data-open="false" inert aria-hidden="true" class="mobile-menu lg:hidden">
     <div class="container-main flex h-full flex-col pb-8 pt-24">
-      <p class="note mb-3 text-ink/80">{es ? 'Índice de hojas' : 'Sheet index'}</p>
-      <nav aria-label={es ? 'Menú' : 'Menu'} class="flex flex-col border-t border-ink/30">
+      <p class="note mb-3 text-ink/80">{es ? 'Índice' : 'Index'}</p>
+      <nav aria-label={es ? 'Menú' : 'Menu'} class="flex flex-col border-t-[3px] border-ink">
         {
           items.map((item, i) => (
             <a href={item.href} class="menu-link group" style={`--i:${i}`}>
@@ -123,82 +123,79 @@ const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Op
 
 <style>
   .header-bar {
-    background: rgba(18, 13, 36, 0.94);
-    border-bottom: 1px solid var(--rule-strong);
-    transition: transform 0.5s var(--ease-out-expo);
+    background: #fff;
+    border: 3px solid var(--ink);
+    transition: transform 0.35s var(--ease-out-expo);
   }
   /* Al bajar se esconde; al subir vuelve (lo decide motion.ts) */
-  :global(.site-header[data-hidden='true']) .header-bar {
-    transform: translateY(-100%);
+  :global(.site-header[data-hidden='true']) .header-wrap {
+    transform: translateY(calc(-100% - 0.75rem));
+  }
+  .header-wrap {
+    transition: transform 0.35s var(--ease-out-expo);
   }
   .header-progress {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -1px;
-    height: 2px;
+    bottom: -3px;
+    height: 3px;
     transform-origin: left;
     transform: scaleX(0);
     will-change: transform;
-    background: var(--line);
+    background: var(--accent);
   }
+  /* Navegación: píldoras con borde */
   .nav-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding-inline: 0.95rem;
-    border-left: 1px solid var(--rule);
-    font-family: var(--font-display);
-    font-size: 15px;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 1rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: rgba(236, 232, 248, 0.78);
-    transition:
-      color 0.2s ease,
-      background-color 0.2s ease;
-  }
-  .nav-link:last-child {
-    border-right: 1px solid var(--rule);
+    color: var(--ink);
+    transition: background-color 0.15s ease;
   }
   .nav-n {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 500;
+    font-size: 11px;
     color: var(--line);
   }
   .nav-link:hover {
-    color: var(--ink);
-    background: rgba(169, 154, 240, 0.06);
+    background: #ede9fe;
   }
   .nav-link[aria-current='true'] {
-    color: var(--paper);
     background: var(--ink);
+    color: #fff;
   }
   .nav-link[aria-current='true'] .nav-n {
-    color: #4b37a8;
+    color: var(--accent);
   }
   .lang-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.2rem;
     height: 2.75rem;
-    padding-inline: 0.7rem;
-    border: 1px solid var(--rule-strong);
+    padding-inline: 0.8rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    background: var(--color-sheet);
-    transition: border-color 0.2s ease;
+    font-weight: 700;
+    background: #fff;
   }
   .lang-btn:hover {
-    border-color: var(--line);
+    background: #ede9fe;
   }
   .menu-btn {
-    border: 1.5px solid var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
     background: var(--ink);
-    color: var(--paper);
+    color: #fff;
   }
   .burger {
     position: relative;
@@ -210,11 +207,11 @@ const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Op
     position: absolute;
     left: 0;
     width: 100%;
-    height: 2px;
+    height: 2.5px;
     background: currentColor;
     transition:
-      transform 0.4s var(--ease-out-expo),
-      top 0.4s var(--ease-out-expo);
+      transform 0.3s var(--ease-out-expo),
+      top 0.3s var(--ease-out-expo);
   }
   .burger span:first-child {
     top: 0;
@@ -235,13 +232,9 @@ const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Op
     position: fixed;
     inset: 0;
     z-index: -1;
-    background-color: var(--paper);
-    background-image:
-      linear-gradient(var(--grid-major) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
-    background-size: 80px 80px;
+    background: var(--paper);
     clip-path: inset(0 0 100% 0);
-    transition: clip-path 0.6s var(--ease-out-expo);
+    transition: clip-path 0.45s var(--ease-out-expo);
   }
   .mobile-menu[data-open='true'] {
     clip-path: inset(0 0 0 0);
@@ -250,35 +243,24 @@ const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Op
     display: flex;
     align-items: center;
     gap: 1rem;
-    border-bottom: 1px solid var(--rule-strong);
+    border-bottom: 3px solid var(--ink);
     padding-block: 1rem;
     font-family: var(--font-display);
     font-size: clamp(2rem, 10vw, 2.75rem);
-    font-weight: 750;
+    letter-spacing: -0.04em;
     line-height: 1;
     text-transform: uppercase;
     color: var(--ink);
-    opacity: 0;
-    transform: translateY(12px);
-    transition:
-      opacity 0.5s var(--ease-out-expo),
-      transform 0.6s var(--ease-out-expo);
-  }
-  .mobile-menu[data-open='true'] .menu-link {
-    opacity: 1;
-    transform: none;
-    transition-delay: calc(0.1s + var(--i) * 0.05s);
   }
   .menu-n {
     width: 2rem;
     font-family: var(--font-mono);
     font-size: 0.85rem;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--line);
   }
   @media (prefers-reduced-motion: reduce) {
-    .mobile-menu,
-    .menu-link {
+    .mobile-menu {
       transition: none;
     }
   }

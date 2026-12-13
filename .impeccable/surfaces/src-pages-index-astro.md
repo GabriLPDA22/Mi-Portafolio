@@ -1,24 +1,17 @@
----
-version: 1
-slug: "src-pages-index-astro"
-primary_target: "src/pages/index.astro"
-related_targets: ["src/pages/en/index.astro"]
----
-
 # Surface brief: home (ES `/` and EN `/en`)
 
 Scope: the portfolio home page, Experience mode (the work leads). Audience: technical recruiters skimming on a phone, then hiring managers checking depth. Action: download the CV or send the contact form. Proof: ARCH end to end, Deveco.it store automation, BUG RUN backend. Constraints: Lighthouse 100, WCAG AA, bilingual, no invented claims.
 
 ## Direction contract
 
-THESIS: The portfolio is an engineer's drawing set, a dark blueprint where every sheet documents something he built. It refuses the dark-SaaS template (glow, gradient text, bento cards) and the generic dev portfolio.
+THESIS: A brutalist developer portfolio: raw blocks, thick borders and huge lettering that read in two seconds, with the owner's violet as the only colour. It refuses the dark-SaaS glow template and the generic minimal dev portfolio.
 
-OWN-WORLD: Near-black violet blueprint paper with a violet measuring grid; all line work, dimension lines, callouts and frames in one blueprint lilac; deep near-white ink for text; a single coral-ink revision stamp. Condensed engineering capitals (Archivo, fixed width) for titles, Geist for reading, Geist Mono for annotations, dimensions and sheet data. Square corners, hairline borders, crop marks, title-block tables, numbered callouts. No rounded cards, no glow, no gradient text.
+OWN-WORLD: Concrete-grey ground; white and black blocks framed by 3px ink borders; violet (#a78bfa) as block fill and as text only on black; dark violet (#5b21b6) for text on light. Archivo Black capitals for lettering, JetBrains Mono for everything else. Pill navigation, square blocks, diagonal hatch for secondary blocks, hard offset shadow only on hover. The arcade touch (Tiny5 pixel type, "Insert coin") is reserved for BUG RUN.
 
-STORY: The visitor sees an architecture drawing of a real shipped product, understands "from the API to the App Store", reads proof sheet by sheet (projects with callouts, revision history, bill of materials), and downloads the CV or files a request on the contact sheet.
+STORY: The visitor sees the name, availability and CV at once, three proof blocks (ARCH, Deveco.it, BUG RUN), then the ARCH architecture diagram, experience, capabilities with a bill of materials, about and the contact form.
 
-FIRST VIEWPORT: Sheet 01. Left: GABRIEL SAIZ in large condensed capitals, role line, lead, CV (primary) and contact actions, red AVAILABLE stamp. Right (below on phone): the ARCH system diagram (iOS app, .NET 9 API, PostgreSQL, SignalR, Stripe, Wallet, Vue panel, App Store) drawn as line work that plots itself once. A title-block strip closes the viewport.
+FIRST VIEWPORT: Black block with GABRIEL SAIZ in huge violet capitals, role line and lead; beside it a violet DISPONIBLE block and a white DESCARGAR CV block; below, the three summary blocks. Header: white bar with pill nav and a violet Contacto pill.
 
-FORM: Engineering drawing set (grounded candidate 6 of 7; chosen by the owner from a two-card shortlist). seed:108099741c086e9c
+FORM: Brutalist web (pinned by the owner from a four-style sketch round: "brutalista con un toque arcade", violet accent). seed: none (pinned)
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

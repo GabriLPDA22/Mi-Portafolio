@@ -43,7 +43,7 @@ const msg = es
       links: 'Your message has too many links. Remove some and send it again.',
       invalid: 'Check your details: a name, a valid email and a message of at least 10 characters.',
     };
-const label = 'note mb-1 block text-ink/80';
+const label = 'note mb-1 block text-[#2c2c29]';
 ---
 
 <section id="contacto" class="section !pb-12" aria-labelledby="contacto-title">
@@ -60,7 +60,7 @@ const label = 'note mb-1 block text-ink/80';
               href="#contacto-form"
               class="block break-all text-[clamp(1.1rem,3.6vw,1.35rem)] font-semibold tracking-tight text-ink hover:text-line"
             />
-            <p class="note mt-1.5 text-ink/80">{es ? 'O escríbeme directamente' : 'Or email me directly'}</p>
+            <p class="note mt-1.5 text-[#2c2c29]">{es ? 'O escríbeme directamente' : 'Or email me directly'}</p>
             <div class="mt-5 flex gap-2">
               <Email label="Email" event="email" href="#contacto-form" class="btn btn-volt flex-1 !min-h-11 !py-2 !text-[15px]">
                 <Icon name="Mail" class="h-4 w-4" />
@@ -91,7 +91,7 @@ const label = 'note mb-1 block text-ink/80';
           <ul class="sheet">
             {
               SOCIALS.map((s) => (
-                <li class="border-b border-ink/20 last:border-b-0">
+                <li class="border-b-[3px] border-ink last:border-b-0">
                   <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="group flex min-h-[3.25rem] items-center gap-3.5 px-4 py-3 transition-colors hover:bg-line/[0.06]">
                     <Icon name={s.icon} class="h-5 w-5 text-line" strokeWidth={1.7} />
                     <span class="flex-1 text-[15px] font-semibold text-ink">{s.label}</span>
@@ -120,17 +120,17 @@ const label = 'note mb-1 block text-ink/80';
           <div data-contact-success hidden class="flex flex-col items-center py-14 text-center" role="status">
             <span class="stamp !rotate-[-4deg] !text-[20px]">{es ? 'Recibido' : 'Received'}</span>
             <h3 class="h3 mt-7 text-[2rem]">{f.success.title}</h3>
-            <p class="mt-2 text-[15px] text-ink/75">{f.success.message}</p>
+            <p class="mt-2 text-[15px] text-[#2c2c29]">{f.success.message}</p>
             <button type="button" data-contact-again class="btn btn-ghost mt-8">{f.success.again}</button>
           </div>
 
           <form action={CONTACT_ENDPOINT} method="POST" class="flex flex-col gap-5">
-            <div class="border-b border-ink/30 pb-4">
+            <div class="border-b-[3px] border-ink pb-4">
               <div class="flex items-baseline justify-between gap-3">
                 <h3 class="h3 text-[2rem]">{f.title}</h3>
-                <span class="note shrink-0 text-line">{es ? 'Solicitud' : 'Request'} 6.1</span>
+                <span class="note shrink-0 border-2 border-ink bg-accent px-2 py-1">{es ? 'Formulario' : 'Form'}</span>
               </div>
-              <p class="mt-1.5 text-[15px] text-ink/80">{f.description}</p>
+              <p class="mt-1.5 text-[15px] text-[#2c2c29]">{f.description}</p>
             </div>
             <div class="grid gap-5 sm:grid-cols-2">
               <div>
@@ -155,7 +155,7 @@ const label = 'note mb-1 block text-ink/80';
             <div>
               <label for="message" class={label}>{f.message}</label>
               <textarea id="message" name="message" required minlength="10" maxlength="5000" rows="5" aria-describedby="message-hint" class="field resize-none" placeholder={f.messagePlaceholder}></textarea>
-              <p id="message-hint" class="note mt-2 text-ink/80">{es ? 'Mínimo 10 caracteres.' : 'At least 10 characters.'}</p>
+              <p id="message-hint" class="note mt-2 text-[#2c2c29]">{es ? 'Mínimo 10 caracteres.' : 'At least 10 characters.'}</p>
             </div>
 
             <!-- Trampa para bots (honeypot): una persona no la ve ni la rellena; si llega con texto, se descarta -->
@@ -167,7 +167,7 @@ const label = 'note mb-1 block text-ink/80';
             <!-- Cloudflare Turnstile: se carga al tocar el formulario y solo se ve si pide interacción -->
             <div data-turnstile class="empty:hidden"></div>
             <noscript>
-              <p class="text-[14px] text-ink/75">
+              <p class="text-[14px] text-[#2c2c29]">
                 {es ? 'El formulario necesita JavaScript. También puedes escribirme por LinkedIn.' : 'The form needs JavaScript. You can also reach me on LinkedIn.'}
               </p>
             </noscript>
@@ -202,11 +202,10 @@ const label = 'note mb-1 block text-ink/80';
   /* Campos como líneas de un formulario técnico: sin caja, una línea base de tinta */
   .field {
     width: 100%;
-    border: 0;
-    border-bottom: 1.5px solid rgba(236, 232, 248, 0.55);
+    border: 3px solid #0a0a0a;
     border-radius: 0;
-    background: transparent;
-    padding: 0.55rem 0.1rem 0.6rem;
+    background: #fff;
+    padding: 0.7rem 0.9rem;
     font-size: 16px;
     color: var(--ink);
     outline: none;
@@ -215,25 +214,25 @@ const label = 'note mb-1 block text-ink/80';
       background-color 0.2s ease;
   }
   textarea.field {
-    border: 1.5px solid rgba(236, 232, 248, 0.55);
+    border: 3px solid #0a0a0a;
     padding: 0.7rem 0.8rem;
     line-height: 1.85rem;
     /* Renglón al pie de cada línea de texto: el patrón empieza en la caja de contenido y se
        desplaza con el texto */
-    background-image: repeating-linear-gradient(transparent 0 calc(1.85rem - 1px), rgba(169, 154, 240, 0.16) calc(1.85rem - 1px) 1.85rem);
+    background-image: repeating-linear-gradient(transparent 0 calc(1.85rem - 1px), rgba(10, 10, 10, 0.12) calc(1.85rem - 1px) 1.85rem);
     background-origin: content-box;
     background-clip: content-box;
     background-attachment: local;
   }
   .field::placeholder {
-    color: rgba(236, 232, 248, 0.68);
+    color: #55554f;
   }
   .field:user-invalid {
-    border-color: #ff8a7a;
+    border-color: #c8321f;
   }
   .field:focus {
     border-color: var(--line);
-    background-color: rgba(169, 154, 240, 0.05);
+    background-color: #f5f3ff;
   }
   .field:focus-visible {
     outline: 2px solid var(--line);

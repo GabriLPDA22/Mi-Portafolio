@@ -1,8 +1,7 @@
 ---
 /**
- * Pie como el cajetín final del plano: celdas con la marca y la llamada a contactar, navegación,
- * redes y legal; abajo la línea de datos (©, lugar) y, muy discreto, el acceso al minijuego
- * oculto (también se abre con el código Konami).
+ * Pie: bloques con la llamada a contactar, índice, redes y legal; abajo la línea final (©, lugar)
+ * y, muy discreto, el acceso al minijuego oculto (también se abre con el código Konami).
  */
 import Icon from './Icon.astro';
 import { SOCIALS } from '@/data/socials';
@@ -25,15 +24,15 @@ const routes = [
   { href: `${home}#contacto`, label: t.nav.contact },
 ];
 const year = new Date().getFullYear();
-const col = 'note mb-3 text-ink/80';
-const lnk = 'link-u -my-2 inline-block py-2 text-[15px] text-ink/85 hover:text-line';
+const col = 'note mb-3 text-[#2c2c29]';
+const lnk = 'link-u -my-2 inline-block py-2 text-[15px] text-[#1f1f1d] hover:text-line';
 ---
 
 <footer class="pb-8 pt-10 sm:pt-16">
   <div class="container-main">
     <div class="sheet crop grid sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-      <div class="flex flex-col items-start gap-5 border-b border-ink/30 p-6 sm:col-span-2 sm:p-8 lg:col-span-1 lg:border-b-0 lg:border-r">
-        <p class="display max-w-[12ch] text-[clamp(2.2rem,6vw,3rem)] !leading-[1]">
+      <div class="flex flex-col items-start gap-5 border-b-[3px] border-ink p-6 sm:col-span-2 sm:p-8 lg:col-span-1 lg:border-b-0 lg:border-r-[3px]">
+        <p class="display max-w-[11ch] text-[clamp(2rem,4vw,2.5rem)] !leading-[0.95]">
           {es ? '¿Construimos algo juntos?' : 'Shall we build something together?'}
         </p>
         <a href={`${home}#contacto`} class="btn btn-volt">
@@ -41,11 +40,11 @@ const lnk = 'link-u -my-2 inline-block py-2 text-[15px] text-ink/85 hover:text-l
           <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} /></span>
         </a>
       </div>
-      <nav aria-label={es ? 'Pie de página' : 'Footer'} class="border-b border-ink/30 p-6 sm:border-r sm:p-8 lg:border-b-0">
+      <nav aria-label={es ? 'Pie de página' : 'Footer'} class="border-b-[3px] border-ink p-6 sm:border-r-[3px] sm:p-8 lg:border-b-0">
         <p class={col}>{es ? 'Índice' : 'Index'}</p>
         <ul class="flex flex-col gap-3">{routes.map((r) => <li><a href={r.href} class={lnk}>{r.label}</a></li>)}</ul>
       </nav>
-      <div class="border-b border-ink/30 p-6 sm:p-8 lg:border-b-0 lg:border-r">
+      <div class="border-b-[3px] border-ink p-6 sm:p-8 lg:border-b-0 lg:border-r-[3px]">
         <p class={col}>{es ? 'Redes' : 'Social'}</p>
         <ul class="flex flex-col gap-3">
           {SOCIALS.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class={lnk}>{s.label}</a></li>)}
@@ -62,11 +61,11 @@ const lnk = 'link-u -my-2 inline-block py-2 text-[15px] text-ink/85 hover:text-l
       </div>
     </div>
 
-    <!-- Línea de datos del plano -->
-    <div class="mt-4 flex flex-col-reverse items-start justify-between gap-3 text-[13px] text-ink/75 sm:flex-row sm:items-center">
+    <!-- Línea final: ©, lugar y el acceso al minijuego -->
+    <div class="mt-4 flex flex-col-reverse items-start justify-between gap-3 text-[13px] text-[#2c2c29] sm:flex-row sm:items-center">
       <p>© {year} Gabriel Saiz. {t.footer.copyright}</p>
       <div class="flex items-center gap-4">
-        <span class="note">Zaragoza, {es ? 'España' : 'Spain'} · {es ? 'Fin del plano' : 'End of drawing'}</span>
+        <span class="note">Zaragoza, {es ? 'España' : 'Spain'} · {es ? 'Hecho a mano' : 'Handmade'}</span>
         <!-- Easter egg: solo aparece con JS (lo muestra easter-egg.ts) -->
         <button type="button" data-arcade-open hidden data-umami-event="jugar-bug-run" class="coin-btn" title={es ? 'Hay un minijuego escondido…' : 'There is a hidden mini game…'}>
           <Icon name="Gamepad2" class="h-4 w-4" strokeWidth={1.8} />

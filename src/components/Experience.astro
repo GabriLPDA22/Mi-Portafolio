@@ -1,8 +1,7 @@
 ---
 /**
- * Hoja 03 · Experiencia como el cuadro de revisiones de un plano: la revisión más reciente
- * arriba (C, B, A), con fecha y lugar en la columna de datos y el detalle al lado. Debajo, la
- * formación como una tabla de datos. Sin animaciones propias: solo el fundido común.
+ * Sección 03 · Experiencia: una fila por etapa (la más reciente arriba), con fecha y lugar en un
+ * bloque violeta y el detalle al lado. Debajo, la formación en una tabla de datos.
  */
 import Icon from './Icon.astro';
 import SectionHead from './ui/SectionHead.astro';
@@ -17,8 +16,6 @@ const t = getT(locale);
 const es = locale === 'es';
 const edu = getPro(locale).experience;
 const items = t.experience.items;
-// Rev. C es la más reciente: A, B, C desde la primera
-const rev = (i: number) => String.fromCharCode(65 + items.length - 1 - i);
 ---
 
 <section id="experiencia" class="section cv-auto" aria-labelledby="experiencia-title">
@@ -30,22 +27,22 @@ const rev = (i: number) => String.fromCharCode(65 + items.length - 1 - i);
       </a>
     </SectionHead>
 
-    <!-- Cuadro de revisiones -->
-    <ol class="sheet crop mt-12 sm:mt-14" aria-label={es ? 'Cuadro de revisiones: experiencia' : 'Revision table: experience'}>
+    <!-- Experiencia: una fila por etapa, la más reciente arriba -->
+    <ol class="sheet crop mt-12 sm:mt-14" aria-label={es ? 'Experiencia' : 'Experience'}>
       {
         items.map((x, i) => (
-          <li class="grid border-b border-ink/30 last:border-b-0 md:grid-cols-[13rem_minmax(0,1fr)]">
-            <!-- Datos de la revisión -->
-            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-ink/20 bg-paper/60 px-5 py-4 md:flex-col md:border-b-0 md:border-r md:border-ink/30 md:px-6 md:py-7">
-              <span class="note text-line">Rev. {rev(i)}</span>
+          <li class="grid border-b-[3px] border-ink last:border-b-0 md:grid-cols-[13rem_minmax(0,1fr)]">
+            <!-- Fecha y lugar -->
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b-[3px] border-ink bg-accent/40 px-5 py-4 md:flex-col md:border-b-[3px]-0 md:border-r-[3px] md:border-ink md:px-6 md:py-7">
+              <span class="note text-line">{String(items.length - i).padStart(2, '0')}</span>
               <span class="font-display text-[1.6rem] font-bold leading-none text-ink">{x.period}</span>
-              <span class="note text-ink/80">{x.location}</span>
+              <span class="note text-[#2c2c29]">{x.location}</span>
             </div>
             <!-- Detalle -->
             <article class="flex flex-col gap-4 px-5 py-6 md:px-8 md:py-7">
               <div>
                 <h3 class="h3 text-[1.7rem]">{x.role}</h3>
-                <p class="mt-1.5 text-[15px] text-ink/75">
+                <p class="mt-1.5 text-[15px] text-[#2c2c29]">
                   {'url' in x && x.url ? (
                     <a href={x.url} target="_blank" rel="noopener noreferrer" class="link-u -my-2.5 inline-flex items-center gap-1 py-2.5 font-semibold text-line">
                       {x.company}
@@ -56,8 +53,8 @@ const rev = (i: number) => String.fromCharCode(65 + items.length - 1 - i);
                   )}
                 </p>
               </div>
-              <p class="max-w-2xl text-[15px] leading-relaxed text-ink/80">{x.description}</p>
-              <ul class="flex max-w-2xl flex-col gap-2.5 text-[14.5px] text-ink/85">
+              <p class="max-w-2xl text-[15px] leading-relaxed text-[#2c2c29]">{x.description}</p>
+              <ul class="flex max-w-2xl flex-col gap-2.5 text-[14.5px] text-[#1f1f1d]">
                 {x.bullets.map((b) => (
                   <li class="flex items-start gap-3">
                     <span class="mt-[0.6em] h-px w-3 shrink-0 bg-line" aria-hidden="true" />
@@ -78,14 +75,14 @@ const rev = (i: number) => String.fromCharCode(65 + items.length - 1 - i);
 
     <!-- Formación -->
     <div class="mt-10">
-      <h3 class="note mb-3 text-ink/75">{edu.educationTitle}</h3>
+      <h3 class="note mb-3 text-[#2c2c29]">{edu.educationTitle}</h3>
       <dl class="tb sm:grid-cols-2">
         {
           edu.education.map((e) => (
             <div class="bg-sheet !p-5">
               <dt>{e.kind}</dt>
               <dd class="!text-[16px]">{e.title}</dd>
-              <dd class="!mt-1 !font-normal !text-[14px] text-ink/75">{e.school}</dd>
+              <dd class="!mt-1 !font-normal !text-[14px] text-[#2c2c29]">{e.school}</dd>
             </div>
           ))
         }

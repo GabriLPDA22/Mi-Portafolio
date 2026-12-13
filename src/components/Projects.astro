@@ -1,14 +1,14 @@
 ---
 /**
- * Hoja 02 · Proyectos. Cada proyecto es una lámina: franja de datos arriba (número, tipo, estado),
- * a un lado la vista (contenido real: el icono de ARCH o la web en un móvil, sobre papel de plano)
- * y al otro el texto, con las características numeradas como llamadas de un plano de detalle.
- * Debajo, el anexo A: BUG RUN, el minijuego escondido en esta web.
+ * Sección 02 · Proyectos: cada proyecto es un bloque con franja de datos (número, tipo, estado).
+ * ARCH muestra su arquitectura real como diagrama a todo el ancho; las webs, su captura en un
+ * móvil sobre trama. Debajo, el anexo BUG RUN con el botón "Insert coin".
  */
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
 import SectionHead from './ui/SectionHead.astro';
+import ArchDiagram from './ArchDiagram.astro';
 import archImg from '@/assets/img/arch-icon.webp';
 import huvegrymImg from '@/assets/img/huvegrym-mockup.webp';
 import tarotImg from '@/assets/img/tarot-mockup.webp';
@@ -86,18 +86,25 @@ const projects = t.projects.items.map((item, i) => ({
         projects.map((p) => (
           <article class="sheet crop" aria-labelledby={`p-${p.id}`}>
             <!-- Franja de datos -->
-            <div class="flex flex-wrap items-stretch border-b border-ink/30 text-[12px]">
-              <span class="note border-r border-ink/30 px-3 py-2 text-line">{p.n}</span>
-              <span class="note border-r border-ink/30 px-3 py-2 text-ink/75">{p.m.kind}</span>
-              <span class="note flex items-center gap-2 px-3 py-2 text-ink/75">
-                <span class="h-2 w-2 bg-line" aria-hidden="true" />
+            <div class="flex flex-wrap items-stretch border-b-[3px] border-ink">
+              <span class="note border-r-[3px] border-ink bg-accent px-3 py-2">{p.n}</span>
+              <span class="note border-r-[3px] border-ink px-3 py-2">{p.m.kind}</span>
+              <span class="note flex items-center gap-2 px-3 py-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-[#16a34a]" aria-hidden="true" />
                 {p.m.status}
               </span>
             </div>
 
-            <div class="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+            <div class:list={['grid', !p.m.app && 'lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]']}>
               <!-- Vista -->
-              <div class="view relative flex min-h-[20rem] items-center justify-center overflow-hidden border-b border-ink/30 p-8 sm:min-h-[26rem] lg:border-b-0 lg:border-r">
+              {p.m.app ? (
+              <div class="border-b-[3px] border-ink bg-ink p-5 sm:p-8">
+                <div class="mx-auto max-w-[980px]">
+                  <ArchDiagram locale={locale} />
+                </div>
+              </div>
+              ) : (
+              <div class="view hatch relative flex min-h-[20rem] items-center justify-center overflow-hidden border-b-[3px] border-ink p-8 sm:min-h-[26rem] lg:border-b-0 lg:border-r-[3px]">
                 <Picture
                   src={p.m.img}
                   alt={p.m.alt}
@@ -107,19 +114,20 @@ const projects = t.projects.items.map((item, i) => ({
                   fallbackFormat="webp"
                   class:list={[
                     'relative z-[1] h-auto',
-                    p.m.shape === 'icon' ? 'w-[200px] rounded-[22%] border border-ink/20 lg:w-[240px]' : 'w-[180px] lg:w-[220px]',
+                    p.m.shape === 'icon' ? 'w-[200px] rounded-[22%] lg:w-[240px]' : 'w-[180px] lg:w-[220px]',
                   ]}
                   loading="lazy"
                 />
-                <span class="note absolute bottom-3 left-3 text-ink/80">{p.m.view}</span>
+                <span class="note absolute bottom-3 left-3 border-2 border-ink bg-white px-2 py-1">{p.m.view}</span>
               </div>
+              )}
 
               <!-- Texto -->
-              <div class="flex flex-col gap-6 p-6 sm:p-8 lg:p-10">
+              <div class:list={['flex flex-col gap-6 p-6 sm:p-8 lg:p-10', p.m.app && 'lg:grid lg:grid-cols-2 lg:gap-x-12']}>
                 <div>
                   <h3 id={`p-${p.id}`} class="display text-[clamp(2.6rem,9vw,4rem)]">{p.title}</h3>
-                  <p class="mt-3 text-[17px] font-semibold text-ink">{p.subtitle}</p>
-                  <p class="mt-1.5 text-[15px] leading-relaxed text-ink/75">{p.description}</p>
+                  <p class="mt-3 text-[17px] font-bold text-ink">{p.subtitle}</p>
+                  <p class="mt-1.5 text-[15px] leading-relaxed text-[#2c2c29]">{p.description}</p>
                 </div>
 
                 {(p.role || p.challenge) && (
@@ -139,7 +147,7 @@ const projects = t.projects.items.map((item, i) => ({
                   </dl>
                 )}
 
-                <ol class="grid gap-x-6 gap-y-3 text-[14.5px] text-ink/85 sm:grid-cols-2">
+                <ol class="grid gap-x-6 gap-y-3 text-[14.5px] sm:grid-cols-2">
                   {p.bullets.map((b, i) => (
                     <li class="flex items-start gap-3">
                       <span class="callout" aria-hidden="true">{i + 1}</span>
@@ -177,20 +185,19 @@ const projects = t.projects.items.map((item, i) => ({
       }
 
       <!-- Anexo A: proyecto personal escondido en la web (el botón solo aparece con JS) -->
-      <aside class="sheet crop grid gap-6 p-6 sm:p-8 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-10" aria-labelledby="bugrun-title">
+      <aside class="sheet hatch grid gap-6 p-6 sm:p-8 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-10" aria-labelledby="bugrun-title">
         <div>
-          <h3 id="bugrun-title" class="font-pixel text-[28px] leading-none text-ink">{bug.name}</h3>
+          <h3 id="bugrun-title" class="font-pixel text-[40px] leading-none text-ink">{bug.name}</h3>
           <p class="note mt-2 text-line">{es ? 'Anexo A' : 'Annex A'} · {bug.kind}</p>
         </div>
         <div>
-          <p class="max-w-[68ch] text-[15px] leading-relaxed text-ink/85">{bug.text}</p>
+          <p class="max-w-[68ch] text-[15px] leading-relaxed">{bug.text}</p>
           <ul class="mt-4 flex flex-wrap gap-1.5" aria-label={es ? 'Tecnologías' : 'Technologies'}>
             {bug.stack.map((c) => <li class="chip">{c}</li>)}
           </ul>
         </div>
-        <button type="button" data-arcade-open hidden data-umami-event="jugar-bug-run" class="btn btn-ghost justify-between">
-          {bug.play}
-          <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} /></span>
+        <button type="button" data-arcade-open hidden data-umami-event="jugar-bug-run" class="coin">
+          Insert coin <span aria-hidden="true">▶</span>
         </button>
       </aside>
     </div>
@@ -198,34 +205,22 @@ const projects = t.projects.items.map((item, i) => ({
 </section>
 
 <style>
-  /* Vista: papel con la cuadrícula más marcada y un eje de centro, como un plano de detalle */
-  .view {
-    background-color: #160f2c;
-    background-image:
-      linear-gradient(rgba(169, 154, 240, 0.12) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(169, 154, 240, 0.12) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-position: center;
+  .view :global(img) {
+    filter: drop-shadow(8px 8px 0 #0a0a0a);
   }
-  .view::before,
-  .view::after {
-    content: '';
-    position: absolute;
-    background: rgba(169, 154, 240, 0.45);
+  .coin {
+    min-height: 3rem;
+    padding: 0.6rem 1.2rem;
+    border: 3px solid var(--ink);
+    background: var(--ink);
+    color: var(--accent);
+    font-family: var(--font-pixel);
+    font-size: 22px;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
-  /* Ejes (línea de trazo y punto, como los ejes de simetría) */
-  .view::before {
-    left: 50%;
-    top: 1.25rem;
-    bottom: 1.25rem;
-    width: 1px;
-    background: repeating-linear-gradient(to bottom, rgba(169, 154, 240, 0.5) 0 14px, transparent 14px 18px, rgba(169, 154, 240, 0.5) 18px 20px, transparent 20px 24px);
-  }
-  .view::after {
-    top: 50%;
-    left: 1.25rem;
-    right: 1.25rem;
-    height: 1px;
-    background: repeating-linear-gradient(to right, rgba(169, 154, 240, 0.5) 0 14px, transparent 14px 18px, rgba(169, 154, 240, 0.5) 18px 20px, transparent 20px 24px);
+  .coin:hover {
+    background: var(--accent);
+    color: var(--ink);
   }
 </style>

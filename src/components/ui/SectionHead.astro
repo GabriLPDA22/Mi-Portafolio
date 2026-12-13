@@ -1,13 +1,12 @@
 ---
 /**
- * Cabecera de sección como el arranque de una hoja del plano: línea de corte de hoja arriba,
- * título rotulado y, cerrando la cabecera, el cajetín con el nombre y el número de hoja
- * (02 / 06). Nada encima del título.
+ * Cabecera de sección brutalista: línea gruesa arriba, título enorme y, cerrando la cabecera,
+ * la etiqueta con el nombre y el número de sección (02 / 06). Nada encima del título.
  */
 interface Props {
-  /** Número de hoja (2 = "02"). */
+  /** Número de sección (2 = "02"). */
   sheet: number;
-  /** Nombre corto de la hoja en el cajetín ("Proyectos"). */
+  /** Nombre corto en la etiqueta ("Proyectos"). */
   label: string;
   title: string;
   lead?: string;
@@ -19,13 +18,12 @@ const TOTAL = 6;
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<div class="border-t-[1.5px] border-ink pt-8 sm:pt-10">
-  <h2 id={id} class="h2 max-w-[18ch]">{title}</h2>
+<div class="border-t-[3px] border-ink pt-6 sm:pt-8">
+  <h2 id={id} class="h2 max-w-[16ch]">{title}</h2>
   {lead && <p class="lead mt-5 max-w-2xl">{lead}</p>}
   <slot />
-  <div class="mt-8 flex items-end justify-between gap-4 border-b border-ink/30 pb-3">
-    <span class="h-px flex-1" aria-hidden="true"></span>
-    <p class="sheet-no shrink-0">
+  <div class="mt-6 flex justify-end">
+    <p class="sheet-no">
       <span>{label}</span>
       <span>{pad(sheet)} / {pad(TOTAL)}</span>
     </p>
