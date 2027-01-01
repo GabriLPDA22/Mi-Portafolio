@@ -44,19 +44,21 @@ export function createShip(el: HTMLElement): Scene {
   document.fonts.load(`40px ${family}`).then(redraw, redraw);
   const engraving = (w: number, h: number) => {
     const key = `${w}x${h}`;
+    const middle = pin.clientHeight / 2;
     if (engraved && key === engravedKey) return engraved;
     engravedKey = key;
     engraved = document.createElement('canvas');
-    engraved.width = w * 1.5;
-    engraved.height = h * 1.5;
+    const density = Math.min(devicePixelRatio || 1, 1.5, 1920 / Math.max(w, h));
+    engraved.width = w * density;
+    engraved.height = h * density;
     const ctx = engraved.getContext('2d')!;
-    ctx.scale(1.5, 1.5);
+    ctx.scale(density, density);
     const rows = isWide() ? [words.join(' ')] : words;
     const size = isWide() ? w * 0.088 : w * 0.165;
     ctx.font = `${size}px ${family}`;
     ctx.textAlign = 'center';
     ctx.fillStyle = '#f4b81c';
-    rows.forEach((row, i) => ctx.fillText(row, w / 2, h / 2 + size * 0.36 + (i - (rows.length - 1) / 2) * size * 0.98));
+    rows.forEach((row, i) => ctx.fillText(row, w / 2, middle + size * 0.36 + (i - (rows.length - 1) / 2) * size * 0.98));
     return engraved;
   };
 
@@ -104,10 +106,10 @@ export function createShip(el: HTMLElement): Scene {
     flash = Math.max(0, flash - dt * 1.5);
     bolt.style.opacity = (flash * flash * 0.75).toFixed(3);
 
-    const { ctx, w, h } = fit(rain);
+    const { ctx, w, h } = fit(rain, 1);
     ctx.clearRect(0, 0, w, h);
     const amount = span(p, 0.34, 0.5);
-    if (amount <= 0 || p >= 0.99) return;
+    if (amount <= 0 || p >= 0.95) return;
     ctx.strokeStyle = '#cfe0f5';
     ctx.lineWidth = 1;
     const count = Math.ceil(amount * (isWide() ? 170 : 90));
@@ -126,24 +128,44 @@ export function createShip(el: HTMLElement): Scene {
 
   const burn = (p: number, dt: number) => {
     const progress = span(p, 0.77, 0.985);
-    if (p > 0.3 && fire === undefined) fire = createFire(fireCanvas);
     if (progress <= 0) {
       if (burning) fire?.clear();
       burning = false;
       if (fire === null) fireCanvas.style.opacity = '0';
       return;
     }
+    prepare();
     burning = true;
     fireTime += dt;
     const label = engraving(fireCanvas.clientWidth, fireCanvas.clientHeight);
     if (fire) {
-      fire.draw({ progress, time: fireTime, label });
+      fire.draw({ progress, time: fireTime, dt, height: pin.clientHeight, label });
       return;
     }
     // Sin tarjeta gráfica: el rótulo aparece con un fundido
     fireCanvas.style.background = `#0e0a07 url(${fallbackLabel(label)}) center / 100% 100%`;
     fireCanvas.style.opacity = String(span(progress, 0.3, 0.55));
   };
+
+  // Se prepara antes de llegar y sin prisa: compilar el fuego a mitad del scroll daba un tirón
+  const prepare = () => {
+    if (fire !== undefined) return;
+    fire = createFire(fireCanvas);
+    if (!fire) return;
+    fire.draw({ progress: 0, time: 0, dt: 0, height: pin.clientHeight, label: engraving(fireCanvas.clientWidth, fireCanvas.clientHeight) });
+    fire.clear();
+  };
+  const near = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      // Safari no tiene requestIdleCallback
+      if ('requestIdleCallback' in window) requestIdleCallback(prepare, { timeout: 1500 });
+      else setTimeout(prepare, 200);
+    },
+    { rootMargin: '30% 0px' },
+  );
+  if (!document.documentElement.classList.contains('still')) near.observe(el);
 
   return {
     still: 0,
