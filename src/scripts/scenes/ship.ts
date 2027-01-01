@@ -163,7 +163,7 @@ export function createShip(el: HTMLElement): Scene {
       if ('requestIdleCallback' in window) requestIdleCallback(prepare, { timeout: 1500 });
       else setTimeout(prepare, 200);
     },
-    { rootMargin: '30% 0px' },
+    { rootMargin: '-20% 0px' }, // ya dentro de la escena: así no cuenta en la carga de la portada
   );
   if (!document.documentElement.classList.contains('still')) near.observe(el);
 
