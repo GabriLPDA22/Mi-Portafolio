@@ -1,7 +1,8 @@
 ---
 /**
- * Barra: marca, secciones (desde 900 px), pausa de animaciones, idioma y CV. Se esconde al bajar
- * y vuelve al subir (scripts/header.ts). `solid` la pinta de verde desde el principio, para las
+ * Barra: marca, secciones, idioma y CV. Por debajo de 900 px las secciones van en un menú a pantalla
+ * completa: un <dialog>, que ya trae el foco dentro, Escape y el resto de la página bloqueado.
+ * La barra se esconde al bajar y vuelve al subir (scripts/header.ts). `solid` la pinta de verde desde el principio, para las
  * páginas claras.
  */
 import { Image } from 'astro:assets';
@@ -21,6 +22,12 @@ const home = homePath(locale);
 const isHome = path === '/';
 const to = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
 // La 404 no tiene versión en inglés
+const sections = [
+  { id: 'proyectos', name: nav.projects, projects: [['proyectos', 'Skull and Bones Hispanos'], ['arch', 'ARCH'], ['huvegrym', 'Huvegrym']] },
+  { id: 'experiencia', name: nav.experience },
+  { id: 'sobre-mi', name: nav.about },
+  { id: 'contacto', name: nav.contact },
+];
 const otherHref = path === '/404' ? homePath(other) : localePath(other, path);
 ---
 
@@ -29,23 +36,32 @@ const otherHref = path === '/404' ? homePath(other) : localePath(other, path);
     <Image src={logo} alt="" width={38} height={38} densities={[1, 2]} loading="eager" />gabriel.codes
   </a>
   <nav aria-label={nav.label}>
-    <a class="wide" href={to('proyectos')}>{nav.projects}</a>
-    <a class="wide" href={to('experiencia')}>{nav.experience}</a>
-    <a class="wide" href={to('sobre-mi')}>{nav.about}</a>
-    {
-      isHome && (
-        <button type="button" class="pause" data-motion-toggle data-pause={nav.pause} data-play={nav.play} aria-label={nav.pause} title={nav.pause} hidden>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path class="i-pause" d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z" />
-            <path class="i-play" d="M8 5l11 7-11 7z" />
-          </svg>
-        </button>
-      )
-    }
+    {sections.map((x) => <a class="wide" href={to(x.id)}>{x.name}</a>)}
     <a class="lang" href={otherHref} lang={other} hreflang={other} aria-label={`${other.toUpperCase()}, ${nav.other}`}>{other.toUpperCase()}</a>
     <a class="cv wide" href={LINKS.cv} download data-umami-event="descargar-cv">{nav.cv}</a>
+    <button type="button" class="burger" data-menu-open aria-haspopup="dialog" aria-label={nav.open}><i></i><i></i></button>
   </nav>
 </header>
+
+<dialog data-menu aria-label={nav.label}>
+  <button type="button" class="burger close" data-menu-close aria-label={nav.close}><i></i><i></i></button>
+  <nav>
+    <ul>
+      {
+        sections.map((x) => (
+          <li>
+            <a class="title" href={to(x.id)}>{x.name}</a>
+            {x.projects && <ul class="projects">{x.projects.map(([id, name]) => <li><a href={to(id)}>{name}</a></li>)}</ul>}
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="foot">
+    <a class="btn" href={LINKS.cv} download data-umami-event="descargar-cv">{nav.cv}</a>
+    <a class="btn btn-line" href={otherHref} lang={other} hreflang={other}>{nav.other}</a>
+  </div>
+</dialog>
 
 <style>
   .nav {
@@ -93,23 +109,88 @@ const otherHref = path === '/404' ? homePath(other) : localePath(other, path);
     min-width: 44px;
     text-align: center;
   }
-  .pause {
+  .burger {
     display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
+    place-content: center;
+    gap: 8px;
+    width: 48px;
+    height: 48px;
+    margin-right: -10px;
     cursor: pointer;
   }
-  .pause[hidden] {
+  .burger i {
+    width: 28px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  :global(html:not(.js)) .burger {
     display: none;
   }
-  .pause svg {
-    width: 20px;
-    height: 20px;
+  dialog {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 84px var(--gutter) 28px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-green);
+    color: var(--color-cream);
   }
-  .pause[data-paused] .i-pause,
-  .pause:not([data-paused]) .i-play {
-    display: none;
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+    animation: menu 0.25s ease-out;
+  }
+  .close {
+    position: absolute;
+    top: 14px;
+    right: var(--gutter);
+  }
+  .close i {
+    grid-area: 1/1;
+    rotate: 45deg;
+  }
+  .close i + i {
+    rotate: -45deg;
+  }
+  dialog nav {
+    display: block;
+  }
+  dialog .title {
+    display: block;
+    padding: 9px 0;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 11vw, 3.2rem);
+  }
+  .projects {
+    margin: 0 0 12px;
+    padding-left: 18px;
+    border-left: 2px solid rgb(255 217 160 / 0.5);
+  }
+  .projects a {
+    display: block;
+    padding: 9px 0;
+    font-size: 1.15rem;
+    color: var(--color-gold);
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 24px;
+  }
+  .foot a {
+    padding: 0 24px;
+  }
+  @keyframes menu {
+    from {
+      opacity: 0;
+      translate: 0 -12px;
+    }
   }
   .wide {
     display: none;
@@ -118,7 +199,9 @@ const otherHref = path === '/404' ? homePath(other) : localePath(other, path);
     nav {
       gap: 30px;
     }
-    .pause,
+    .burger {
+      display: none;
+    }
     .lang {
       margin-inline: -8px;
     }

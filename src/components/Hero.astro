@@ -1,8 +1,8 @@
 ---
 /** Portada: el nombre a todo lo ancho, qué hago, las dos acciones y los proyectos en sus pantallas. */
 import { getImage } from 'astro:assets';
-import sbhPc from '@/assets/scenes/sbh.webp';
-import sbhPhone from '@/assets/scenes/sbh-mv.webp';
+import sbhPc from '@/assets/scenes/sbh-portatil.webp';
+import sbhPhone from '@/assets/scenes/sbh-movil.webp';
 import { HUVEGRYM } from '@/data/huvegrym-media';
 import { getHome, LINKS } from '@/data/home';
 import type { Locale } from '@/i18n';
@@ -19,9 +19,10 @@ const set = (src: ImageMetadata, widths: number[], sizes: string, format: 'avif'
   getImage({ src, widths: widths.filter((w) => w <= src.width), sizes, format, quality: format === 'avif' ? 55 : 75 });
 // En móvil la pantalla de ordenador no se ve: la fuente vacía evita que se descargue
 const EMPTY = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-const phoneSizes = '(min-width: 900px) 17.5vw, min(54vw, 260px)';
+const phoneSizes = '(min-width: 900px) min(16vw, 235px), min(52vw, 260px)';
+const laptopSizes = 'min(70vw, 1030px)';
 const [pc, phone, huve] = await Promise.all([
-  set(sbhPc, [640, 960, 1280, 1600], '58vw'),
+  set(sbhPc, [900, 1200, 1600, 2060], laptopSizes),
   set(sbhPhone, [260, 390, 520, 780], phoneSizes),
   set(HUVEGRYM.phone, [230, 345, 460, 690], phoneSizes),
 ]);
@@ -46,18 +47,16 @@ const [pc, phone, huve] = await Promise.all([
   <div class="shelf">
     <picture>
       <source media="(max-width: 899px)" srcset={EMPTY} />
-      <source type="image/avif" srcset={pc.srcSet.attribute} sizes="58vw" />
-      <img class="dev pc" src={sbhPc.src} width={sbhPc.width} height={sbhPc.height} alt={hero.sbhPc} />
+      <source type="image/avif" srcset={pc.srcSet.attribute} sizes={laptopSizes} />
+      <img class="laptop" src={sbhPc.src} width={sbhPc.width} height={sbhPc.height} alt={hero.sbhPc} />
     </picture>
-    <div class="dev phone">
-      <picture>
-        <source type="image/avif" srcset={phone.srcSet.attribute} sizes={phoneSizes} />
-        <img src={sbhPhone.src} width={sbhPhone.width} height={sbhPhone.height} alt={hero.sbhPhone} fetchpriority="high" />
-      </picture>
-    </div>
+    <picture>
+      <source type="image/avif" srcset={phone.srcSet.attribute} sizes={phoneSizes} />
+      <img class="phone sbh" src={sbhPhone.src} width={sbhPhone.width} height={sbhPhone.height} alt={hero.sbhPhone} fetchpriority="high" />
+    </picture>
     <picture>
       <source type="image/avif" srcset={huve.srcSet.attribute} sizes={phoneSizes} />
-      <img class="huve" src={HUVEGRYM.phone.src} width={HUVEGRYM.phone.width} height={HUVEGRYM.phone.height} alt={hero.huvegrymPhone} />
+      <img class="phone huve" src={HUVEGRYM.phone.src} width={HUVEGRYM.phone.width} height={HUVEGRYM.phone.height} alt={hero.huvegrymPhone} />
     </picture>
   </div>
 </section>
@@ -98,46 +97,40 @@ const [pc, phone, huve] = await Promise.all([
     gap: 12px;
     margin-top: 26px;
   }
+  /* Los dispositivos, enteros y apoyados en la misma línea */
   .shelf {
-    position: relative;
-    height: clamp(330px, 92vw, 420px);
-    margin-top: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 14px;
+    padding: 52px 20px 56px;
   }
-  .dev,
-  .huve {
-    position: absolute;
+  .shelf picture {
+    display: contents;
+  }
+  .shelf source {
+    display: none; /* si no, cuenta como un elemento más de la fila y la descuadra */
+  }
+  .laptop,
+  .phone {
     height: auto;
+    filter: drop-shadow(0 22px 22px rgb(0 0 0 / 0.4));
   }
-  .dev {
-    border-radius: 26px;
-    overflow: hidden;
-    border: 7px solid #0c0b0a;
-    box-shadow: 0 30px 60px -18px rgb(0 0 0 / 0.55);
-  }
-  .pc {
+  .laptop {
     display: none;
   }
   .phone {
-    width: 54%;
-    max-width: 260px;
-    left: calc(50% - 30px);
-    top: 0;
-    z-index: 2;
+    width: calc(50% - 7px);
+    max-width: 250px;
   }
-  .phone img {
-    display: block;
-    width: 100%;
-    height: auto;
+  .sbh {
+    order: 2;
   }
   .huve {
-    width: 47%;
-    max-width: 230px;
-    right: 50%;
-    top: 64px;
+    order: 1;
   }
   @media (min-width: 900px) {
     .hero {
-      min-height: min(100vh, 900px);
       padding-top: 112px;
     }
     h1 {
@@ -160,50 +153,40 @@ const [pc, phone, huve] = await Promise.all([
       margin: 0;
     }
     .shelf {
-      height: min(44vw, 560px);
-      margin-top: 48px;
+      position: relative;
+      gap: 0;
+      width: min(100%, 1470px);
+      margin-inline: auto;
+      padding: 60px 0 72px;
     }
-    .pc {
+    .laptop {
       display: block;
-      width: 58%;
-      left: 21%;
-      top: 0;
-      border-radius: 16px 16px 0 0;
-      z-index: 1;
+      width: 70%;
     }
     .phone {
-      width: 17.5%;
+      position: absolute;
+      bottom: 58px;
+      width: 16%;
       max-width: none;
-      left: auto;
-      right: 8%;
-      top: 110px;
+      z-index: 1;
     }
     .huve {
-      width: 17.5%;
-      max-width: none;
-      right: auto;
-      left: 8%;
-      top: 60px;
-      z-index: 2;
+      left: 3.5%;
+    }
+    .sbh {
+      right: 3.5%;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
     h1 i {
       animation: letter 0.9s calc(0.05s + var(--i) * 0.045s) cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
     }
-    .pc,
-    .phone {
+    .laptop,
+    .sbh {
       animation: rise 1.2s 0.15s cubic-bezier(0.16, 0.9, 0.2, 1) backwards;
     }
     .huve {
       animation: swing 1.2s 0.45s cubic-bezier(0.16, 0.9, 0.2, 1) backwards;
-    }
-    @supports (animation-timeline: scroll()) {
-      .shelf {
-        animation: shelf linear both;
-        animation-timeline: scroll();
-        animation-range: 0 90vh;
-      }
     }
   }
   @keyframes letter {
@@ -220,11 +203,6 @@ const [pc, phone, huve] = await Promise.all([
     from {
       transform: translate(110%, 40%) rotate(14deg);
       opacity: 0;
-    }
-  }
-  @keyframes shelf {
-    to {
-      translate: 0 9vh;
     }
   }
 </style>

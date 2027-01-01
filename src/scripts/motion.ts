@@ -1,5 +1,5 @@
 /**
- * Movimiento: qué ha pedido la persona en su sistema y el botón «Pausar animaciones» de la barra
+ * Movimiento: qué ha pedido la persona en su sistema y el botón «Pausar animaciones» del pie
  * (WCAG 2.2.2). No se guarda nada: al recargar vuelve a moverse.
  */
 export const still = document.documentElement.classList.contains('still');
@@ -16,10 +16,7 @@ export function initMotionToggle() {
   button.addEventListener('click', () => {
     paused = !paused;
     document.documentElement.classList.toggle('paused', paused);
-    button.toggleAttribute('data-paused', paused);
-    const label = (paused ? button.dataset.play : button.dataset.pause)!;
-    button.setAttribute('aria-label', label);
-    button.title = label;
+    button.textContent = (paused ? button.dataset.play : button.dataset.pause)!;
     listeners.forEach((fn) => fn());
   });
 }

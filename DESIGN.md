@@ -29,7 +29,7 @@ Cada una es un componente de `src/components/scenes/` con sus colores y letras d
 - El scroll mueve la escena; nada la adelanta solo.
 - `index.ts` calcula el avance (0–1), lo suaviza y solo pinta lo que se ve. Una escena nueva: componente con `data-scene`, script que devuelve una `Scene` y su línea en `factories`.
 - Con movimiento reducido o sin JavaScript (`html.still`) cada escena es una pantalla quieta con todo su texto.
-- El botón de la cabecera pausa lo que se mueve solo (WCAG 2.2.2).
+- El botón «Pausar animaciones» del pie para lo que se mueve solo (WCAG 2.2.2).
 
 ## Reglas
 

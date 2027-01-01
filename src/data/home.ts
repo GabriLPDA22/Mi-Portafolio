@@ -16,10 +16,10 @@ export const LINKS = {
 } as const;
 
 export interface HomeContent {
-  nav: { label: string; projects: string; experience: string; about: string; cv: string; other: string; pause: string; play: string };
+  nav: { label: string; projects: string; experience: string; about: string; contact: string; open: string; close: string; cv: string; other: string; pause: string; play: string };
   hero: { lead: string; write: string; sbhPc: string; sbhPhone: string; huvegrymPhone: string };
   sbh: {
-    /** Qué hizo Gabriel y qué hizo Eloy. Falta el dato: mientras esté vacío no se pinta. */
+    /** Papel de Gabriel. Opcional: vacío, no se pinta. */
     role?: string;
     roleLabel: string;
     says: readonly [string, string, string];
@@ -63,6 +63,9 @@ const content: Record<Locale, HomeContent> = {
       projects: 'Proyectos',
       experience: 'Experiencia',
       about: 'Sobre mí',
+      contact: 'Contacto',
+      open: 'Abrir menú',
+      close: 'Cerrar menú',
       cv: 'Descargar CV',
       other: 'English version',
       pause: 'Pausar animaciones',
@@ -185,6 +188,9 @@ const content: Record<Locale, HomeContent> = {
       projects: 'Projects',
       experience: 'Experience',
       about: 'About',
+      contact: 'Contact',
+      open: 'Open menu',
+      close: 'Close menu',
       cv: 'Download CV',
       other: 'Versión en español',
       pause: 'Pause animations',

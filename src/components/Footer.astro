@@ -1,17 +1,22 @@
 ---
-/** Pie: año automático y enlaces legales. */
+/** Pie: año automático, enlaces legales y, en la portada, el botón que para las animaciones. */
+import { getHome } from '@/data/home';
 import { getT, localePath, type Locale } from '@/i18n';
 
 interface Props {
   locale: Locale;
+  /** La página tiene animaciones que se mueven solas: enseña el botón de pausa (scripts/motion.ts). */
+  motion?: boolean;
 }
-const { locale } = Astro.props;
+const { locale, motion = false } = Astro.props;
 const { legalHub } = getT(locale);
+const { nav } = getHome(locale);
 ---
 
 <footer class="pad">
   <!-- El año sale del build y el navegador lo pone al día (scripts/site.ts) -->
   <span>© <span data-year>{new Date().getFullYear()}</span> Gabriel Saiz</span>
+  {motion && <button type="button" data-motion-toggle data-pause={nav.pause} data-play={nav.play} hidden>{nav.pause}</button>}
   <a href={localePath(locale, '/aviso-legal')}>{legalHub.legalNotice}</a>
   <a href={localePath(locale, '/privacidad')}>{legalHub.privacy}</a>
 </footer>
@@ -30,8 +35,10 @@ const { legalHub } = getT(locale);
   span:first-child {
     margin-right: auto;
   }
-  a {
+  a,
+  button {
     padding: 11px 0;
+    cursor: pointer;
     text-decoration: underline;
     text-underline-offset: 3px;
   }

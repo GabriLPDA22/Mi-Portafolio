@@ -31,7 +31,7 @@ Personal portfolio of Gabriel Saiz de la Maza Bajo, full-stack developer (C#/.NE
 - Astro 7 + Tailwind v4 + TypeScript, static output; bilingual ES/EN with shared components; markdown and llms.txt versions for AI agents.
 - Contact form: own PHP endpoint with Cloudflare Turnstile, honeypot and per-IP limits. The email must never appear in plain text in HTML (obfuscated at build time).
 - Hard requirements set by the owner: **Lighthouse 100** (mobile first), **WCAG AA accessibility**, strong technical SEO, `prefers-reduced-motion` respected.
-- Scenes (ship, cloister, dance) load after the page and only run while visible; a header button pauses them.
+- Scenes (ship, cloister, dance) load after the page and only run while visible; a footer button pauses them.
 - Never publish: English level, NIF/DNI, phone number, what he was paid for any job. Never invent data or claims.
 
 ## Brand Commitments
