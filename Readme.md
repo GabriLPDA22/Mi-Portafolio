@@ -35,7 +35,7 @@ Todo lo que cuenta es verificable: las apps están en las stores y las webs, onl
 
 ## Diseño
 
-Verde `#0e4a3c`, botones `#ffd9a0`, Young Serif y Hanken Grotesk. Las tres escenas avanzan con el scroll; el fuego y el claustro se dibujan en canvas, sin librerías. Detalles en [DESIGN.md](DESIGN.md).
+Verde `#0e4a3c`, botones `#ffd9a0`, Young Serif y Hanken Grotesk. Las tres escenas avanzan con el scroll; el fuego lo pinta la tarjeta gráfica (WebGL) y el claustro es un render 3D propio hecho con Blender (`scripts/cloister.py`), sin librerías en la web. Detalles en [DESIGN.md](DESIGN.md).
 
 ## Rendimiento: 100 sin trucos
 

@@ -1,11 +1,14 @@
 ---
 /**
- * ARCH: un claustro gótico en azul noche que se recorre con el scroll hasta el nombre
- * (scripts/scenes/cloister.ts lo dibuja en canvas). De ARCH solo se usa el icono.
+ * ARCH: un claustro gótico de noche que se recorre con el scroll hasta el nombre
+ * (scripts/scenes/cloister.ts). Con movimiento reducido o sin JavaScript, una imagen quieta del
+ * claustro. De ARCH solo se usa el icono.
  */
 import { Image } from 'astro:assets';
 import Arrow from '@/components/Arrow.astro';
 import icon from '@/assets/scenes/arch.webp';
+import stillWide from '@/assets/cloister/pc/24.webp';
+import stillTall from '@/assets/cloister/mv/24.webp';
 import { getHome, LINKS } from '@/data/home';
 import type { Locale } from '@/i18n';
 
@@ -17,7 +20,7 @@ const { arch } = getHome(Astro.props.locale);
 
 <section id="arch" aria-labelledby="arch-t">
   <div class="scene nave" data-scene="cloister">
-    <div class="pin">
+    <div class="pin" style={`--wide:url(${stillWide.src});--tall:url(${stillTall.src})`}>
       <canvas class="fill" aria-hidden="true"></canvas>
       <h2 class="title" id="arch-t">ARCH</h2>
       <p class="lead">{arch.lead}</p>
@@ -42,7 +45,7 @@ const { arch } = getHome(Astro.props.locale);
     color: #eef2ff;
   }
   .nave {
-    --h: 280svh;
+    --h: 360svh;
     background: #0e0a07;
   }
   .nave .pin {
@@ -108,6 +111,22 @@ const { arch } = getHome(Astro.props.locale);
     }
     .lead {
       bottom: 6svh;
+    }
+  }
+  /* Solo aquí se usan --wide y --tall: con movimiento no se descargan por esta vía */
+  :global(.still) .nave .pin {
+    background:
+      linear-gradient(rgb(5 11 32 / 0.55), rgb(5 11 32 / 0.5) 60%, #050b20),
+      var(--tall) 50% 55% / cover;
+  }
+  :global(.still) canvas {
+    display: none;
+  }
+  @media (orientation: landscape) {
+    :global(.still) .nave .pin {
+      background:
+        linear-gradient(rgb(5 11 32 / 0.55), rgb(5 11 32 / 0.5) 60%, #050b20),
+        var(--wide) 50% 55% / cover;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
