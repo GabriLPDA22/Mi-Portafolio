@@ -38,7 +38,7 @@ export function initScenes() {
     for (const i of items) {
       if (!i.visible) continue;
       const d = i.target - i.current;
-      i.current = Math.abs(d) < 0.0004 ? i.target : i.current + d * (1 - Math.exp(-dt * FOLLOW));
+      i.current = Math.abs(d) < 0.0004 ? i.target : i.current + d * (1 - Math.exp(-dt * (i.scene.follow ?? FOLLOW)));
       i.scene.draw(i.current, dt, now / 1000);
       if (i.current !== i.target || (!isPaused() && i.scene.alive?.(i.current))) alive = true;
     }

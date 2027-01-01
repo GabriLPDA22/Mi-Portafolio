@@ -26,6 +26,8 @@ export interface Scene {
   draw(p: number, dt: number, now: number): void;
   /** ¿Se mueve sola en este punto, aunque no haya scroll? (lluvia, fuego) */
   alive?(p: number): boolean;
+  /** Rapidez con la que alcanza al scroll, si no es la normal: cuanto menos, más suave. */
+  follow?: number;
   /** Avance en el que se queda con movimiento reducido. */
   still: number;
 }

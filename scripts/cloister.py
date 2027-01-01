@@ -5,6 +5,8 @@ Claustro gótico de ARCH: geometría, piedra, luz, cámara y render (Blender com
   python3 scripts/cloister.py pc 60 todos 18 1 /tmp/claustro      # apaisado, 1280×720
   python3 scripts/cloister.py mv 60 todos 18 .84 /tmp/claustro    # vertical, 604×1075
 
+  python3 scripts/cloister.py pc 60 todos 8 .3 /tmp/profundidad profundidad   # y lo mismo con mv
+
 Argumentos: formato, número de imágenes, cuáles («todos» o 0,30,52), muestras, escala y carpeta de salida.
 Las dos series tardan en torno a una hora en 4 núcleos. Después, a WebP en src/assets/cloister/{pc,mv}/NN.webp.
 Texturas de piedra de Poly Haven (CC0): se descargan solas la primera vez a <salida>/tex.
@@ -231,6 +233,20 @@ sc.render.resolution_x,sc.render.resolution_y=W,H; sc.render.resolution_percenta
 sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.6
 sc.render.image_settings.file_format='PNG'
 import time
+# Profundidad: 1/distancia en gris, sin luces. La web la usa para mover la cámara entre imagen e imagen
+if len(sys.argv)>7 and sys.argv[7]=='profundidad':
+    bpy.data.objects.remove(fb)
+    m=bpy.data.materials.new('profundidad'); m.use_nodes=True; n=m.node_tree; n.nodes.clear()
+    cd=n.nodes.new('ShaderNodeCameraData'); dv=n.nodes.new('ShaderNodeMath'); dv.operation='DIVIDE'; dv.inputs[0].default_value=1; em=n.nodes.new('ShaderNodeEmission'); ou=n.nodes.new('ShaderNodeOutputMaterial')
+    n.links.new(cd.outputs['View Z Depth'],dv.inputs[1]); n.links.new(dv.outputs[0],em.inputs[0]); n.links.new(em.outputs[0],ou.inputs[0])
+    # Láminas en los huecos: el cielo es liso, y así el borde de cada ventana se mueve con su muro
+    b=BAYS*L
+    for name,vs_ in (('izquierda',[(-A-.1,0,0),(-A-.1,b,0),(-A-.1,b,6),(-A-.1,0,6)]),('derecha',[(A+.1,0,0),(A+.1,b,0),(A+.1,b,6),(A+.1,0,6)]),('salida',[(-A-.1,b+.3,-.1),(A+.1,b+.3,-.1),(A+.1,b+.3,6),(-A-.1,b+.3,6)])):
+        q=bpy.data.meshes.new(name); q.from_pydata(vs_,[],[(0,1,2,3)]); q.materials.append(m); col.objects.link(bpy.data.objects.new(name,q))
+    sc.view_layers[0].material_override=m; w.node_tree.nodes.clear()
+    for o in list(bpy.data.objects):
+        if o.type=='LIGHT': bpy.data.objects.remove(o)
+    c.use_denoising=False; sc.render.use_motion_blur=False; sc.view_settings.look='None'; sc.view_settings.view_transform='Raw'; sc.view_settings.exposure=0; sc.render.image_settings.color_mode='BW'
 for i in (range(N) if which=='todos' else [int(x) for x in which.split(',')]):
     f=f'{OUT}/{kind}-{i:03d}.png'
     if os.path.exists(f) and which=='todos': continue

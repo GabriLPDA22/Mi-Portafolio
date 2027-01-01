@@ -73,6 +73,10 @@ export class Frames {
     }
   }
 
+  get(i: number) {
+    return this.bitmaps.get(i);
+  }
+
   /** Las dos imágenes que rodean `position`, y cuánto hay de una a otra. */
   around(position: number): { from: number; to: number; a: ImageBitmap; b: ImageBitmap; mix: number } | null {
     let from = -1;
