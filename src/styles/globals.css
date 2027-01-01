@@ -1,5 +1,5 @@
 @import "tailwindcss" source(none);
-/* Solo se escanean las plantillas de la web (no .agents/, .cursor/, boceto/…) */
+/* Solo se escanean las plantillas de la web (no .agents/, .cursor/…) */
 @source "../components";
 @source "../layouts";
 @source "../pages";

@@ -48,7 +48,7 @@ Personal portfolio of Gabriel Saiz de la Maza Bajo, full-stack developer (C#/.NE
 - **Deveco.it** (2026): 2 React Native apps (Expo EAS) and 2 Flutter apps (Codemagic) published to App Store and Google Play; fully automated CI/CD.
 - **GOLIVE Services** (2024–2025, dual training): PHP/Symfony projects, WordPress/Joomla maintenance, AWS (instances, domains, SSL).
 - **Skull and Bones Hispanos** (sbhispanos.com): unofficial community website, ES/EN. The code is private: never link it. Built with a colleague; who did what is not confirmed yet: do not state it (`sbh.role` in `src/data/home.ts`).
-- **Huvegrym** (contemporary dance **company**, not a school, huvegrym.es): website. Their photos and video are used with their OK, per the owner (`src/data/huvegrym-media.ts`).
+- **Huvegrym** (contemporary dance **company**, not a school, huvegrym.es): website. Photos and video used with their OK, per the owner (`src/data/huvegrym-media.ts`).
 - Education: DAW and SMR (Spanish vocational degrees). Photo: `src/assets/img/Yo.webp`. CV: `public/cv/Gabriel-Saiz-CV.pdf`.
 - Absent (must not be fabricated): testimonials, user counts, revenue, metrics for client sites.
 
