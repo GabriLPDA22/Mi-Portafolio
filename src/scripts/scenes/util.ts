@@ -4,7 +4,6 @@ export const smooth = (t: number) => t * t * (3 - 2 * t);
 /** Avance de un tramo: 0 antes de `a`, 1 después de `b`. */
 export const span = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 export const isWide = () => innerWidth >= 900;
-export const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
 /** Ajusta el lienzo a su tamaño en pantalla, con la densidad limitada para que vaya fluido. */
 export function fit(canvas: HTMLCanvasElement, maxDensity = 1.5) {

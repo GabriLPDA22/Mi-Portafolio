@@ -1,5 +1,5 @@
 /** Skull and Bones: por la ventana del camarote se llega al barco, cae la tormenta y el fuego abre la página. */
-import { Flames, drawFire, makeFire, type Fire } from './fire';
+import { createFire } from './fire';
 import { clamp, fit, isWide, smooth, span, type Scene } from './util';
 
 /** Ancho del dibujo de la pared y hueco de su ventana [x, y, ancho, alto], en unidades --u (SkullBones.astro). */
@@ -29,8 +29,8 @@ export function createShip(el: HTMLElement): Scene {
   const fireCanvas = $<HTMLCanvasElement>('.fire');
   const words = el.dataset.engraving!.toUpperCase().split('|');
 
-  let fire: Fire | null = null;
-  let flames: Flames | null = null;
+  let fire: ReturnType<typeof createFire> | undefined; // se crea al acercarse; null si no hay WebGL
+  let burning = false;
   let fireTime = 0;
   let flash = 0;
   let lastP = 0;
@@ -52,12 +52,18 @@ export function createShip(el: HTMLElement): Scene {
     const ctx = engraved.getContext('2d')!;
     ctx.scale(1.5, 1.5);
     const rows = isWide() ? [words.join(' ')] : words;
-    const size = isWide() ? w * 0.095 : w * 0.165;
+    const size = isWide() ? w * 0.088 : w * 0.165;
     ctx.font = `${size}px ${family}`;
     ctx.textAlign = 'center';
     ctx.fillStyle = '#f4b81c';
     rows.forEach((row, i) => ctx.fillText(row, w / 2, h / 2 + size * 0.36 + (i - (rows.length - 1) / 2) * size * 0.98));
     return engraved;
+  };
+
+  let fallback: { from: HTMLCanvasElement; url: string } | null = null;
+  const fallbackLabel = (from: HTMLCanvasElement) => {
+    if (fallback?.from !== from) fallback = { from, url: from.toDataURL() };
+    return fallback.url;
   };
 
   /** Travelling: la pared crece hacia la ventana y el barco la llena siempre. */
@@ -119,23 +125,24 @@ export function createShip(el: HTMLElement): Scene {
   };
 
   const burn = (p: number, dt: number) => {
-    const { ctx, w, h } = fit(fireCanvas);
-    ctx.clearRect(0, 0, w, h);
-    const k = span(p, 0.79, 0.97);
-    if (k <= 0) {
-      flames?.clear();
+    const progress = span(p, 0.77, 0.985);
+    if (p > 0.3 && fire === undefined) fire = createFire(fireCanvas);
+    if (progress <= 0) {
+      if (burning) fire?.clear();
+      burning = false;
+      if (fire === null) fireCanvas.style.opacity = '0';
       return;
     }
-    flames ??= new Flames();
-    fire ??= makeFire();
-    fire.x = w * 0.5;
-    fire.y = h * 0.52;
-    const end = Math.hypot(w, h) * 0.5 * 1.36;
-    const r = 3 + (end - 3) * Math.pow(k, 1.6);
+    burning = true;
     fireTime += dt;
-    drawFire(ctx, fire, r, fireTime, engraving(w, h), w, h);
-    if (k < 1 && r < end * 0.98) flames.emit(fire, r, fireTime, Math.round(dt * 60 * (isWide() ? 16 : 9)), w, h);
-    flames.draw(ctx, dt, fire, r, fireTime);
+    const label = engraving(fireCanvas.clientWidth, fireCanvas.clientHeight);
+    if (fire) {
+      fire.draw({ progress, time: fireTime, label });
+      return;
+    }
+    // Sin tarjeta gráfica: el rótulo aparece con un fundido
+    fireCanvas.style.background = `#0e0a07 url(${fallbackLabel(label)}) center / 100% 100%`;
+    fireCanvas.style.opacity = String(span(progress, 0.3, 0.55));
   };
 
   return {
