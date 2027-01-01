@@ -1,0 +1,424 @@
+---
+/**
+ * Skull and Bones Hispanos. Con el scroll se entra por la ventana del camarote, se llega al barco
+ * y el fuego abre lo que tiene dentro (scripts/scenes/ship.ts). Usa las letras de sbhispanos.com.
+ * Con movimiento reducido o sin JavaScript: el camarote quieto y las tres frases como un párrafo.
+ */
+import { getImage } from 'astro:assets';
+import Arrow from '@/components/Arrow.astro';
+import wall from '@/assets/scenes/pared.webp';
+import wallPhone from '@/assets/scenes/pared-sm.webp';
+import ship from '@/assets/scenes/capitan.webp';
+import shipPhone from '@/assets/scenes/capitan-sm.webp';
+import lamp from '@/assets/scenes/farol.webp';
+import flame from '@/assets/scenes/llama.webp';
+import buildPoster from '@/assets/scenes/p-build.webp';
+import bookPoster from '@/assets/scenes/p-libro.webp';
+import heraldPoster from '@/assets/scenes/p-heraldo.webp';
+import shipVideo from '@/assets/video/cap.mp4?url';
+import shipVideoPhone from '@/assets/video/cap-mv.mp4?url';
+import buildVideo from '@/assets/video/build.mp4?url';
+import bookVideo from '@/assets/video/libro.mp4?url';
+import heraldVideo from '@/assets/video/heraldo.mp4?url';
+import { getHome, LINKS, parts, plain } from '@/data/home';
+import type { Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { sbh } = getHome(locale);
+const poster = async (src: ImageMetadata) => (await getImage({ src, width: Math.min(960, src.width), format: 'webp', quality: 72 })).src;
+const videos = await Promise.all(
+  [
+    [buildVideo, buildPoster],
+    [bookVideo, bookPoster],
+    [heraldVideo, heraldPoster],
+  ].map(async ([video, image]) => ({ video: video as string, poster: await poster(image as ImageMetadata) })),
+);
+const flames = ['left:47.1%;top:38.9%;height:3.2%', 'left:49.1%;top:40.5%;height:2.8%;animation-delay:-1s', 'left:88.81%;top:40.14%;height:3%'];
+---
+
+<section class="sbh" id="proyectos" aria-labelledby="sbh-t">
+  <div class="scene film" data-scene="ship" data-engraving={sbh.engraving.join('|')}>
+    <div class="pin">
+      <div class="ship" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 900px)" srcset={ship.src} />
+          <img src={shipPhone.src} alt="" loading="lazy" decoding="async" />
+        </picture>
+        <video class="phone-only" data-src={shipVideoPhone} muted loop playsinline preload="none"></video>
+        <video class="wide-only" data-src={shipVideo} muted loop playsinline preload="none"></video>
+      </div>
+      <div class="bolt" aria-hidden="true"></div>
+      <canvas class="fill rain" aria-hidden="true"></canvas>
+      <div class="dim" aria-hidden="true"></div>
+      <div class="room" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 900px)" srcset={wall.src} />
+          <img class="wall" src={wallPhone.src} alt="" loading="lazy" decoding="async" />
+        </picture>
+        <div class="fires wide-only" style={`--flame:url(${flame.src})`}>{flames.map((f) => <b style={f} />)}</div>
+        <div class="lamp wide-only"><img src={lamp.src} alt="" loading="lazy" decoding="async" /></div>
+      </div>
+      <h2 class="liberty" id="sbh-t">Skull and Bones Hispanos</h2>
+      {sbh.says.map((s) => <p class="say liberty">{parts(s).map((p) => (p.strong ? <b>{p.text}</b> : p.text))}</p>)}
+      <canvas class="fill fire" aria-hidden="true"></canvas>
+    </div>
+  </div>
+
+  <div class="pad intro">
+    <p class="lead quiet">{sbh.says.map((s) => `${plain(s)}.`).join(' ')}</p>
+    {sbh.role && <p class="lead role"><b>{sbh.roleLabel}:</b> {sbh.role}</p>}
+    <p class="lead">{sbh.stack}</p>
+    <a class="btn" href={locale === 'en' ? LINKS.sbhEn : LINKS.sbh} target="_blank" rel="noopener" data-umami-event="ver-web">{sbh.cta} <Arrow /></a>
+  </div>
+
+  <div class="pad features">
+    {
+      sbh.features.map((f, i) => (
+        <article>
+          <div class="frame" role="img" aria-label={f.video}>
+            <video data-src={videos[i].video} data-poster={videos[i].poster} aria-hidden="true" muted loop playsinline preload="none" />
+            <noscript><img src={videos[i].poster} alt="" loading="lazy" /></noscript>
+          </div>
+          <div class="text">
+            <h3 class="liberty">{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  <p class="pad legal">{sbh.disclaimer}</p>
+</section>
+
+<style>
+  .sbh {
+    --btn: #f4b81c;
+    --btn-ink: #1a1006;
+    background: #0e0a07;
+    color: #fff6e6;
+  }
+  /* La letra del juego no tiene tildes ni eñes: las pone Anton, igual que en sbhispanos.com */
+  .liberty {
+    font-family: var(--font-liberty), var(--font-anton);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  .film {
+    --h: 430svh;
+  }
+  .film,
+  .film .pin {
+    background: #0e0a07;
+  }
+  .ship {
+    inset: 0;
+    will-change: transform;
+  }
+  .ship img,
+  .ship video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 80%;
+  }
+  .wide-only {
+    display: none;
+  }
+  .dim {
+    inset: 0;
+    background: linear-gradient(transparent 30%, #0a0705f2 82%);
+    opacity: 0;
+  }
+  .bolt {
+    inset: 0;
+    background: radial-gradient(90% 70% at 42% 12%, #dfeaff, #9db8dd55 55%, transparent);
+    mix-blend-mode: screen;
+    opacity: 0;
+  }
+  /* --u: unidad del dibujo de la pared. ship.ts usa las mismas medidas (8,6 y 25,92 de ancho) */
+  .room {
+    --u: calc(100vw / 8.6);
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100%;
+    transform-origin: 0 0;
+    will-change: transform, opacity;
+  }
+  .wall {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(var(--u) * 8.6);
+    height: calc(var(--u) * 10.8);
+    max-width: none;
+  }
+  .room::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--u) * 8.2);
+    height: 400vh;
+    background: linear-gradient(transparent, #0e0a07 calc(var(--u) * 2.4));
+  }
+  .fires {
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--u) * 20.8);
+  }
+  .fires b {
+    position: absolute;
+    aspect-ratio: 44/104;
+    translate: -50% -94%;
+    overflow: hidden;
+  }
+  .near .fires b::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4800%;
+    background: var(--flame) 0 0/100% 100%;
+    animation: flame 2.7s steps(48) infinite;
+    animation-delay: inherit;
+  }
+  .lamp {
+    position: absolute;
+    left: calc(var(--u) * 10.02);
+    top: calc(var(--u) * -0.9);
+    width: calc(var(--u) * 1.3);
+    transform-origin: 50% 0;
+  }
+  .near .lamp {
+    animation: sway 4.6s ease-in-out infinite alternate;
+  }
+  .lamp::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 82%;
+    width: 800%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, rgb(255 165 75 / 0.3), transparent);
+  }
+  h2 {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 13svh;
+    z-index: 2;
+    font-size: clamp(4rem, 20vw, 9rem);
+    color: #f4b81c;
+  }
+  .say {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 13svh;
+    z-index: 2;
+    font-size: clamp(2.5rem, 10.4vw, 4.6rem);
+    line-height: 1;
+    opacity: 0;
+  }
+  .say b {
+    font-weight: 400;
+    color: #f4b81c;
+  }
+  canvas {
+    pointer-events: none;
+  }
+  .fire {
+    z-index: 3;
+  }
+  .quiet {
+    display: none;
+  }
+
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px 48px;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 72px 84px;
+  }
+  .lead {
+    max-width: 36em;
+    font: 400 clamp(1.1rem, 1.7vw, 1.35rem) / 1.5 var(--font-sbh-serif);
+    color: #fff6e6d9;
+  }
+  .role {
+    flex: 1 1 100%;
+  }
+  .features {
+    display: grid;
+    gap: 64px;
+    padding-bottom: 88px;
+  }
+  .frame {
+    aspect-ratio: 8/5;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #17100b;
+  }
+  .frame video,
+  .frame :global(noscript img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 50%;
+  }
+  .text {
+    max-width: 32em;
+    padding-top: 18px;
+  }
+  .text h3 {
+    margin-bottom: 12px;
+    font-size: clamp(2.5rem, 4.5vw, 4.3rem);
+    line-height: 0.98;
+    color: #f4b81c;
+  }
+  .text p {
+    font: 400 1.1rem/1.55 var(--font-sbh-serif);
+  }
+  .legal {
+    padding-block: 22px;
+    font-size: 14px;
+    color: #fff6e6bf;
+    border-top: 1px solid rgb(255 246 230 / 0.18);
+  }
+
+  @media (min-width: 900px) {
+    .phone-only {
+      display: none;
+    }
+    .wide-only {
+      display: block;
+    }
+    .ship img,
+    .ship video {
+      object-position: 50% 60%;
+    }
+    .dim {
+      background: linear-gradient(90deg, #070a0fd9, #070a0f66 38%, transparent 62%);
+    }
+    .room {
+      --u: calc(100vw / 25.92);
+    }
+    .wall {
+      width: calc(var(--u) * 25.92);
+      height: calc(var(--u) * 20.8);
+    }
+    .room::after {
+      top: calc(var(--u) * 12);
+    }
+    h2 {
+      right: auto;
+      bottom: auto;
+      top: 17svh;
+      width: 4.6em;
+      font-size: 7.3vw;
+      text-shadow: 0 4px 24px #0009;
+    }
+    .say {
+      right: auto;
+      bottom: auto;
+      top: 50%;
+      translate: 0 -50%;
+      width: min(42vw, 8.4em);
+      font-size: clamp(3.4rem, 5.6vw, 7rem);
+    }
+    .features {
+      gap: 120px;
+      padding-bottom: 130px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    article:nth-child(2) {
+      grid-template-columns: 1fr 1.65fr;
+    }
+    article:nth-child(2) .frame {
+      order: 2;
+    }
+    .text {
+      padding: 0;
+    }
+  }
+  @media (max-height: 520px) {
+    h2 {
+      top: auto;
+      bottom: 10svh;
+      width: 5.2em;
+      font-size: 4.2rem;
+    }
+    .say {
+      width: min(70vw, 17em);
+      font-size: 1.9rem;
+    }
+  }
+
+  :global(html:not(.js)) video {
+    display: none;
+  }
+  :global(.still) .say,
+  :global(.still) .rain,
+  :global(.still) .bolt,
+  :global(.still) .fire {
+    display: none;
+  }
+  :global(.still) .quiet {
+    display: block;
+    flex: 1 1 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .frame {
+        animation: open linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 42%;
+      }
+      .frame video {
+        animation: settle linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 42%;
+      }
+    }
+  }
+  @keyframes flame {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes sway {
+    from {
+      rotate: -3deg;
+    }
+    to {
+      rotate: 3deg;
+    }
+  }
+  @keyframes open {
+    from {
+      clip-path: inset(16% 22% 16% 22% round 28px);
+    }
+    to {
+      clip-path: inset(0 round 12px);
+    }
+  }
+  @keyframes settle {
+    from {
+      scale: 1.3;
+    }
+  }
+</style>

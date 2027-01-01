@@ -1,285 +1,137 @@
 ---
 /**
- * Cabecera: franja de plano con la marca, navegación por hojas numeradas (la hoja visible se
- * marca sola), idioma y CTA. Una regla violeta en el borde inferior muestra el progreso de
- * lectura. En móvil/tablet, índice de hojas a pantalla completa.
+ * Barra: marca, secciones (desde 900 px), pausa de animaciones, idioma y CV. Se esconde al bajar
+ * y vuelve al subir (scripts/header.ts). `solid` la pinta de verde desde el principio, para las
+ * páginas claras.
  */
 import { Image } from 'astro:assets';
-import Icon from './Icon.astro';
 import logo from '@/assets/img/logo-g.webp';
-import { getT, homePath, localePath, otherLocale, type Locale } from '@/i18n';
-import { SOCIALS } from '@/data/socials';
+import { getHome, LINKS } from '@/data/home';
+import { homePath, localePath, otherLocale, type Locale } from '@/i18n';
 
 interface Props {
   locale: Locale;
-  /** Ruta sin prefijo de idioma de la página actual, para el cambio de idioma. */
-  path?: string;
+  path: string;
+  solid?: boolean;
 }
-
-const { locale, path = '/' } = Astro.props;
-const t = getT(locale);
-const es = locale === 'es';
-const home = homePath(locale);
+const { locale, path, solid = false } = Astro.props;
+const { nav } = getHome(locale);
 const other = otherLocale(locale);
-// La 404 solo existe en español: el cambio de idioma lleva a la portada del otro idioma.
-const switchPath = path === '/404' ? '/' : path;
-
-// Mismo orden y número de hoja que en la portada (la 01 es la propia portada)
-const items = [
-  { id: 'proyectos', label: t.nav.projects },
-  { id: 'experiencia', label: es ? 'Experiencia' : 'Experience' },
-  { id: 'servicios', label: es ? 'Capacidades' : 'Skills' },
-  { id: 'sobre-mi', label: t.nav.about },
-].map((l, i) => ({ ...l, n: String(i + 2).padStart(2, '0'), href: `${home}#${l.id}` }));
-
-const langLabel = other === 'en' ? 'Read in English' : 'Leer en español';
-const labels = es ? { open: 'Abrir menú', close: 'Cerrar menú' } : { open: 'Open menu', close: 'Close menu' };
+const home = homePath(locale);
+const isHome = path === '/';
+const to = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
+// La 404 no tiene versión en inglés
+const otherHref = path === '/404' ? homePath(other) : localePath(other, path);
 ---
 
-<header class="site-header fixed inset-x-0 top-0 z-50 w-full" data-site-header>
-  <div data-header-bar class="header-bar relative">
-    <div class="container-main flex h-16 items-center justify-between gap-3">
-      <!-- Marca -->
-      <a
-        href={home}
-        data-home-link
-        class="flex min-w-0 items-center gap-2.5 py-2 text-[15px] font-semibold tracking-tight text-ink"
-        aria-label={es ? 'gabriel.codes — Gabriel Saiz, inicio' : 'gabriel.codes — Gabriel Saiz, home'}
-      >
-        <Image src={logo} alt="" height={28} widths={[28, 56]} sizes="28px" class="h-7 w-auto shrink-0" loading="eager" />
-        <span class="truncate">gabriel<span class="text-ink/65">.codes</span></span>
-      </a>
-
-      <!-- Navegación de escritorio: cada sección es una hoja del plano -->
-      <nav class="hidden items-stretch self-stretch lg:flex" aria-label={es ? 'Navegación principal' : 'Main navigation'}>
-        {
-          items.map((item) => (
-            <a href={item.href} data-nav-link={item.id} class="nav-link">
-              <span class="nav-n" aria-hidden="true">{item.n}</span>
-              {item.label}
-            </a>
-          ))
-        }
-      </nav>
-
-      <div class="flex shrink-0 items-center gap-2">
-        <a href={localePath(other, switchPath)} hreflang={other} data-lang-switch class="lang-btn" title={langLabel}>
-          <span class="text-ink">{locale.toUpperCase()}</span><span class="text-ink/45" aria-hidden="true">/</span><span class="text-ink/65">{other.toUpperCase()}</span>
-          <span class="sr-only" lang={other}> — {langLabel}</span>
-        </a>
-        <a href={`${home}#contacto`} class="btn btn-volt hidden !min-h-10 !px-4 !py-1.5 !text-[15px] sm:inline-flex">
-          {t.nav.contact}
-          <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} /></span>
-        </a>
-        <button
-          type="button"
-          data-menu-toggle
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          aria-label={labels.open}
-          data-label-open={labels.open}
-          data-label-close={labels.close}
-          class="menu-btn grid h-11 w-11 place-items-center lg:hidden"
-        >
-          <span class="burger" aria-hidden="true"><span></span><span></span></span>
+<header class:list={['nav', { up: solid }]} data-nav data-solid={solid ? '' : undefined}>
+  <a class="brand" href={isHome ? '#main-content' : home}>
+    <Image src={logo} alt="" width={38} height={38} densities={[1, 2]} loading="eager" />gabriel.codes
+  </a>
+  <nav aria-label={nav.label}>
+    <a class="wide" href={to('proyectos')}>{nav.projects}</a>
+    <a class="wide" href={to('experiencia')}>{nav.experience}</a>
+    <a class="wide" href={to('sobre-mi')}>{nav.about}</a>
+    {
+      isHome && (
+        <button type="button" class="pause" data-motion-toggle data-pause={nav.pause} data-play={nav.play} aria-label={nav.pause} title={nav.pause} hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path class="i-pause" d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z" />
+            <path class="i-play" d="M8 5l11 7-11 7z" />
+          </svg>
         </button>
-      </div>
-    </div>
-
-    <!-- Progreso de lectura: una regla de escala que se llena -->
-    <span class="header-progress" aria-hidden="true"></span>
-  </div>
-
-  <!-- Menú móvil: índice de hojas a pantalla completa -->
-  <div id="mobile-menu" data-menu data-open="false" inert aria-hidden="true" class="mobile-menu lg:hidden">
-    <div class="container-main flex h-full flex-col pb-8 pt-24">
-      <p class="note mb-3 text-ink/80">{es ? 'Índice de hojas' : 'Sheet index'}</p>
-      <nav aria-label={es ? 'Menú' : 'Menu'} class="flex flex-col border-t border-ink/30">
-        {
-          items.map((item, i) => (
-            <a href={item.href} class="menu-link group" style={`--i:${i}`}>
-              <span class="menu-n">{item.n}</span>
-              <span class="flex-1">{item.label}</span>
-              <Icon name="ArrowUpRight" class="h-6 w-6 text-line" strokeWidth={1.6} />
-            </a>
-          ))
-        }
-      </nav>
-      <div class="mt-auto flex flex-col gap-5 pt-10">
-        <a href={`${home}#contacto`} class="btn btn-volt w-full justify-between">
-          {es ? 'Hablemos' : "Let's talk"}
-          <span class="btn-icon"><Icon name="ArrowUpRight" class="h-4 w-4" strokeWidth={2.2} /></span>
-        </a>
-        <div class="flex items-center justify-between gap-4 text-[14px] text-ink/75">
-          <div class="flex gap-5">
-            {SOCIALS.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="-my-3 inline-flex min-h-11 items-center hover:text-line">{s.label}</a>)}
-          </div>
-          <span class="note">Zaragoza · {es ? 'Remoto' : 'Remote'}</span>
-        </div>
-      </div>
-    </div>
-  </div>
+      )
+    }
+    <a class="lang" href={otherHref} lang={other} hreflang={other} aria-label={`${other.toUpperCase()}, ${nav.other}`}>{other.toUpperCase()}</a>
+    <a class="cv wide" href={LINKS.cv} download data-umami-event="descargar-cv">{nav.cv}</a>
+  </nav>
 </header>
 
 <style>
-  .header-bar {
-    background: rgba(18, 13, 36, 0.94);
-    border-bottom: 1px solid var(--rule-strong);
-    transition: transform 0.5s var(--ease-out-expo);
-  }
-  /* Al bajar se esconde; al subir vuelve (lo decide motion.ts) */
-  :global(.site-header[data-hidden='true']) .header-bar {
-    transform: translateY(-100%);
-  }
-  .header-progress {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    transform-origin: left;
-    transform: scaleX(0);
-    will-change: transform;
-    background: var(--line);
-  }
-  .nav-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding-inline: 0.95rem;
-    border-left: 1px solid var(--rule);
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: rgba(236, 232, 248, 0.78);
-    transition:
-      color 0.2s ease,
-      background-color 0.2s ease;
-  }
-  .nav-link:last-child {
-    border-right: 1px solid var(--rule);
-  }
-  .nav-n {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 500;
-    color: var(--line);
-  }
-  .nav-link:hover {
-    color: var(--ink);
-    background: rgba(169, 154, 240, 0.06);
-  }
-  .nav-link[aria-current='true'] {
-    color: var(--paper);
-    background: var(--ink);
-  }
-  .nav-link[aria-current='true'] .nav-n {
-    color: #4b37a8;
-  }
-  .lang-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.2rem;
-    height: 2.75rem;
-    padding-inline: 0.7rem;
-    border: 1px solid var(--rule-strong);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    background: var(--color-sheet);
-    transition: border-color 0.2s ease;
-  }
-  .lang-btn:hover {
-    border-color: var(--line);
-  }
-  .menu-btn {
-    border: 1.5px solid var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .burger {
-    position: relative;
-    display: block;
-    width: 18px;
-    height: 10px;
-  }
-  .burger span {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: currentColor;
-    transition:
-      transform 0.4s var(--ease-out-expo),
-      top 0.4s var(--ease-out-expo);
-  }
-  .burger span:first-child {
-    top: 0;
-  }
-  .burger span:last-child {
-    top: 8px;
-  }
-  [aria-expanded='true'] .burger span:first-child {
-    top: 4px;
-    transform: rotate(45deg);
-  }
-  [aria-expanded='true'] .burger span:last-child {
-    top: 4px;
-    transform: rotate(-45deg);
-  }
-
-  .mobile-menu {
+  .nav {
     position: fixed;
-    inset: 0;
-    z-index: -1;
-    background-color: var(--paper);
-    background-image:
-      linear-gradient(var(--grid-major) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
-    background-size: 80px 80px;
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path 0.6s var(--ease-out-expo);
-  }
-  .mobile-menu[data-open='true'] {
-    clip-path: inset(0 0 0 0);
-  }
-  .menu-link {
+    inset: 0 0 auto;
+    z-index: 20;
     display: flex;
     align-items: center;
-    gap: 1rem;
-    border-bottom: 1px solid var(--rule-strong);
-    padding-block: 1rem;
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 10vw, 2.75rem);
-    font-weight: 750;
-    line-height: 1;
-    text-transform: uppercase;
-    color: var(--ink);
-    opacity: 0;
-    transform: translateY(12px);
+    justify-content: space-between;
+    height: 76px;
+    padding-inline: var(--gutter);
+    color: var(--color-cream);
     transition:
-      opacity 0.5s var(--ease-out-expo),
-      transform 0.6s var(--ease-out-expo);
+      translate 0.35s,
+      background 0.35s;
   }
-  .mobile-menu[data-open='true'] .menu-link {
-    opacity: 1;
-    transform: none;
-    transition-delay: calc(0.1s + var(--i) * 0.05s);
+  .nav.up {
+    background: var(--color-green);
   }
-  .menu-n {
-    width: 2rem;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--line);
+  .nav.off:not(:focus-within) {
+    translate: 0 -100%;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .mobile-menu,
-    .menu-link {
-      transition: none;
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  a {
+    font-weight: 550;
+    padding: 12px 0;
+    min-height: 44px;
+  }
+  .brand {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+  .brand img {
+    border-radius: 10px;
+  }
+  .lang {
+    min-width: 44px;
+    text-align: center;
+  }
+  .pause {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+  }
+  .pause[hidden] {
+    display: none;
+  }
+  .pause svg {
+    width: 20px;
+    height: 20px;
+  }
+  .pause[data-paused] .i-pause,
+  .pause:not([data-paused]) .i-play {
+    display: none;
+  }
+  .wide {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    nav {
+      gap: 30px;
+    }
+    .pause,
+    .lang {
+      margin-inline: -8px;
+    }
+    .wide {
+      display: block;
+    }
+    .cv {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 18px;
+      border-radius: 10px;
+      background: var(--color-gold);
+      color: var(--color-gold-ink);
     }
   }
 </style>

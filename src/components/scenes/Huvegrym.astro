@@ -1,0 +1,202 @@
+---
+/**
+ * Huvegrym: los bailarines dejan estela, el logotipo se vuelve ventana y detrás siguen bailando.
+ * Casi todo es CSS con --p; scripts/scenes/dance.ts solo coloca el hueco del logotipo.
+ */
+import Arrow from '@/components/Arrow.astro';
+import { HUVEGRYM } from '@/data/huvegrym-media';
+import { HUVEGRYM_LOGO } from '@/data/huvegrym-logo';
+import { getHome, LINKS } from '@/data/home';
+import type { Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { huvegrym } = getHome(Astro.props.locale);
+/** Estela: desplazamiento (%) y opacidad de cada copia. */
+const echoes = [[-96, 0.1], [88, 0.12], [-64, 0.2], [58, 0.22], [-32, 0.36], [29, 0.36]];
+const { stage, stageTall, dancers, video } = HUVEGRYM;
+---
+
+<section class="scene dance" data-scene="dance" aria-labelledby="huvegrym-t">
+  <div class="pin">
+    <div class="layer back">
+      <picture>
+        <source media="(min-width: 900px) and (orientation: landscape)" srcset={stage.src} />
+        <img src={stageTall.src} alt="" loading="lazy" decoding="async" />
+      </picture>
+    </div>
+    <svg class="mark" viewBox="4.38 0.3 1366.21 443.7" aria-hidden="true"><path id="huvegrym-logo" d={HUVEGRYM_LOGO}></path></svg>
+    <div class="layer front">
+      {echoes.map(([d, o]) => <img class="echo" style={`--d:${d};--o:${o}`} src={dancers.src} alt="" loading="lazy" decoding="async" />)}
+      <img src={dancers.src} alt={huvegrym.photoAlt} loading="lazy" decoding="async" />
+    </div>
+    <video data-src={video} muted loop playsinline preload="none" aria-hidden="true"></video>
+    <svg class="veil" aria-hidden="true">
+      <defs>
+        <mask id="huvegrym-window" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+          <rect width="100%" height="100%" fill="#fff"></rect>
+          <g data-hole><use href="#huvegrym-logo" transform="translate(-4.38 -.3)" fill="#000"></use></g>
+        </mask>
+      </defs>
+      <rect width="100%" height="100%" fill="#0c0b0a" mask="url(#huvegrym-window)"></rect>
+    </svg>
+    <div class="text">
+      <h2 class="sr-only" id="huvegrym-t">Huvegrym</h2>
+      <p>{huvegrym.lead}</p>
+      <a class="btn" href={LINKS.huvegrym} target="_blank" rel="noopener" data-umami-event="ver-web">{huvegrym.cta} <Arrow /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dance {
+    --h: 400svh;
+    --btn: #e2c794;
+    --btn-ink: #14100a;
+    /* Tramos de la escena: a = entran, b = se va el rótulo, m = se recoloca, c = texto final */
+    --a: clamp(0, var(--p) / 0.3, 1);
+    --b: clamp(0, (var(--p) - 0.34) / 0.07, 1);
+    --m: clamp(0, (var(--p) - 0.34) / 0.46, 1);
+    --c: clamp(0, (var(--p) - 0.8) / 0.12, 1);
+    /* Encuadre: ancho del logotipo, su altura al principio y al final, y dónde va la pareja */
+    --lw: 84;
+    --ww: min(var(--lw) * 1vw, 1180px);
+    --ly: 30%;
+    --fy: 42%;
+    --ar: 0.947;
+    --fl: 21.905%;
+    --fw: 56.072%;
+    color: #efe8dc;
+  }
+  .dance,
+  .pin {
+    background: #0c0b0a;
+  }
+  .layer {
+    left: 50%;
+    bottom: 0;
+    width: max(100%, min(100svh * var(--ar), 135vw));
+    aspect-ratio: var(--ar);
+    translate: -50% 0;
+    pointer-events: none;
+  }
+  .layer img {
+    max-width: none;
+  }
+  .back {
+    scale: calc(1.14 - 0.14 * var(--a));
+  }
+  .back img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mask-image: linear-gradient(transparent, #000 14%);
+  }
+  .front {
+    transform-origin: 50% 100%;
+    scale: calc(1.2 - 0.2 * var(--a));
+  }
+  .front img {
+    position: absolute;
+    left: var(--fl);
+    top: 5.975%;
+    width: var(--fw);
+    height: auto;
+    transform-origin: 48% 96%;
+  }
+  .front .echo {
+    opacity: calc(var(--o) * var(--a) * (1 - var(--b)));
+    transform: translateX(calc(var(--d) * var(--a) * 1%)) rotate(calc(var(--d) * var(--a) * 0.16deg));
+    filter: brightness(1.25);
+  }
+  .mark {
+    left: 50%;
+    top: calc(var(--ly) + (var(--fy) - var(--ly)) * var(--m));
+    width: var(--ww);
+    max-width: none;
+    translate: calc(-50% + 2.5%) -50%;
+    fill: #efe8dc;
+    scale: calc(1.06 - 0.06 * var(--a));
+    opacity: calc(1 - var(--b) + 0.24 * var(--c));
+  }
+  video {
+    inset: -16% 0 auto;
+    width: 100%;
+    height: 112%;
+    object-fit: cover;
+    filter: contrast(1.3) brightness(1.45);
+    opacity: clamp(0, (var(--p) - 0.5) / 0.16, 1);
+  }
+  .veil {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+  }
+  .text {
+    left: var(--gutter);
+    right: var(--gutter);
+    top: calc(var(--fy) + var(--ww) * 0.1624 + var(--gap, 34px));
+    display: grid;
+    gap: 20px;
+    justify-items: center;
+    text-align: center;
+    opacity: var(--c);
+    translate: 0 calc(26px * (1 - var(--c)));
+  }
+  .text p {
+    max-width: 25em;
+    font: 400 clamp(1.35rem, 2.7vw, 2.3rem) / 1.22 var(--font-display);
+    text-wrap: balance;
+  }
+  @media (min-width: 900px) and (orientation: landscape) {
+    .dance {
+      --lw: 90;
+      --ww: min(var(--lw) * 1vw, 1180px, 125svh);
+      --ly: 46%;
+      --fy: 36%;
+      --ar: 1.5784;
+      --fl: 32.643%;
+      --fw: 33.643%;
+    }
+    .layer {
+      top: 50%;
+      bottom: auto;
+      width: max(100%, 100svh * var(--ar));
+      translate: -50% -50%;
+    }
+    .back img {
+      mask-image: none;
+    }
+  }
+  @media (max-height: 520px) {
+    .dance {
+      --ww: min(84vw, 92svh);
+      --fy: 29%;
+      --gap: 14px;
+    }
+    .text {
+      gap: 10px;
+    }
+    .text p {
+      max-width: 32em;
+      font-size: 1.15rem;
+    }
+  }
+
+  /* Quieta: la foto con el rótulo y el texto encima */
+  :global(.still) .dance {
+    --p: 0.3;
+  }
+  :global(.still) video {
+    display: none;
+  }
+  :global(.still) .text {
+    inset: auto 0 0;
+    padding: 110px var(--gutter) 44px;
+    opacity: 1;
+    translate: none;
+    background: linear-gradient(transparent, #0c0b0a 55%);
+  }
+</style>

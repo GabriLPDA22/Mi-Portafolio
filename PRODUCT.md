@@ -18,37 +18,37 @@ Personal portfolio of Gabriel Saiz de la Maza Bajo, full-stack developer (C#/.NE
 
 ## Positioning
 
-"De la API a la App Store": one person who has shipped a full product end to end (ARCH: iOS app, .NET 9 API, admin panel, payments, real time) and automated store releases for others (Deveco.it), not only websites. He also built BUG RUN, a hidden arcade mini-game on this site with a hardened global leaderboard backend; it is the one thing on the site that is unmistakably his.
+"De la API a la App Store": one person who has shipped a full product end to end (ARCH: iOS app, .NET 9 API, admin panel, payments, real time) and automated store releases for others (Deveco.it), not only websites. He also built Skull and Bones Hispanos (sbhispanos.com), a community website with its own build calculator, notebook, animated illustrations and team panel.
 
 ## Operating Context
 
 - Visitors skim on phones first; desktop review happens later in the hiring funnel.
 - Recruiters compare many portfolios quickly; most look alike (dark template, gradients, bento grids).
-- Deployed as a static Astro build to Hostinger (`dist/` → `public_html/`), with PHP endpoints for the contact form (`/api/contact.php`) and the BUG RUN ranking (`/api/scores.php`).
+- Deployed as a static Astro build to Hostinger (`dist/` → `public_html/`), with one PHP endpoint for the contact form (`/api/contact.php`).
 
 ## Capabilities and Constraints
 
 - Astro 7 + Tailwind v4 + TypeScript, static output; bilingual ES/EN with shared components; markdown and llms.txt versions for AI agents.
 - Contact form: own PHP endpoint with Cloudflare Turnstile, honeypot and per-IP limits. The email must never appear in plain text in HTML (obfuscated at build time).
 - Hard requirements set by the owner: **Lighthouse 100** (mobile first), **WCAG AA accessibility**, strong technical SEO, `prefers-reduced-motion` respected.
-- BUG RUN loads on demand (Konami code or "Play" button) and must not weigh on initial load.
-- Never publish: English level, NIF/DNI, phone number. Never invent data or claims.
+- Scenes (ship, cloister, dance) load after the page and only run while visible; a header button pauses them.
+- Never publish: English level, NIF/DNI, phone number, what he was paid for any job. Never invent data or claims.
 
 ## Brand Commitments
 
 - Name and handle: Gabriel Saiz / "gabriel.codes" wordmark, domain gabrielcodes.dev, logo mark in `src/assets/img/logo-g.webp` and `public/img/brand-mark*.png`.
-- Violet is the brand colour (chosen by the owner; keep it as the brand hue, though how it is used is open).
-- The pixel mascot ("monigote") and BUG RUN game are his own creations and part of the identity.
-- The ARCH icon belongs to ARCH; the current ARCH Android build and welcome screen were made by another team after he left: never attribute them to him.
+- Green `#0e4a3c` with gold buttons `#ffd9a0`, Young Serif + Hanken Grotesk (chosen by the owner; no violet). See DESIGN.md.
+- The mascot, the mini-game and the client site removed in this redesign must not come back or be mentioned.
+- Only the ARCH icon is used; the current ARCH Android build and welcome screen were made by another team after he left: never attribute them to him.
 - Voice: direct, honest, concrete; Spanish first.
 
 ## Evidence on Hand
 
-- **ARCH** (Oxford University community platform), App Store: https://apps.apple.com/us/app/the-arch/id6753820007. His role: iOS app (React Native + Expo), .NET 9 API + PostgreSQL, SignalR chat, Stripe subscriptions and in-app purchases, Apple Wallet tickets, Vue 3 admin panel, in a two-person team. Challenge: his first release with Apple, many undocumented bumps in publishing, solved until live. Assets: `src/assets/img/projects/arch.webp`, `src/assets/img/arch-icon.webp`.
+- **ARCH** (Oxford University community platform), App Store: https://apps.apple.com/us/app/the-arch/id6753820007. His role: iOS app (React Native + Expo), .NET 9 API + PostgreSQL, SignalR chat, Stripe subscriptions and in-app purchases, Apple Wallet tickets, Vue 3 admin panel, in a two-person team. Challenge: his first release with Apple, many undocumented bumps in publishing, solved until live. Asset: `src/assets/scenes/arch.webp` (icon).
 - **Deveco.it** (2026): 2 React Native apps (Expo EAS) and 2 Flutter apps (Codemagic) published to App Store and Google Play; fully automated CI/CD.
 - **GOLIVE Services** (2024–2025, dual training): PHP/Symfony projects, WordPress/Joomla maintenance, AWS (instances, domains, SSL).
-- **Huvegrym** (dance school website, huvegrym.es) and **Tarot Divinidad 000** (Astro site with Calendly + Google Calendar + WhatsApp bookings, divinidad000.com). Role/challenge details for these two are not yet provided: do not invent them.
-- **BUG RUN**: canvas mini-game with global ranking (single-use run tokens, per-IP limits, transactions, migrations, name filter).
+- **Skull and Bones Hispanos** (sbhispanos.com): unofficial community website, ES/EN. The code is private: never link it. Built with a colleague; who did what is not confirmed yet: do not state it (`sbh.role` in `src/data/home.ts`).
+- **Huvegrym** (contemporary dance **company**, not a school, huvegrym.es): website. Their photos and video need their permission before publishing (`src/data/huvegrym-media.ts`).
 - Education: DAW and SMR (Spanish vocational degrees). Photo: `src/assets/img/Yo.webp`. CV: `public/cv/Gabriel-Saiz-CV.pdf`.
 - Absent (must not be fabricated): testimonials, user counts, revenue, metrics for client sites.
 

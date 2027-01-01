@@ -5,7 +5,7 @@
  * privacidad deja de mencionarla (PrivacyContent.astro).
  *
  * Eventos que se cuentan (atributos data-umami-event en los enlaces y botones):
- * descargar-cv, linkedin, github, email, app-store, ver-web, jugar-bug-run, contacto-enviado.
+ * descargar-cv, linkedin, github, app-store, ver-web, contacto-enviado.
  */
 export const UMAMI_WEBSITE_ID = 'f5e64686-39b5-4eab-b081-a3c40d3f242c';
 

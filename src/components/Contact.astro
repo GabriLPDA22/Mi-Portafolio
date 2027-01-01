@@ -1,242 +1,219 @@
 ---
 /**
- * Contacto: tarjeta grande con titular, email copiable, redes y el formulario.
- * El formulario va a nuestro propio endpoint (public/api/contact.php) con Cloudflare Turnstile,
- * honeypot y límites por IP; la lógica de envío está en src/scripts/ui.ts. El email nunca va en
- * claro en el HTML (ver src/lib/email.ts).
+ * ¿Hablamos?: una carta con huecos. Se envía a public/api/contact.php con Turnstile y campo trampa
+ * (scripts/contact.ts). El email de Gabriel no aparece aquí: la web solo lo monta en las páginas legales.
  */
-import Icon from './Icon.astro';
-import SectionHead from './ui/SectionHead.astro';
-import Email from './ui/Email.astro';
-import { SOCIALS } from '@/data/socials';
-import { CONTACT_ENDPOINT, CONTACT_PROJECTS, TURNSTILE_SITE_KEY } from '@/data/contact';
-import { EMAIL_ENCODED } from '@/lib/email';
-import { getT, type Locale } from '@/i18n';
-import { getPro } from '@/lib/pro-content';
+import { CONTACT_ENDPOINT, CONTACT_REASONS, TURNSTILE_SITE_KEY } from '@/data/contact';
+import { getHome, LINKS } from '@/data/home';
+import type { Locale } from '@/i18n';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const t = getT(locale);
-const es = locale === 'es';
-const f = t.contact.form;
-
-const badges = [
-  { icon: 'Clock', text: t.contact.badges.response },
-  { icon: 'Briefcase', text: t.contact.badges.free },
-  { icon: 'MapPin', text: t.contact.badges.noCommitment },
-];
-const options = CONTACT_PROJECTS;
-const msg = es
-  ? {
-      failed: 'No se ha podido enviar el mensaje. Inténtalo de nuevo o escríbeme al email de esta sección.',
-      captcha: 'No hemos podido comprobar que no eres un bot. Vuelve a intentarlo.',
-      rate: 'Has enviado varios mensajes seguidos. Prueba un poco más tarde o escríbeme por email.',
-      links: 'El mensaje tiene demasiados enlaces. Quita alguno y vuelve a enviarlo.',
-      invalid: 'Revisa los datos: nombre, un email válido y un mensaje de al menos 10 caracteres.',
-    }
-  : {
-      failed: 'Your message could not be sent. Please try again or email me at the address in this section.',
-      captcha: 'We could not verify you are not a bot. Please try again.',
-      rate: 'You have sent several messages in a row. Please try again later or email me.',
-      links: 'Your message has too many links. Remove some and send it again.',
-      invalid: 'Check your details: a name, a valid email and a message of at least 10 characters.',
-    };
-const label = 'note mb-1 block text-ink/80';
+const { contact: c, nav } = getHome(locale);
 ---
 
-<section id="contacto" class="section !pb-12" aria-labelledby="contacto-title">
-  <div class="container-main">
-    <SectionHead id="contacto-title" sheet={6} label={es ? 'Contacto' : 'Contact'} title={t.contact.headline} lead={getPro(locale).contact.lead} />
+<section
+  class="pad"
+  id="contacto"
+  aria-labelledby="contacto-t"
+  data-contact
+  data-sitekey={TURNSTILE_SITE_KEY}
+  data-locale={locale}
+  data-errors={JSON.stringify(c.errors)}
+>
+  <h2 class="title" id="contacto-t" data-reveal>{c.title}</h2>
 
-    <div class="mt-12 grid gap-8 sm:mt-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
-        <!-- Contacto directo -->
-        <div class="flex flex-col gap-6">
-          <div class="sheet crop p-5 sm:p-6">
-            <Email
-              event="email"
-              fallback={es ? 'Ver email' : 'Show email'}
-              href="#contacto-form"
-              class="block break-all text-[clamp(1.1rem,3.6vw,1.35rem)] font-semibold tracking-tight text-ink hover:text-line"
-            />
-            <p class="note mt-1.5 text-ink/80">{es ? 'O escríbeme directamente' : 'Or email me directly'}</p>
-            <div class="mt-5 flex gap-2">
-              <Email label="Email" event="email" href="#contacto-form" class="btn btn-volt flex-1 !min-h-11 !py-2 !text-[15px]">
-                <Icon name="Mail" class="h-4 w-4" />
-              </Email>
-              <button
-                type="button"
-                data-copy-email={EMAIL_ENCODED}
-                data-copied={es ? '¡Copiado!' : 'Copied!'}
-                class="btn btn-ghost flex-1 !min-h-11 !px-4 !py-2 !text-[15px]"
-              >
-                <Icon name="Copy" class="h-4 w-4" />
-                <span data-copy-label>{es ? 'Copiar' : 'Copy'}</span>
-              </button>
-            </div>
-          </div>
+  <form class="letter" action={CONTACT_ENDPOINT} method="POST">
+    <label>{c.hello}{' '}<input class="gap" name="name" autocomplete="name" placeholder={c.namePlaceholder} required minlength="2" maxlength="100" /></label>
+    {c.because}
+    <fieldset>
+      <legend class="sr-only">{c.reasonLabel}</legend>
+      {
+        CONTACT_REASONS.map((r, i) => (
+          <label class="reason">
+            <input type="radio" name="project" value={r} checked={i === 0} />
+            <span>{c.reasons[r]}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <label><span class="sr-only">{c.messageLabel}</span><textarea class="gap" name="message" rows="1" minlength="10" maxlength="5000" placeholder={c.messagePlaceholder} required></textarea></label>
+    <label>{c.reply}{' '}<input class="gap mail" type="email" name="email" autocomplete="email" placeholder={c.emailPlaceholder} required maxlength="254" /></label>
 
-          <ul class="tb">
-            {
-              badges.map((b) => (
-                <li class="flex items-center gap-3 bg-sheet">
-                  <Icon name={b.icon} class="h-4 w-4 shrink-0 text-line" />
-                  <span class="text-[15px] font-semibold text-ink">{b.text}</span>
-                </li>
-              ))
-            }
-          </ul>
+    <!-- Trampa para bots: una persona no la ve ni la rellena; si llega con texto, el servidor la descarta -->
+    <div class="trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
 
-          <ul class="sheet">
-            {
-              SOCIALS.map((s) => (
-                <li class="border-b border-ink/20 last:border-b-0">
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" data-umami-event={s.label.toLowerCase()} class="group flex min-h-[3.25rem] items-center gap-3.5 px-4 py-3 transition-colors hover:bg-line/[0.06]">
-                    <Icon name={s.icon} class="h-5 w-5 text-line" strokeWidth={1.7} />
-                    <span class="flex-1 text-[15px] font-semibold text-ink">{s.label}</span>
-                    <Icon name="ArrowUpRight" class="h-4 w-4 text-ink/70 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-
-        <!-- Formulario -->
-        <div
-          id="contacto-form"
-          data-contact
-          data-sitekey={TURNSTILE_SITE_KEY}
-          data-locale={locale}
-          data-msg-required={f.error}
-          data-msg-failed={msg.failed}
-          data-msg-captcha={msg.captcha}
-          data-msg-rate={msg.rate}
-          data-msg-links={msg.links}
-          data-msg-invalid={msg.invalid}
-          class="sheet crop relative scroll-mt-24 p-5 sm:p-8"
-        >
-          <div data-contact-success hidden class="flex flex-col items-center py-14 text-center" role="status">
-            <span class="stamp !rotate-[-4deg] !text-[20px]">{es ? 'Recibido' : 'Received'}</span>
-            <h3 class="h3 mt-7 text-[2rem]">{f.success.title}</h3>
-            <p class="mt-2 text-[15px] text-ink/75">{f.success.message}</p>
-            <button type="button" data-contact-again class="btn btn-ghost mt-8">{f.success.again}</button>
-          </div>
-
-          <form action={CONTACT_ENDPOINT} method="POST" class="flex flex-col gap-5">
-            <div class="border-b border-ink/30 pb-4">
-              <div class="flex items-baseline justify-between gap-3">
-                <h3 class="h3 text-[2rem]">{f.title}</h3>
-                <span class="note shrink-0 text-line">{es ? 'Solicitud' : 'Request'} 6.1</span>
-              </div>
-              <p class="mt-1.5 text-[15px] text-ink/80">{f.description}</p>
-            </div>
-            <div class="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label for="name" class={label}>{f.name}</label>
-                <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" class="field" placeholder={es ? 'Tu nombre' : 'Your name'} />
-              </div>
-              <div>
-                <label for="email" class={label}>{f.email}</label>
-                <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" class="field" placeholder={es ? 'tu@email.com' : 'you@email.com'} />
-              </div>
-            </div>
-            <div>
-              <label for="project" class={label}>{f.project}</label>
-              <div class="relative">
-                <select id="project" name="project" class="field appearance-none pr-10">
-                  <option value="">{f.projectOptions.select}</option>
-                  {options.map((o) => <option value={o}>{f.projectOptions[o]}</option>)}
-                </select>
-                <Icon name="ChevronDown" class="pointer-events-none absolute right-1 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/70" />
-              </div>
-            </div>
-            <div>
-              <label for="message" class={label}>{f.message}</label>
-              <textarea id="message" name="message" required minlength="10" maxlength="5000" rows="5" aria-describedby="message-hint" class="field resize-none" placeholder={f.messagePlaceholder}></textarea>
-              <p id="message-hint" class="note mt-2 text-ink/80">{es ? 'Mínimo 10 caracteres.' : 'At least 10 characters.'}</p>
-            </div>
-
-            <!-- Trampa para bots (honeypot): una persona no la ve ni la rellena; si llega con texto, se descarta -->
-            <div class="hp" aria-hidden="true">
-              <label for="website">Website</label>
-              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
-            </div>
-
-            <!-- Cloudflare Turnstile: se carga al tocar el formulario y solo se ve si pide interacción -->
-            <div data-turnstile class="empty:hidden"></div>
-            <noscript>
-              <p class="text-[14px] text-ink/75">
-                {es ? 'El formulario necesita JavaScript. También puedes escribirme por LinkedIn.' : 'The form needs JavaScript. You can also reach me on LinkedIn.'}
-              </p>
-            </noscript>
-
-            <div data-contact-error hidden role="alert" class="flex items-center gap-2 border-2 border-red bg-red/[0.06] px-4 py-3 text-[14px] font-medium text-red">
-              <Icon name="AlertCircle" class="h-4 w-4 flex-shrink-0" />
-              <span data-error-text></span>
-            </div>
-
-            <button type="submit" class="btn btn-volt w-full justify-between disabled:cursor-not-allowed disabled:opacity-60">
-              <span data-idle class="flex items-center gap-2">{f.send}</span>
-              <span data-loading hidden class="flex items-center gap-2">
-                <Icon name="Loader2" class="h-4 w-4 animate-spin" />
-                {f.sending}
-              </span>
-              <span class="btn-icon"><Icon name="Send" class="h-4 w-4" strokeWidth={2.2} /></span>
-            </button>
-          </form>
-        </div>
+    <div class="end">
+      <!-- Turnstile se carga al tocar la carta y solo se ve si pide algo -->
+      <div class="check" data-turnstile></div>
+      <button class="btn" type="submit" data-send data-sending={c.sending}>{c.send}</button>
+      <a href={LINKS.cv} download data-umami-event="descargar-cv">{nav.cv}</a>
+      <a href={LINKS.linkedin} target="_blank" rel="noopener" data-umami-event="linkedin">LinkedIn</a>
+      <a href={LINKS.github} target="_blank" rel="noopener" data-umami-event="github">GitHub</a>
+      <p class="error" role="alert" data-error></p>
+      <noscript><p class="error">{c.noJs}</p></noscript>
     </div>
+  </form>
+
+  <div class="letter" data-sent tabindex="-1" hidden>
+    <h3>{c.sentTitle}</h3>
+    <p>{c.sentText}</p>
+    <div class="end"><button class="btn" type="button" data-again>{c.again}</button></div>
   </div>
 </section>
 
 <style>
-  .hp {
+  section {
+    padding-block: 72px 56px;
+    background: var(--color-green);
+    color: var(--color-cream);
+  }
+  h2 {
+    font-size: calc((100vw - 2 * var(--gutter)) / 5.85);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    margin-left: -0.02em;
+  }
+  .letter {
+    max-width: 25em;
+    margin-top: 30px;
+    font: 400 clamp(1.45rem, 2.9vw, 2.7rem) / 1.75 var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  [data-sent]:focus {
+    outline: 0;
+  }
+  [data-sent] p {
+    font-size: 0.7em;
+    line-height: 1.4;
+  }
+  h3 {
+    color: var(--color-gold);
+  }
+  fieldset {
+    display: inline;
+  }
+  .gap {
+    min-width: 7.2em;
+    max-width: 100%;
+    padding: 2px 4px;
+    line-height: 1.3;
+    color: var(--color-gold);
+    border-bottom: 2px solid rgb(255 217 160 / 0.65);
+    field-sizing: content;
+    vertical-align: baseline;
+    transition: border-color 0.2s;
+  }
+  .gap::placeholder {
+    color: rgb(255 217 160 / 0.75);
+    opacity: 1;
+  }
+  .gap:focus {
+    outline: 0;
+    border-color: var(--color-gold);
+    box-shadow: 0 2px 0 var(--color-gold);
+  }
+  .gap:user-invalid {
+    border-bottom-style: dashed;
+  }
+  .mail {
+    min-width: 8em;
+  }
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 1.7em;
+    resize: none;
+    margin: 10px 0 12px;
+  }
+  .reason {
+    position: relative;
+    display: inline-block;
+    margin-right: 0.42em;
+  }
+  .reason input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .reason span {
+    display: inline-block;
+    padding: 0.1em 0.4em 0.14em;
+    line-height: 1.2;
+    color: var(--color-gold);
+    border-radius: 9px;
+    box-shadow: inset 0 0 0 1.5px rgb(255 217 160 / 0.65);
+    transition: background 0.2s;
+  }
+  .reason input:checked + span {
+    background: var(--color-gold);
+    color: var(--color-gold-ink);
+  }
+  .reason input:focus-visible + span {
+    outline: 3px solid currentColor;
+    outline-color: var(--color-cream);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) {
+    .reason:hover input:not(:checked) + span {
+      background: rgb(255 217 160 / 0.13);
+    }
+  }
+  .trap {
     position: absolute;
     left: -10000px;
     width: 1px;
     height: 1px;
     overflow: hidden;
   }
-  /* Campos como líneas de un formulario técnico: sin caja, una línea base de tinta */
-  .field {
-    width: 100%;
-    border: 0;
-    border-bottom: 1.5px solid rgba(236, 232, 248, 0.55);
-    border-radius: 0;
-    background: transparent;
-    padding: 0.55rem 0.1rem 0.6rem;
-    font-size: 16px;
-    color: var(--ink);
-    outline: none;
-    transition:
-      border-color 0.2s ease,
-      background-color 0.2s ease;
+  .end {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 26px;
+    align-items: center;
+    margin-top: 34px;
+    font: 400 1.05rem/1.4 var(--font-sans);
+    letter-spacing: 0;
   }
-  textarea.field {
-    border: 1.5px solid rgba(236, 232, 248, 0.55);
-    padding: 0.7rem 0.8rem;
-    line-height: 1.85rem;
-    /* Renglón al pie de cada línea de texto: el patrón empieza en la caja de contenido y se
-       desplaza con el texto */
-    background-image: repeating-linear-gradient(transparent 0 calc(1.85rem - 1px), rgba(169, 154, 240, 0.16) calc(1.85rem - 1px) 1.85rem);
-    background-origin: content-box;
-    background-clip: content-box;
-    background-attachment: local;
+  .end .btn {
+    min-height: 56px;
+    padding-inline: 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
   }
-  .field::placeholder {
-    color: rgba(236, 232, 248, 0.68);
+  .end .btn:disabled {
+    opacity: 0.7;
+    cursor: progress;
   }
-  .field:user-invalid {
-    border-color: #ff8a7a;
+  .end a {
+    padding: 10px 0;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
-  .field:focus {
-    border-color: var(--line);
-    background-color: rgba(169, 154, 240, 0.05);
+  .check {
+    flex: 1 1 100%;
   }
-  .field:focus-visible {
-    outline: 2px solid var(--line);
-    outline-offset: 2px;
+  .check:empty {
+    display: none;
+  }
+  .error {
+    flex: 1 1 100%;
+    font: 600 1.05rem/1.4 var(--font-sans);
+    color: var(--color-gold);
+  }
+  .error:empty {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    section {
+      padding-block: 110px 72px;
+    }
   }
 </style>

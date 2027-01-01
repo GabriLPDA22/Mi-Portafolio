@@ -1,8 +1,7 @@
 <?php
 /**
- * Plantilla de configuración del servidor: ranking de BUG RUN (api/scores.php) y formulario de
- * contacto (api/contact.php).
- * Las tablas se crean y actualizan solas (migraciones en public/api/scores.php): solo hace falta la base de datos vacía.
+ * Plantilla de configuración del servidor para el formulario de contacto (api/contact.php).
+ * La base de datos solo guarda los límites de envío por IP; la tabla se crea sola.
  * Copiar a la carpeta de inicio de la cuenta de Hostinger (un nivel POR ENCIMA de public_html),
  * con el nombre arcade-config.php, y rellenar los datos. Nunca subirla al repositorio.
  */

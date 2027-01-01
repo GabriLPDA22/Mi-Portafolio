@@ -1,8 +1,8 @@
 /**
  * Genera todos los recursos de marca a partir del logo original (brand/logo-g.png, la G de cinta
- * violeta con fondo transparente):
+ * con fondo transparente), pasado a dorado para la web verde:
  *   - public/img/brand-mark.png            logo suelto, transparente (512 px)
- *   - public/img/brand-mark-on-dark.png    logo sobre grafito con halo violeta (512 px)
+ *   - public/img/brand-mark-on-dark.png    logo sobre verde oscuro (512 px)
  *   - public/icon.png, apple-touch-icon.png iconos de app (512 / 180 px, PNG con paleta)
  *   - public/favicon.ico, favicon-96.png    favicons
  *   - src/assets/img/logo-g.webp            logo de la cabecera
@@ -13,7 +13,24 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const src = `${root}brand/logo-g.png`;
+
+/** Dorado de la web: cada tono del original pasa a su luz en esta escala (sombra → luz). */
+const GOLD = [[38, 24, 12], [122, 78, 36], [205, 150, 88], [255, 217, 160], [255, 246, 226]];
+const gild = async (file) => {
+  const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const light = (i) => 0.35 * data[i] + 0.5 * data[i + 1] + 0.15 * data[i + 2];
+  const lights = [];
+  for (let i = 0; i < data.length; i += 4) if (data[i + 3] > 200) lights.push(light(i));
+  lights.sort((a, b) => a - b);
+  const [lo, hi] = [lights[Math.floor(lights.length * 0.02)], lights[Math.floor(lights.length * 0.98)]];
+  for (let i = 0; i < data.length; i += 4) {
+    const t = Math.min(1, Math.max(0, (light(i) - lo) / (hi - lo))) * (GOLD.length - 1);
+    const k = Math.min(GOLD.length - 2, Math.floor(t));
+    for (let c = 0; c < 3; c++) data[i + c] = GOLD[k][c] + (GOLD[k + 1][c] - GOLD[k][c]) * (t - k);
+  }
+  return sharp(data, { raw: info }).png().toBuffer();
+};
+const src = await gild(`${root}brand/logo-g.png`);
 const transparent = { r: 0, g: 0, b: 0, alpha: 0 };
 
 /** Logo centrado en un cuadrado de `size` px dejando `pad` (fracción) de margen. */
@@ -22,10 +39,10 @@ const fit = (size, pad = 0) => {
   return sharp(src).resize(inner, inner, { fit: 'contain', background: transparent }).png().toBuffer();
 };
 
-/** Logo sobre fondo grafito (#0c0c0f) con un halo violeta suave detrás. */
+/** Logo sobre verde oscuro, con un poco de luz detrás. */
 const onDark = async (size, pad) => {
   const bg = Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><defs><radialGradient id="r" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#7c3aed" stop-opacity=".35"/><stop offset="1" stop-color="#0c0c0f" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="#0c0c0f"/><rect width="100%" height="100%" fill="url(#r)"/></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><defs><radialGradient id="r" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#0e4a3c"/><stop offset="1" stop-color="#082c24" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="#082c24"/><rect width="100%" height="100%" fill="url(#r)"/></svg>`,
   );
   return sharp(bg).composite([{ input: await fit(size, pad), gravity: 'center' }]).png().toBuffer();
 };
@@ -59,7 +76,7 @@ const out = {
   'public/apple-touch-icon.png': await palette(await onDark(180, 0.16)),
   'public/favicon-96.png': await fit(96),
   'public/favicon.ico': ico(await Promise.all([fit(32), fit(48)]), [32, 48]),
-  'src/assets/img/logo-g.webp': await sharp(src).resize({ height: 128 }).webp({ quality: 92, alphaQuality: 100 }).toBuffer(),
+  'src/assets/img/logo-g.webp': await sharp(await onDark(128, 0.12)).webp({ quality: 92 }).toBuffer(),
 };
 for (const [file, buf] of Object.entries(out)) {
   writeFileSync(`${root}${file}`, buf);

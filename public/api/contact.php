@@ -19,8 +19,7 @@
  * Entrega: por Formspree desde el servidor (endpoint privado en la configuración, nunca en el HTML)
  * o, si no está configurado, con mail() de PHP.
  *
- * Configuración: la misma ~/arcade-config.php del ranking (fuera de public_html), con las claves
- * de contacto (ver scripts/arcade-config.example.php).
+ * Configuración: ~/arcade-config.php (fuera de public_html; ver scripts/arcade-config.example.php).
  */
 declare(strict_types=1);
 
@@ -36,12 +35,11 @@ const MAX_LINKS = 2;             // más enlaces que esto = spam casi seguro
 const PER_IP_HOUR = 3;           // mensajes por IP y hora
 const PER_IP_DAY = 6;            // mensajes por IP y día
 const GLOBAL_PER_DAY = 40;       // freno total por si rotan IP
+// Motivo de la carta: los mismos valores que CONTACT_REASONS en src/data/contact.ts
 const PROJECTS = [
-    'mobile' => ['es' => 'App móvil', 'en' => 'Mobile app'],
-    'web' => ['es' => 'Web', 'en' => 'Website'],
-    'ecommerce' => ['es' => 'E-commerce', 'en' => 'E-commerce'],
-    'saas' => ['es' => 'SaaS', 'en' => 'SaaS'],
-    'consulting' => ['es' => 'Consultoría', 'en' => 'Consulting'],
+    'job' => ['es' => 'Un trabajo', 'en' => 'A job'],
+    'project' => ['es' => 'Un proyecto', 'en' => 'A project'],
+    'other' => ['es' => 'Otra cosa', 'en' => 'Something else'],
 ];
 
 function out(int $code, array $body): void
@@ -248,7 +246,7 @@ if (!empty($cfg['contact_formspree'])) {
         out(503, ['error' => 'not_configured']);
     }
     $body = "Nombre: $name\nEmail: $email\n"
-        . ($projectLabel !== '' ? "Proyecto: $projectLabel\n" : '')
+        . ($projectLabel !== '' ? "Motivo: $projectLabel\n" : '')
         . 'Idioma: ' . strtoupper($locale) . "\n\n$message\n\n-- \nEnviado desde el formulario de " . $hosts[0] . "\n";
     $headers = [
         'From' => 'Portfolio <' . $from . '>',

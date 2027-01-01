@@ -1,5 +1,5 @@
 /**
- * Formulario de contacto: endpoint propio (public/api/contact.php) protegido con Cloudflare Turnstile.
+ * Carta de contacto: endpoint propio (public/api/contact.php) protegido con Cloudflare Turnstile.
  *
  * La site key de Turnstile es PÚBLICA (va en el HTML); la secreta solo vive en el servidor
  * (arcade-config.php, fuera de public_html). Se puede sobrescribir con PUBLIC_TURNSTILE_SITE_KEY en .env.
@@ -13,4 +13,6 @@ const SITE_KEY = '0x4AAAAAAGHI8-8p9qKR33QE'; // widget "gabrielcodes.dev - conta
 export const TURNSTILE_SITE_KEY: string =
   import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? TEST_SITE_KEY : SITE_KEY);
 export const CONTACT_ENDPOINT = '/api/contact.php';
-export const CONTACT_PROJECTS = ['mobile', 'web', 'ecommerce', 'saas', 'consulting'] as const;
+
+/** Motivos de la carta (campo `project`). Tienen que ser los mismos que PROJECTS en contact.php. */
+export const CONTACT_REASONS = ['job', 'project', 'other'] as const;

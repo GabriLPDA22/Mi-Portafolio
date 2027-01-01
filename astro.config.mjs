@@ -2,56 +2,32 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
+/**
+ * Archivo propio recortado a latín.
+ * @param {string} file
+ * @param {string} weight
+ * @returns {{ variants: [{ src: [string], weight: string, style: 'normal' }] }}
+ */
+const local = (file, weight) => ({ variants: [{ src: [`./src/assets/fonts/${file}.woff2`], weight, style: 'normal' }] });
+const provider = fontProviders.local();
+
 export default defineConfig({
   site: 'https://gabrielcodes.dev',
-  // Igual que el export estático de Next: /aviso-legal.html servido como /aviso-legal (ver public/.htaccess).
+  // /aviso-legal.html se sirve como /aviso-legal (ver public/.htaccess).
   trailingSlash: 'never',
   build: {
     format: 'file',
     // CSS inline en el HTML: sin petición bloqueante antes del primer pintado.
     inlineStylesheets: 'always',
   },
-  // Fuentes autoalojadas (mundo "plano técnico"):
-  // - Archivo condensado (instancia fija wdth 72, wght 500–800): rotulación de planos, titulares.
-  // - Geist: lectura. Geist Mono: cotas, anotaciones y datos de las láminas.
-  // Tiny5 solo la usa el minijuego oculto: se declara pero no se precarga.
   fonts: [
-    {
-      provider: fontProviders.local(),
-      name: 'Archivo Condensed',
-      cssVariable: '--font-archivo',
-      fallbacks: ['Arial Narrow', 'sans-serif'],
-      options: {
-        variants: [{ src: ['./src/assets/fonts/archivo-condensed-latin-wght-normal.woff2'], weight: '500 800', style: 'normal' }],
-      },
-    },
-    {
-      provider: fontProviders.local(),
-      name: 'Geist',
-      cssVariable: '--font-geist',
-      fallbacks: ['system-ui', 'sans-serif'],
-      options: {
-        variants: [{ src: ['./src/assets/fonts/geist-latin-wght-normal.woff2'], weight: '100 900', style: 'normal' }],
-      },
-    },
-    {
-      provider: fontProviders.local(),
-      name: 'Geist Mono',
-      cssVariable: '--font-geist-mono',
-      fallbacks: ['ui-monospace', 'monospace'],
-      options: {
-        variants: [{ src: ['./src/assets/fonts/geist-mono-latin-wght-normal.woff2'], weight: '400 600', style: 'normal' }],
-      },
-    },
-    {
-      provider: fontProviders.local(),
-      name: 'Tiny5',
-      cssVariable: '--font-tiny',
-      fallbacks: ['ui-monospace', 'monospace'],
-      options: {
-        variants: [{ src: ['./src/assets/fonts/tiny5-latin-400-normal.woff2'], weight: '400', style: 'normal' }],
-      },
-    },
+    { provider, name: 'Young Serif', cssVariable: '--font-young', fallbacks: ['Georgia', 'serif'], options: local('young-serif', '400') },
+    { provider, name: 'Hanken Grotesk', cssVariable: '--font-hanken', fallbacks: ['system-ui', 'sans-serif'], options: local('hanken-grotesk', '100 900') },
+    // Letras de sbhispanos.com: solo en la escena de Skull and Bones. Splintered Liberty no tiene tildes:
+    // sin reserva propia y limitada a sus letras, para que las ponga Anton (SkullBones.astro).
+    { provider, name: 'Splintered Liberty', cssVariable: '--font-liberty', fallbacks: [], unicodeRange: ['U+0020-007E'], options: local('splintered-liberty', '400') },
+    { provider, name: 'Anton', cssVariable: '--font-anton', fallbacks: ['Impact', 'sans-serif'], options: local('anton', '400') },
+    { provider, name: 'SBH Serif', cssVariable: '--font-sbh-serif', fallbacks: ['Georgia', 'serif'], options: local('sbh-serif', '400 700') },
   ],
   vite: {
     plugins: [tailwindcss()],

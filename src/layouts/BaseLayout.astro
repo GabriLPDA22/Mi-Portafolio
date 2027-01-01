@@ -1,13 +1,11 @@
 ---
 /**
  * Layout raíz: metadatos SEO por idioma (con hreflang), fuentes autoalojadas, cabecera,
- * analítica sin cookies (Umami), textos del easter egg y un único script ligero (sin frameworks).
+ * analítica sin cookies (Umami) y un script ligero (sin frameworks).
  */
 import { Font } from 'astro:assets';
 import '@/styles/globals.css';
 import Header from '@/components/Header.astro';
-import ScrollToTop from '@/components/ScrollToTop.astro';
-import ArcadeData from '@/components/ArcadeData.astro';
 import { UMAMI_DOMAINS, UMAMI_WEBSITE_ID } from '@/lib/analytics';
 import { localePath, type Locale } from '@/i18n';
 
@@ -20,8 +18,8 @@ interface Props {
   description?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
-  /** Mostrar el botón "volver arriba" (portada). */
-  scrollTop?: boolean;
+  /** Página de fondo claro: la cabecera va en verde desde el principio. */
+  light?: boolean;
 }
 
 const siteUrl = 'https://gabrielcodes.dev';
@@ -47,7 +45,7 @@ const meta = {
   },
 };
 
-const { locale, path = '/', title, description, noindex = false, jsonLd, scrollTop = false } = Astro.props;
+const { locale, path = '/', title, description, noindex = false, jsonLd, light = false } = Astro.props;
 const m = meta[locale];
 const fullTitle = title ? `${title} | Gabriel Saiz` : m.title;
 const desc = description ?? m.description;
@@ -78,13 +76,16 @@ const keywords = [
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} class="still">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Con JS, las entradas animadas empiezan ocultas; sin JS todo es visible. -->
+    <!-- «still» = página quieta: sin JavaScript o con movimiento reducido. Se decide antes de pintar. -->
     <script is:inline>
-      document.documentElement.classList.add('js');
+      (function (c) {
+        c.add('js');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) c.remove('still');
+      })(document.documentElement.classList);
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
@@ -112,18 +113,26 @@ const keywords = [
       )
     }
     <meta name="google-site-verification" content="tl7fbd-SUdovbuPNFSkybxDcu_TQs9maMuc0x9ar04c" />
-    <meta name="theme-color" content="#120d24" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0e4a3c" />
+    <meta name="color-scheme" content={light ? 'light' : 'dark'} />
 
-    <Font cssVariable="--font-archivo" preload />
-    <Font cssVariable="--font-geist" preload />
-    <Font cssVariable="--font-geist-mono" />
-    <Font cssVariable="--font-tiny" />
+    <Font cssVariable="--font-young" preload />
+    <Font cssVariable="--font-hanken" preload />
+    {
+      // Letras de la escena de Skull and Bones: solo en la portada
+      path === '/' && (
+        <>
+          <Font cssVariable="--font-liberty" />
+          <Font cssVariable="--font-anton" />
+          <Font cssVariable="--font-sbh-serif" />
+        </>
+      )
+    }
 
-    <link rel="icon" href="/favicon-96.png?v=2" type="image/png" sizes="96x96" />
-    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
-    <link rel="manifest" href="/manifest.webmanifest?v=2" />
+    <link rel="icon" href="/favicon-96.png?v=3" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" sizes="180x180" />
+    <link rel="manifest" href="/manifest.webmanifest?v=3" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={m.ogLocale} />
@@ -161,18 +170,16 @@ const keywords = [
     }
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
-  <body class="min-h-screen max-w-[100vw] overflow-x-clip antialiased">
+  <body class:list={['antialiased', light && 'bg-pale text-ink']}>
     <!-- Primer elemento con Tab: salta la navegación (solo visible al recibir el foco) -->
     <a
       href="#main-content"
-      class="sr-only text-[14px] font-medium focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-line focus:px-4 focus:py-2 focus:text-paper"
+      class="sr-only font-semibold focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-3 focus:text-gold-ink"
     >
       {locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}
     </a>
-    <Header locale={locale} path={path} />
+    <Header locale={locale} path={path} solid={light} />
     <slot />
-    {scrollTop && <ScrollToTop locale={locale} />}
-    <ArcadeData locale={locale} />
     <script>
       import '@/scripts/site';
     </script>

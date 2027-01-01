@@ -1,285 +1,6 @@
+/** Textos legales (privacidad y aviso legal). Los de la portada están en src/data/home.ts. */
 export const translations = {
   es: {
-    // Header
-    nav: {
-      services: 'Capacidades',
-      pricing: 'Tarifas',
-      projects: 'Proyectos',
-      process: 'Forma de trabajar',
-      about: 'Sobre mí',
-      comments: 'Comentarios',
-      contact: 'Contacto',
-    },
-    // Hero
-    hero: {
-      name: 'Gabriel Saiz',
-      title: 'Desarrollador Full-Stack',
-      titleAccent: 'Full-Stack',
-      lineOne: 'Full-Stack',
-      lineTwo: 'Developer',
-      headline: 'Apps y webs en producción, con foco en producto.',
-      availability: 'Abierto a oportunidades',
-      subtitle: 'Full-stack con experiencia real en móvil, web y backend. Busco un equipo donde aportar y seguir creciendo.',
-      ctaPrimary: 'Hablar conmigo',
-      ctaSecondary: 'Ver proyectos',
-      ctaCv: 'Descargar CV',
-      proof: '.NET · Vue · Astro · React Native · Zaragoza / Remoto',
-      vibeQuote: 'Un mejor yo cada día',
-      vibeAlt: 'Good vibes only',
-    },
-    // Services
-    services: {
-      title: 'CAPACIDADES',
-      headline: 'Qué puedo asumir en tu equipo',
-      subtitle: 'Cada área, con dónde la he hecho de verdad.',
-      items: [
-        {
-          id: 'mobile',
-          title: 'Apps móviles, hasta la store',
-          description: 'React Native y Expo de la primera pantalla a la publicación, con pagos, tiempo real y Wallet.',
-          bullets: [
-            'ARCH: app iOS en App Store con Stripe, compras in-app y Apple Wallet',
-            'Deveco.it: 2 apps en React Native (Expo EAS) y 2 en Flutter (Codemagic)',
-          ],
-          chips: ['React Native', 'Expo', 'Flutter', 'TypeScript'],
-        },
-        {
-          id: 'backend',
-          title: 'Backend y APIs en .NET',
-          description: 'APIs en C# con base de datos, tiempo real y pagos, funcionando en producción.',
-          bullets: [
-            'ARCH: .NET 9 + PostgreSQL con chat en SignalR',
-            'ARCH: suscripciones con Stripe y moderación en la nube',
-          ],
-          chips: ['.NET 9', 'C#', 'PostgreSQL', 'SignalR'],
-        },
-        {
-          id: 'web',
-          title: 'Webs y paneles',
-          description: 'Paneles de administración en Vue y webs rápidas con Astro.',
-          bullets: [
-            'ARCH: panel de administración en Vue 3 + TypeScript',
-            'Tarot Divinidad 000 y este portfolio, con Astro',
-            'GOLIVE: proyectos en Symfony, WordPress y Joomla',
-          ],
-          chips: ['Vue 3', 'Astro', 'Symfony', 'Tailwind'],
-        },
-        {
-          id: 'devops',
-          title: 'Publicación y CI/CD',
-          description: 'Que cada build llegue sola a producción, sin pasos a mano.',
-          bullets: [
-            'Deveco.it: builds que suben solas a App Store Connect y Google Play Console',
-            'GOLIVE: instancias, dominios y SSL en AWS',
-          ],
-          chips: ['Expo EAS', 'Codemagic', 'AWS'],
-        },
-        {
-          id: 'performance',
-          title: 'Rendimiento y SEO técnico',
-          description: 'Core Web Vitals y SEO cuidados desde el primer día.',
-          bullets: [
-            'Huvegrym: web optimizada para Core Web Vitals y SEO',
-            'Este portfolio: 100 en Lighthouse',
-          ],
-          chips: ['Lighthouse', 'Web Vitals', 'SEO'],
-        },
-      ],
-    },
-    // Projects
-    projects: {
-      title: 'PROYECTOS',
-      headline: 'Trabajo real en producción',
-      subtitle: 'Proyectos que están funcionando hoy, con usuarios reales.',
-      items: [
-        {
-          id: 'arch',
-          title: 'ARCH',
-          subtitle: 'Plataforma de comunidad para Oxford University',
-          description: 'App iOS completa con backend escalable y panel de administración.',
-          role: 'App iOS, API en .NET y panel de administración, en un equipo de dos.',
-          challenge: 'Era mi primera publicación con Apple y el proceso tiene muchos baches que Apple no cuenta en su documentación. Los fui resolviendo uno a uno hasta dejar la app publicada en App Store.',
-          bullets: [
-            'App iOS con React Native + Expo',
-            'Tickets digitales con Apple Wallet',
-            'Chat en tiempo real (SignalR)',
-            'Pagos y suscripciones (Stripe)',
-            'Panel admin y moderación cloud',
-          ],
-          chips: ['.NET 9', 'PostgreSQL', 'AWS', 'Stripe', 'React Native', 'Expo'],
-          cta: 'Descargar en App Store',
-          secondaryCta: 'Solicitar detalles',
-        },
-        {
-          id: 'huvegrym',
-          title: 'Huvegrym',
-          subtitle: 'Web para escuela de danza',
-          description: 'Optimizada para SEO y rendimiento (Core Web Vitals).',
-          bullets: [
-            'Diseño y desarrollo web moderno',
-            'Mobile-first y responsive',
-            'Core Web Vitals optimizados',
-            'SEO técnico avanzado',
-            'Formularios de contacto',
-          ],
-          chips: ['HTML', 'CSS', 'JavaScript', 'SEO', 'UI/UX'],
-          cta: 'Ver sitio web',
-        },
-        {
-          id: 'tarot-divinidad',
-          title: 'Tarot Divinidad 000',
-          subtitle: 'Web con sistema de reservas para consultas de tarot',
-          description: 'Sitio para cliente con reservas vía Calendly sincronizadas con Google Calendar y opción por WhatsApp.',
-          bullets: [
-            'Reservas online con Calendly integrado',
-            'Sincronización automática con Google Calendar',
-            'Reservas alternativas por WhatsApp',
-            'Diseño atmosférico y elegante',
-            'Desarrollado con Astro (rendimiento máximo)',
-          ],
-          chips: ['Astro', 'Calendly', 'Google Calendar', 'WhatsApp', 'SEO'],
-          cta: 'Ver sitio web',
-        },
-      ],
-    },
-    // About
-    about: {
-      title: 'SOBRE MÍ',
-      headline: 'Quién hay detrás del código',
-      role: 'Desarrollador Full-Stack',
-      subtitle: 'Construyo productos digitales en producción, con foco en rendimiento y mantenibilidad.',
-      favorites: 'Parte del stack que utilizo en proyectos reales',
-      bullets: [
-        'Producto y negocio primero',
-        'Código mantenible y limpio',
-        'Comunicación clara y entregas continuas',
-      ],
-      cta: 'Contactar',
-    },
-    // Experience
-    experience: {
-      title: 'TRAYECTORIA',
-      headline: 'Experiencia real, en producción',
-      subtitle: 'Apps publicadas, clientes reales y pipelines que despliegan solos. Esto es lo que he construido hasta ahora.',
-      items: [
-        {
-          id: 'deveco',
-          role: 'Publicación de apps & CI/CD',
-          company: 'Deveco.it',
-          url: 'https://deveco.it/es/',
-          period: '2026',
-          location: 'Zaragoza',
-          description: 'Colaboración con el equipo de Deveco.it para llevar 4 aplicaciones móviles a App Store y Google Play.',
-          bullets: [
-            '2 apps en React Native publicadas con Expo (EAS)',
-            '2 apps en Flutter publicadas con Codemagic',
-            'CI/CD totalmente automatizado: cada build sube sola a App Store Connect y Google Play Console',
-          ],
-          chips: ['Expo EAS', 'Flutter', 'Codemagic', 'CI/CD'],
-        },
-        {
-          id: 'freelance',
-          role: 'Desarrollador Web & Mobile',
-          company: 'Independiente',
-          period: '2025 — 2026',
-          location: 'Zaragoza · Remoto',
-          description: 'Desarrollo end-to-end de productos digitales: de la idea a la publicación en stores.',
-          bullets: [
-            'ARCH: app social para iOS (React Native + Expo) publicada en App Store, desarrollada en un equipo de dos',
-            'Suscripciones premium con Stripe y compras in-app en iOS',
-            'Mensajería en tiempo real con SignalR y backend .NET 9 + PostgreSQL en producción',
-            'Panel de administración en Vue 3 + TypeScript e integración con Apple Wallet',
-          ],
-          chips: ['React Native', '.NET 9', 'Stripe', 'SignalR', 'Vue 3'],
-        },
-        {
-          id: 'golive',
-          role: 'Desarrollador Web',
-          company: 'GOLIVE Services',
-          url: 'https://www.onegolive.com/',
-          period: '2024 — 2025',
-          location: 'Zaragoza',
-          description: 'Formación dual desarrollando y manteniendo proyectos web para clientes en producción.',
-          bullets: [
-            'Proyectos web end-to-end con PHP y Symfony, de requisitos a despliegue',
-            'Mantenimiento y evolución de sitios WordPress y Joomla en producción',
-            'Despliegue y administración de infraestructura en AWS: instancias, dominios y SSL',
-          ],
-          chips: ['Symfony', 'WordPress', 'AWS'],
-        },
-      ],
-    },
-    // Pricing
-    // Results
-    // FAQ
-    // Comments
-    comments: {
-      tag: 'Comentarios',
-      headline: 'Lo que dicen',
-      subtitle: 'Opiniones reales de personas reales.',
-      empty: 'Aún no hay comentarios. ¡Sé el primero!',
-      loginPrompt: 'Inicia sesión para comentar',
-      loginBtn: 'Continuar con Google',
-      logout: 'Cerrar sesión',
-      placeholder: '¿Qué te parece el portfolio?',
-      submit: 'Publicar',
-      submitting: 'Publicando...',
-      successTitle: '¡Comentario publicado!',
-      verified: '✓ Google',
-    },
-    // Contact
-    contact: {
-      title: 'CONTACTO',
-      headline: '¿Hablamos?',
-      role: 'Full-Stack Developer',
-      subtitle: 'Si tienes una vacante, colaboración o simplemente quieres conectar, escríbeme. Respondo en menos de 24h.',
-      badges: {
-        response: 'Respuesta <24h',
-        free: 'Abierto a roles',
-        noCommitment: 'Zaragoza / Remoto',
-      },
-      form: {
-        title: 'Escríbeme',
-        description: 'Ofertas, feedback o una charla técnica: me encanta escuchar.',
-        name: 'Nombre *',
-        email: 'Email *',
-        project: 'Motivo',
-        projectOptions: {
-          select: 'Selecciona una opción',
-          mobile: 'Oferta de empleo',
-          web: 'Colaboración / proyecto',
-          ecommerce: 'Networking',
-          saas: 'Feedback técnico',
-          consulting: 'Otro',
-          other: 'Otro',
-        },
-        message: 'Mensaje *',
-        messagePlaceholder: 'Cuéntame el rol, el stack o por qué escribes...',
-        send: 'Enviar mensaje',
-        sending: 'Enviando...',
-        success: {
-          title: '¡Mensaje enviado!',
-          message: 'Gracias por escribir. Te respondo en menos de 24 horas.',
-          again: 'Enviar otro mensaje',
-        },
-        error: 'Por favor, completa todos los campos obligatorios.',
-        support: 'Si tienes problemas, puedes escribirme directamente a',
-        directEmail: '¿Prefieres email directo?',
-        social: 'Redes sociales',
-        includes: 'También puedes encontrarme en',
-        includesItems: [
-          'LinkedIn',
-          'GitHub',
-          'Email directo',
-          'Este portfolio',
-        ],
-      },
-    },
-    // Footer
-    footer: {
-      copyright: 'Todos los derechos reservados.',
-    },
-    // Legal hub (shared layout)
     legalHub: {
       title: 'Legal',
       description:
@@ -307,27 +28,12 @@ export const translations = {
           contactForm: {
             title: '2.1. Datos del formulario de contacto',
             description: 'Cuando utilizas el formulario de contacto, recopilamos:',
-            items: ['Nombre', 'Dirección de correo electrónico', 'Mensaje', 'Tipo de proyecto (opcional)'],
+            items: ['Nombre', 'Dirección de correo electrónico', 'Mensaje', 'Motivo por el que escribes'],
             note: 'Los datos se envían a mi propio servidor y me llegan por correo (a través de Formspree, como servicio de envío) solo para poder responderte; no se guardan en ninguna base de datos. Para frenar el spam, el formulario usa Cloudflare Turnstile, que comprueba que no eres un bot, y guarda un identificador anónimo de tu IP (hash irreversible) para limitar envíos, que se elimina a las 24 horas.',
           },
           cookies: {
-            title: '2.2. Cookies y almacenamiento local',
-            description: 'Este sitio no usa cookies. Solo si juegas al minijuego BUG RUN se guarda en tu navegador (almacenamiento local, no sale de tu dispositivo):',
-            items: [
-              'gs-bugrun-best: tu mejor puntuación',
-              'gs-bugrun-name: el último nombre que usaste en el ranking',
-              'gs-bugrun-muted: si has silenciado el sonido',
-            ],
-            note: 'Es almacenamiento técnico que tú mismo pides al usar el juego, por lo que no requiere consentimiento. Puedes borrarlo cuando quieras desde los ajustes de tu navegador.',
-          },
-          arcade: {
-            title: '2.3. Ranking del minijuego',
-            description: 'Si juegas al minijuego BUG RUN, el ranking se gestiona en el propio servidor de este sitio:',
-            items: [
-              'Al empezar cada partida: un identificador anónimo derivado de tu IP (hash irreversible) para evitar trampas y abusos. Se elimina a las 24 horas.',
-              'Solo si decides guardar tu puntuación: el nombre que elijas (3-12 letras o números) y la puntuación, visibles públicamente en el ranking. No uses tu nombre real si no quieres que aparezca.',
-            ],
-            note: 'Tu IP no se guarda en claro ni se comparte con terceros.',
+            title: '2.2. Cookies',
+            description: 'Este sitio no usa cookies ni guarda nada en tu navegador.',
           },
         },
         purpose: {
@@ -335,7 +41,7 @@ export const translations = {
           description: 'Los datos recopilados se utilizan exclusivamente para:',
           items: [
             'Responder a tus consultas enviadas a través del formulario de contacto',
-            'Recordar tu mejor puntuación y tus preferencias del minijuego, solo en tu navegador',
+            'Limitar los envíos repetidos del formulario y frenar el spam',
           ],
         },
         legalBasis: {
@@ -343,14 +49,13 @@ export const translations = {
           description: 'El tratamiento de tus datos se basa en:',
           items: [
             'Consentimiento: Para el formulario de contacto, basado en tu consentimiento explícito al enviar el formulario',
-            'Interés legítimo: Para el almacenamiento técnico del minijuego, que solo se usa si juegas',
+            'Interés legítimo: Para proteger el formulario del spam y los abusos',
           ],
         },
         retention: {
           title: '5. Conservación de datos',
           description: 'Los datos del formulario de contacto se conservan durante el tiempo necesario para responder a tu consulta y, en su caso, durante los plazos legalmente establecidos.',
-          cookiesNote: 'El almacenamiento local del minijuego:',
-          cookieItems: ['Se conserva en tu navegador hasta que lo borres'],
+          ipNote: 'El identificador anónimo de tu IP que limita los envíos se elimina a las 24 horas.',
         },
         rights: {
           title: '6. Tus derechos',
@@ -415,7 +120,7 @@ export const translations = {
         },
         ip: {
           title: '4. Propiedad intelectual e industrial',
-          description: 'Todos los contenidos del sitio web (textos, imágenes, código fuente, diseño y logotipos) son propiedad de Gabriel Saiz o dispone de licencia para su uso. Quedan reservados todos los derechos de propiedad intelectual e industrial. Queda expresamente prohibida la reproducción total o parcial de los contenidos sin autorización previa y por escrito.',
+          description: 'Todos los contenidos del sitio web (textos, imágenes, código fuente, diseño y logotipos) son propiedad de Gabriel Saiz o se muestran como ejemplo de su trabajo, y en ese caso pertenecen a sus titulares: el arte de Skull and Bones, a Ubisoft; el icono de ARCH, a ARCH; y las fotos, el vídeo y el logotipo de Huvegrym, a Huvegrym. Quedan reservados todos los derechos de propiedad intelectual e industrial. Queda expresamente prohibida la reproducción total o parcial de los contenidos sin autorización previa y por escrito.',
         },
         liability: {
           title: '5. Exclusión de responsabilidad',
@@ -447,286 +152,6 @@ export const translations = {
     },
   },
   en: {
-    // Header
-    nav: {
-      services: 'Skills',
-      pricing: 'Rates',
-      projects: 'Projects',
-      process: 'How I work',
-      about: 'About',
-      comments: 'Comments',
-      contact: 'Contact',
-    },
-    // Hero
-    hero: {
-      name: 'Gabriel Saiz',
-      title: 'Full-Stack Developer',
-      titleAccent: 'Full-Stack Developer',
-      lineOne: 'Full-Stack',
-      lineTwo: 'Developer',
-      headline: 'Production apps and webs, product-first.',
-      availability: 'Open to opportunities',
-      subtitle: 'Full-stack with real mobile, web and backend shipping experience. Looking for a team where I can contribute and keep growing.',
-      ctaPrimary: 'Get in touch',
-      ctaSecondary: 'View projects',
-      ctaCv: 'Download CV',
-      proof: '.NET · Vue · Astro · React Native · Zaragoza / Remote',
-      vibeQuote: 'A better me every day',
-      vibeAlt: 'Good vibes only',
-    },
-    // Services
-    services: {
-      title: 'SKILLS',
-      headline: 'What I can own on your team',
-      subtitle: 'Each area, with where I have actually done it.',
-      items: [
-        {
-          id: 'mobile',
-          title: 'Mobile apps, all the way to the store',
-          description: 'React Native and Expo from the first screen to release, with payments, real time and Wallet.',
-          bullets: [
-            'ARCH: iOS app on the App Store with Stripe, in-app purchases and Apple Wallet',
-            'Deveco.it: 2 React Native apps (Expo EAS) and 2 Flutter apps (Codemagic)',
-          ],
-          chips: ['React Native', 'Expo', 'Flutter', 'TypeScript'],
-        },
-        {
-          id: 'backend',
-          title: 'Backend and APIs in .NET',
-          description: 'C# APIs with a database, real time and payments, running in production.',
-          bullets: [
-            'ARCH: .NET 9 + PostgreSQL with SignalR chat',
-            'ARCH: Stripe subscriptions and cloud moderation',
-          ],
-          chips: ['.NET 9', 'C#', 'PostgreSQL', 'SignalR'],
-        },
-        {
-          id: 'web',
-          title: 'Websites and admin panels',
-          description: 'Admin panels in Vue and fast websites with Astro.',
-          bullets: [
-            'ARCH: admin panel in Vue 3 + TypeScript',
-            'Tarot Divinidad 000 and this portfolio, built with Astro',
-            'GOLIVE: projects in Symfony, WordPress and Joomla',
-          ],
-          chips: ['Vue 3', 'Astro', 'Symfony', 'Tailwind'],
-        },
-        {
-          id: 'devops',
-          title: 'Releases and CI/CD',
-          description: 'Every build reaches production on its own, with no manual steps.',
-          bullets: [
-            'Deveco.it: builds that upload themselves to App Store Connect and Google Play Console',
-            'GOLIVE: instances, domains and SSL on AWS',
-          ],
-          chips: ['Expo EAS', 'Codemagic', 'AWS'],
-        },
-        {
-          id: 'performance',
-          title: 'Performance and technical SEO',
-          description: 'Core Web Vitals and SEO taken care of from day one.',
-          bullets: [
-            'Huvegrym: website optimized for Core Web Vitals and SEO',
-            'This portfolio: 100 on Lighthouse',
-          ],
-          chips: ['Lighthouse', 'Web Vitals', 'SEO'],
-        },
-      ],
-    },
-    // Projects
-    projects: {
-      title: 'PROJECTS',
-      headline: 'Real work in production',
-      subtitle: 'Projects that are running today, with real users.',
-      items: [
-        {
-          id: 'arch',
-          title: 'ARCH',
-          subtitle: 'Community platform for Oxford University',
-          description: 'Complete iOS app with scalable backend and administration panel.',
-          role: 'iOS app, .NET API and admin panel, in a two-person team.',
-          challenge: 'It was my first release with Apple, and the process has plenty of bumps that Apple does not document. I worked through them one by one until the app was live on the App Store.',
-          bullets: [
-            'iOS app with React Native + Expo',
-            'Digital tickets with Apple Wallet',
-            'Real-time chat (SignalR)',
-            'Payments and subscriptions (Stripe)',
-            'Cloud admin panel and moderation',
-          ],
-          chips: ['.NET 9', 'PostgreSQL', 'AWS', 'Stripe', 'React Native', 'Expo'],
-          cta: 'Download on App Store',
-          secondaryCta: 'Request details',
-        },
-        {
-          id: 'huvegrym',
-          title: 'Huvegrym',
-          subtitle: 'Web for dance school',
-          description: 'Optimized for SEO and performance (Core Web Vitals).',
-          bullets: [
-            'Modern web design and development',
-            'Mobile-first and responsive',
-            'Optimized Core Web Vitals',
-            'Advanced technical SEO',
-            'Contact forms',
-          ],
-          chips: ['HTML', 'CSS', 'JavaScript', 'SEO', 'UI/UX'],
-          cta: 'View website',
-        },
-        {
-          id: 'tarot-divinidad',
-          title: 'Tarot Divinidad 000',
-          subtitle: 'Website with booking system for tarot consultations',
-          description: 'Client site with bookings via Calendly synced to Google Calendar and WhatsApp option.',
-          bullets: [
-            'Online bookings with integrated Calendly',
-            'Automatic Google Calendar synchronization',
-            'Alternative bookings via WhatsApp',
-            'Atmospheric and elegant design',
-            'Built with Astro (maximum performance)',
-          ],
-          chips: ['Astro', 'Calendly', 'Google Calendar', 'WhatsApp', 'SEO'],
-          cta: 'View website',
-        },
-      ],
-    },
-    // About
-    about: {
-      title: 'ABOUT ME',
-      headline: 'Who is behind the code',
-      role: 'Web & Mobile Developer',
-      subtitle: 'I build digital products in production, focused on performance and maintainability.',
-      favorites: 'Part of the stack I use in real projects',
-      bullets: [
-        'Product and business first',
-        'Maintainable and clean code',
-        'Clear communication and continuous deliveries',
-      ],
-      cta: 'Contact',
-    },
-    // Experience
-    experience: {
-      title: 'TRACK RECORD',
-      headline: 'Real experience, in production',
-      subtitle: 'Apps live on the stores, real clients and pipelines that ship on their own. This is what I have built so far.',
-      items: [
-        {
-          id: 'deveco',
-          role: 'App publishing & CI/CD',
-          company: 'Deveco.it',
-          url: 'https://deveco.it/es/',
-          period: '2026',
-          location: 'Zaragoza, Spain',
-          description: 'Collaboration with the Deveco.it team to ship 4 mobile apps to the App Store and Google Play.',
-          bullets: [
-            '2 React Native apps published with Expo (EAS)',
-            '2 Flutter apps published with Codemagic',
-            'Fully automated CI/CD: every build uploads itself to App Store Connect and Google Play Console',
-          ],
-          chips: ['Expo EAS', 'Flutter', 'Codemagic', 'CI/CD'],
-        },
-        {
-          id: 'freelance',
-          role: 'Web & Mobile Developer',
-          company: 'Independent',
-          period: '2025 — 2026',
-          location: 'Zaragoza · Remote',
-          description: 'End-to-end development of digital products: from idea to store release.',
-          bullets: [
-            'ARCH: iOS social app (React Native + Expo) live on the App Store, built in a two-person team',
-            'Premium subscriptions with Stripe and iOS in-app purchases',
-            'Real-time messaging with SignalR and a .NET 9 + PostgreSQL backend in production',
-            'Admin panel in Vue 3 + TypeScript and Apple Wallet integration',
-          ],
-          chips: ['React Native', '.NET 9', 'Stripe', 'SignalR', 'Vue 3'],
-        },
-        {
-          id: 'golive',
-          role: 'Web Developer',
-          company: 'GOLIVE Services',
-          url: 'https://www.onegolive.com/',
-          period: '2024 — 2025',
-          location: 'Zaragoza, Spain',
-          description: 'Dual vocational training building and maintaining web projects for clients in production.',
-          bullets: [
-            'End-to-end web projects with PHP and Symfony, from requirements to deployment',
-            'Maintenance and evolution of WordPress and Joomla sites in production',
-            'AWS infrastructure deployment and management: instances, domains and SSL',
-          ],
-          chips: ['Symfony', 'WordPress', 'AWS'],
-        },
-      ],
-    },
-    // Pricing
-    // Results
-    // FAQ
-    // Comments
-    comments: {
-      tag: 'Comments',
-      headline: 'What they say',
-      subtitle: 'Real opinions from real people.',
-      empty: 'No comments yet. Be the first!',
-      loginPrompt: 'Sign in to comment',
-      loginBtn: 'Continue with Google',
-      logout: 'Sign out',
-      placeholder: 'What do you think of the portfolio?',
-      submit: 'Publish',
-      submitting: 'Publishing...',
-      successTitle: 'Comment published!',
-      verified: '✓ Google',
-    },
-    // Contact
-    contact: {
-      title: 'CONTACT',
-      headline: "Let's talk?",
-      role: 'Full-Stack Developer',
-      subtitle: "Got a role, a collaboration, or just want to connect? Write me — I reply within 24h.",
-      badges: {
-        response: 'Response <24h',
-        free: 'Open to roles',
-        noCommitment: 'Zaragoza / Remote',
-      },
-      form: {
-        title: 'Write me',
-        description: 'Job offers, feedback or a technical chat — happy to listen.',
-        name: 'Name *',
-        email: 'Email *',
-        project: 'Reason',
-        projectOptions: {
-          select: 'Select an option',
-          mobile: 'Job opportunity',
-          web: 'Collaboration / project',
-          ecommerce: 'Networking',
-          saas: 'Technical feedback',
-          consulting: 'Other',
-          other: 'Other',
-        },
-        message: 'Message *',
-        messagePlaceholder: 'Tell me about the role, stack, or why you are writing...',
-        send: 'Send message',
-        sending: 'Sending...',
-        success: {
-          title: 'Message sent!',
-          message: 'Thanks for writing. I will reply within 24 hours.',
-          again: 'Send another message',
-        },
-        error: 'Please complete all required fields.',
-        support: 'If you have problems, you can write to me directly at',
-        directEmail: 'Prefer direct email?',
-        social: 'Social networks',
-        includes: 'You can also find me on',
-        includesItems: [
-          'LinkedIn',
-          'GitHub',
-          'Direct email',
-          'This portfolio',
-        ],
-      },
-    },
-    // Footer
-    footer: {
-      copyright: 'All rights reserved.',
-    },
-    // Legal hub (shared layout)
     legalHub: {
       title: 'Legal',
       description:
@@ -754,27 +179,12 @@ export const translations = {
           contactForm: {
             title: '2.1. Contact Form Data',
             description: 'When you use the contact form, we collect:',
-            items: ['Name', 'Email address', 'Message', 'Project type (optional)'],
+            items: ['Name', 'Email address', 'Message', 'Reason for writing'],
             note: 'The data is sent to my own server and reaches me by email (through Formspree, as a delivery service) only so I can reply; it is not stored in any database. To stop spam, the form uses Cloudflare Turnstile, which checks that you are not a bot, and stores an anonymous identifier derived from your IP (irreversible hash) to limit submissions, deleted after 24 hours.',
           },
           cookies: {
-            title: '2.2. Cookies and local storage',
-            description: 'This site does not use cookies. Only if you play the BUG RUN mini-game, your browser stores (local storage, it never leaves your device):',
-            items: [
-              'gs-bugrun-best: your best score',
-              'gs-bugrun-name: the last name you used on the leaderboard',
-              'gs-bugrun-muted: whether you muted the sound',
-            ],
-            note: 'This is technical storage you request yourself by playing, so it does not require consent. You can clear it at any time from your browser settings.',
-          },
-          arcade: {
-            title: '2.3. Mini-game ranking',
-            description: 'If you play the BUG RUN mini-game, the ranking is handled on this site’s own server:',
-            items: [
-              'When each run starts: an anonymous identifier derived from your IP (irreversible hash) to prevent cheating and abuse. It is deleted after 24 hours.',
-              'Only if you choose to save your score: the name you pick (3-12 letters or numbers) and the score, publicly visible in the ranking. Avoid your real name if you don’t want it shown.',
-            ],
-            note: 'Your IP is never stored in plain text or shared with third parties.',
+            title: '2.2. Cookies',
+            description: 'This site does not use cookies or store anything in your browser.',
           },
         },
         purpose: {
@@ -782,7 +192,7 @@ export const translations = {
           description: 'The collected data is used exclusively for:',
           items: [
             'Responding to your inquiries sent through the contact form',
-            'Remembering your best score and mini-game preferences, only in your browser',
+            'Limiting repeated form submissions and stopping spam',
           ],
         },
         legalBasis: {
@@ -790,14 +200,13 @@ export const translations = {
           description: 'The processing of your data is based on:',
           items: [
             'Consent: For the contact form, based on your explicit consent when submitting the form',
-            'Legitimate interest: For the mini-game technical storage, used only if you play',
+            'Legitimate interest: To protect the form from spam and abuse',
           ],
         },
         retention: {
           title: '5. Data Retention',
           description: 'Contact form data is retained for the time necessary to respond to your inquiry and, where applicable, for legally established periods.',
-          cookiesNote: 'The mini-game local storage:',
-          cookieItems: ['Kept in your browser until you clear it'],
+          ipNote: 'The anonymous identifier derived from your IP that limits submissions is deleted after 24 hours.',
         },
         rights: {
           title: '6. Your Rights',
@@ -862,7 +271,7 @@ export const translations = {
         },
         ip: {
           title: '4. Intellectual and Industrial Property',
-          description: 'All website content (texts, images, source code, design and logos) is owned by Gabriel Saiz or used under licence. All intellectual and industrial property rights are reserved. Total or partial reproduction of content without prior written authorisation is expressly prohibited.',
+          description: 'All website content (texts, images, source code, design and logos) is owned by Gabriel Saiz or shown as an example of his work, in which case it belongs to its owners: the Skull and Bones art, to Ubisoft; the ARCH icon, to ARCH; and the Huvegrym photos, video and logo, to Huvegrym. All intellectual and industrial property rights are reserved. Total or partial reproduction of content without prior written authorisation is expressly prohibited.',
         },
         liability: {
           title: '5. Limitation of Liability',

@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from './Hero.astro';
-import About from './About.astro';
-import Services from './Services.astro';
-import Projects from './Projects.astro';
+import SkullBones from './scenes/SkullBones.astro';
+import Arch from './scenes/Arch.astro';
+import Huvegrym from './scenes/Huvegrym.astro';
 import Experience from './Experience.astro';
+import About from './About.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
 import { personData, organizationData, websiteData, breadcrumbsData, profilePageData } from '@/lib/structured-data';
@@ -20,14 +21,18 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout locale={locale} jsonLd={jsonLd} scrollTop>
+<BaseLayout locale={locale} jsonLd={jsonLd}>
   <main id="main-content">
     <Hero locale={locale} />
-    <Projects locale={locale} />
+    <SkullBones locale={locale} />
+    <Arch locale={locale} />
+    <Huvegrym locale={locale} />
     <Experience locale={locale} />
-    <Services locale={locale} />
     <About locale={locale} />
     <Contact locale={locale} />
   </main>
   <Footer locale={locale} />
+  <script>
+    import '@/scripts/home';
+  </script>
 </BaseLayout>
