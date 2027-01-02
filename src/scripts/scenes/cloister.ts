@@ -2,13 +2,14 @@
  * ARCH: se cruza un claustro gótico de noche y, al salir, se enciende el arco del icono con el nombre.
  * Son imágenes de dos escenas modeladas en 3D (scripts/cloister.py y scripts/arch-name.py; una serie
  * apaisada y otra vertical) con su mapa de profundidad: dolly.ts mueve la cámara entre ellas.
- * Sin WebGL, se funde de una a otra.
+ * Sin tarjeta gráfica, lo mismo con el procesador (dolly-soft.ts).
  */
 import tallNameDepth from '@/assets/arch-name/mv-depth.webp?url&no-inline';
 import wideNameDepth from '@/assets/arch-name/pc-depth.webp?url&no-inline';
 import tallDepth from '@/assets/cloister/mv-depth.webp?url&no-inline';
 import wideDepth from '@/assets/cloister/pc-depth.webp?url&no-inline';
 import { createDolly } from './dolly';
+import { createSoftDolly } from './dolly-soft';
 import { Frames } from './frames';
 import { fit, smooth, span, type Scene } from './util';
 
@@ -40,10 +41,12 @@ const SETS = {
   },
 };
 type Path = (typeof SETS)['wide']['cloister'] | (typeof SETS)['wide']['name'];
+const PATHS: Path[] = [SETS.wide.cloister, SETS.wide.name, SETS.tall.cloister, SETS.tall.name];
 interface Walk {
   path: Path;
   frames: Frames;
   depth?: ImageBitmap;
+  depthFile?: Blob;
   asked: boolean;
   centre: number;
 }
@@ -69,18 +72,21 @@ export function createCloister(el: HTMLElement): Scene {
 
   const walks = new Map<Path, Walk>();
   let dolly: ReturnType<typeof createDolly> | undefined; // null si no hay WebGL
+  let soft: ReturnType<typeof createSoftDolly> = null; // y entonces, esto
   let near = false;
   const open = (path: Path) => {
     let walk = walks.get(path);
-    if (!walk) walks.set(path, (walk = { path, frames: new Frames(path.urls), asked: false, centre: -1 }));
+    if (!walk) walks.set(path, (walk = { path, frames: new Frames(path.urls, !soft), asked: false, centre: -1 }));
     if (near) walk.frames.load();
-    if (near && dolly && !walk.asked) {
+    if (near && (dolly || soft) && !walk.asked) {
       walk.asked = true;
       const target = walk;
       fetch(path.depth)
         .then((r) => r.blob())
-        .then(createImageBitmap)
-        .then((bitmap) => (target.depth = bitmap))
+        .then(async (file) => {
+          if (dolly) target.depth = await createImageBitmap(file);
+          else target.depthFile = file;
+        })
         .catch(() => undefined);
     }
     return walk;
@@ -102,14 +108,16 @@ export function createCloister(el: HTMLElement): Scene {
         io.disconnect();
         near = true;
         dolly = createDolly(canvas);
-        dolly?.blank();
+        if (!dolly) soft = createSoftDolly(canvas);
+        (dolly ?? soft)?.blank();
+        walks.clear();
         current(0);
       },
       { rootMargin: '250% 0px' },
     );
     io.observe(el);
   }
-  /** Sin WebGL: las dos imágenes, fundidas. */
+  /** Navegador antiguo sin gráfica ni hilos: las dos imágenes, fundidas. */
   const flat = (pair: NonNullable<ReturnType<Frames['around']>>, enter: number, night: number) => {
     const { ctx: g, w, h } = fit(canvas, 1);
     const cover = Math.max(w / pair.a.width, h / pair.a.height);
@@ -136,30 +144,45 @@ export function createCloister(el: HTMLElement): Scene {
     const { path, frames, depth } = walk;
     const last = frames.count - 1;
     if (Math.round(at) !== walk.centre) frames.prepare((walk.centre = Math.round(at)));
+    const inside = p < OUT;
+    const enter = 1 - span(p, 0, 0.13); // llega desde el negro de la sección anterior…
+    const night = inside ? span(p, 0.5, OUT) : 1 - span(p, OUT, 0.76); // …sale a la noche, y en la noche se enciende el nombre
+    const metres = (i: number) => (path.travelled(at / last) - path.travelled(i / last)) * path.metres;
+    const look = { grid: path.grid, horizon: path.horizon, night, enter, ignite: inside ? 0 : 1, ground: inside ? 0 : 1 };
+    if (soft) {
+      const files = frames.files(at);
+      if (!files || !walk.depthFile) {
+        soft.blank();
+        return;
+      }
+      const next = files.to + 1;
+      const blob = frames.blob(next);
+      soft.draw({
+        ...look,
+        set: PATHS.indexOf(path),
+        a: { index: files.from, blob: files.a, metres: metres(files.from) },
+        b: { index: files.to, blob: files.b, metres: metres(files.to) },
+        next: blob && { index: next, blob },
+        mix: smooth(files.mix),
+        depth: walk.depthFile,
+      });
+      return;
+    }
     const pair = frames.around(at);
     if (!pair || (dolly && !depth)) {
       dolly?.blank();
       return;
     }
-    const inside = p < OUT;
-    const enter = 1 - span(p, 0, 0.13); // llega desde el negro de la sección anterior…
-    const night = inside ? span(p, 0.5, OUT) : 1 - span(p, OUT, 0.76); // …sale a la noche, y en la noche se enciende el nombre
     if (!dolly || !depth) {
       flat(pair, enter, night);
       return;
     }
-    const metres = (i: number) => (path.travelled(at / last) - path.travelled(i / last)) * path.metres;
     dolly.draw({
+      ...look,
       a: { index: pair.from, image: pair.a, metres: metres(pair.from) },
       b: { index: pair.to, image: pair.b, metres: metres(pair.to) },
       mix: smooth(pair.mix),
       depth,
-      grid: path.grid,
-      horizon: path.horizon,
-      night,
-      enter,
-      ignite: inside ? 0 : 1,
-      ground: inside ? 0 : 1,
     });
     for (const i of [pair.to + 1, pair.from - 1]) {
       const image = frames.get(i);
@@ -172,7 +195,7 @@ export function createCloister(el: HTMLElement): Scene {
     follow: 7,
     alive(p) {
       const { walk, at } = current(p);
-      return walk.frames.pending(at) || (!!dolly && !walk.depth);
+      return walk.frames.pending(at) || (!!dolly && !walk.depth) || (!!soft && !walk.depthFile);
     },
     draw(p) {
       if (!still) paint(p);

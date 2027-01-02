@@ -16,7 +16,11 @@ export class Frames {
   private active = 0; // descargas en marcha
   private centre = 0;
 
-  constructor(private readonly urls: string[]) {
+  /** `decode: false`: solo descarga; las descomprime quien las use. */
+  constructor(
+    private readonly urls: string[],
+    private readonly decode = true,
+  ) {
     this.blobs = new Array<Blob | undefined>(urls.length);
   }
 
@@ -52,6 +56,7 @@ export class Frames {
   /** Descomprime las cercanas a `centre` y suelta las demás. */
   prepare(centre: number) {
     this.centre = centre;
+    if (!this.decode) return;
     const near = this.blobs
       .map((blob, i) => ({ blob, i, far: Math.abs(i - centre) }))
       .filter((f) => f.blob)
@@ -91,10 +96,29 @@ export class Frames {
     return { from, to, a: this.bitmaps.get(from)!, b: this.bitmaps.get(to)!, mix: from === to ? 0 : (position - from) / (to - from) };
   }
 
+  /** Como `around`, con los archivos sin descomprimir. */
+  files(position: number) {
+    let from = Math.floor(position);
+    let to = Math.ceil(position);
+    while (from >= 0 && !this.blobs[from]) from--;
+    while (to < this.count && !this.blobs[to]) to++;
+    if (from < 0) from = to;
+    if (to >= this.count) to = from;
+    const a = this.blobs[from];
+    const b = this.blobs[to];
+    if (!a || !b) return null;
+    return { from, to, a, b, mix: from === to ? 0 : (position - from) / (to - from) };
+  }
+
+  blob(i: number) {
+    return this.blobs[i];
+  }
+
   /** ¿Falta por llegar alguna de las que tocan ahora? */
   pending(position: number) {
     if (!this.started) return true;
     const i = Math.round(position);
+    if (!this.decode) return !this.blobs[i] && this.active > 0;
     return !this.bitmaps.has(i) && (this.decoding.size > 0 || this.active > 0 || this.blobs[i] !== undefined);
   }
 }

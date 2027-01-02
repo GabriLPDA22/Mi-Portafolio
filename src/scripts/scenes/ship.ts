@@ -1,5 +1,6 @@
 /** Skull and Bones: por la ventana del camarote se llega al barco, cae la tormenta y el fuego abre la página. */
 import { createFire } from './fire';
+import { createSoftFire } from './fire-soft';
 import { clamp, fit, isWide, smooth, span, type Scene } from './util';
 
 /** Ancho del dibujo de la pared y hueco de su ventana [x, y, ancho, alto], en unidades --u (SkullBones.astro). */
@@ -29,7 +30,7 @@ export function createShip(el: HTMLElement): Scene {
   const fireCanvas = $<HTMLCanvasElement>('.fire');
   const words = el.dataset.engraving!.toUpperCase().split('|');
 
-  let fire: ReturnType<typeof createFire> | undefined; // se crea al acercarse; null si no hay WebGL
+  let fire: ReturnType<typeof createFire> | ReturnType<typeof createSoftFire> | undefined; // se crea al acercarse
   let burning = false;
   let fireTime = 0;
   let flash = 0;
@@ -60,12 +61,6 @@ export function createShip(el: HTMLElement): Scene {
     ctx.fillStyle = '#f4b81c';
     rows.forEach((row, i) => ctx.fillText(row, w / 2, middle + size * 0.36 + (i - (rows.length - 1) / 2) * size * 0.98));
     return engraved;
-  };
-
-  let fallback: { from: HTMLCanvasElement; url: string } | null = null;
-  const fallbackLabel = (from: HTMLCanvasElement) => {
-    if (fallback?.from !== from) fallback = { from, url: from.toDataURL() };
-    return fallback.url;
   };
 
   /** Travelling: la pared crece hacia la ventana y el barco la llena siempre. */
@@ -131,27 +126,19 @@ export function createShip(el: HTMLElement): Scene {
     if (progress <= 0) {
       if (burning) fire?.clear();
       burning = false;
-      if (fire === null) fireCanvas.style.opacity = '0';
       return;
     }
     prepare();
     burning = true;
     fireTime += dt;
     const label = engraving(fireCanvas.clientWidth, fireCanvas.clientHeight);
-    if (fire) {
-      fire.draw({ progress, time: fireTime, dt, height: pin.clientHeight, label });
-      return;
-    }
-    // Sin tarjeta gráfica: el rótulo aparece con un fundido
-    fireCanvas.style.background = `#0e0a07 url(${fallbackLabel(label)}) center / 100% 100%`;
-    fireCanvas.style.opacity = String(span(progress, 0.3, 0.55));
+    fire?.draw({ progress, time: fireTime, dt, height: pin.clientHeight, label });
   };
 
   // Se prepara antes de llegar y sin prisa: compilar el fuego a mitad del scroll daba un tirón
   const prepare = () => {
     if (fire !== undefined) return;
-    fire = createFire(fireCanvas);
-    if (!fire) return;
+    fire = createFire(fireCanvas) ?? createSoftFire(fireCanvas); // sin tarjeta gráfica, con el procesador
     fire.draw({ progress: 0, time: 0, dt: 0, height: pin.clientHeight, label: engraving(fireCanvas.clientWidth, fireCanvas.clientHeight) });
     fire.clear();
   };

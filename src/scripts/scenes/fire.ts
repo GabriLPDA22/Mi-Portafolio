@@ -1,6 +1,6 @@
 /**
  * Fuego que abre la página como un papel: borde irregular, papel chamuscado, un filo fino de brasa y
- * llamas bajas. Lo pinta la tarjeta gráfica (WebGL); sin ella, `createFire` devuelve null. Solo se
+ * llamas bajas. Lo pinta la tarjeta gráfica (WebGL); sin ella, `createFire` devuelve null y entra fire-soft.ts. Solo se
  * calcula la franja del borde, y si el equipo va justo baja la resolución.
  */
 const VERTEX = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
@@ -100,7 +100,7 @@ void main(){
 }`;
 
 /** Textura de ruido que se repite sin costura: cuatro dibujos distintos, uno por canal. */
-function noisePixels(size = 256) {
+export function noisePixels(size = 256) {
   const out = new Uint8Array(size * size * 4);
   const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
   for (let c = 0; c < 4; c++) {
