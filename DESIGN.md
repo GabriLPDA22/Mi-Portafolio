@@ -23,7 +23,7 @@ Cada una es un componente de `src/components/scenes/` con sus colores y letras d
 | Escena | Mundo | Colores |
 | --- | --- | --- |
 | Skull and Bones Hispanos | El camarote, el barco, la tormenta y el fuego. Letras de sbhispanos.com | `#0e0a07`, `#f4b81c` |
-| ARCH | Claustro gótico de noche, render 3D propio (`scripts/cloister.py`, piedra CC0 de Poly Haven), hasta el nombre. De ARCH, solo el icono | `#050b20`, `#e9c98c` |
+| ARCH | Claustro gótico de noche, render 3D propio (`scripts/cloister.py`, piedra CC0 de Poly Haven), hasta el arco del icono con el nombre en letras doradas (`scripts/arch-name.py`); debajo, las partes del proyecto como pases de Apple Wallet. De ARCH, solo el icono | `#050b20`, `#e9c98c` |
 | Huvegrym | Los bailarines dejan estela y el logotipo se vuelve ventana | `#0c0b0a`, `#e2c794` |
 
 - El scroll mueve la escena; nada la adelanta solo.

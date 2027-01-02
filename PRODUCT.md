@@ -47,7 +47,7 @@ Personal portfolio of Gabriel Saiz de la Maza Bajo, full-stack developer (C#/.NE
 - **ARCH** (Oxford University community platform), App Store: https://apps.apple.com/us/app/the-arch/id6753820007. His role: iOS app (React Native + Expo), .NET 9 API + PostgreSQL, SignalR chat, Stripe subscriptions and in-app purchases, Apple Wallet tickets, Vue 3 admin panel, in a two-person team. Challenge: his first release with Apple, many undocumented bumps in publishing, solved until live. Asset: `src/assets/scenes/arch.webp` (icon).
 - **Deveco.it** (2026): 2 React Native apps (Expo EAS) and 2 Flutter apps (Codemagic) published to App Store and Google Play; fully automated CI/CD.
 - **GOLIVE Services** (2024–2025, dual training): PHP/Symfony projects, WordPress/Joomla maintenance, AWS (instances, domains, SSL).
-- **Skull and Bones Hispanos** (sbhispanos.com): unofficial community website, ES/EN. The code is private: never link it. Built with a colleague; who did what is not confirmed yet: do not state it (`sbh.role` in `src/data/home.ts`).
+- **Skull and Bones Hispanos** (sbhispanos.com): community website, ES/EN, not run by Ubisoft; Gabriel says partner creators of the game support it (name nobody without their permission). The code is private: never link it. Built with a colleague; who did what is not confirmed yet: do not state it (`sbh.role` in `src/data/home.ts`).
 - **Huvegrym** (contemporary dance **company**, not a school, huvegrym.es): website. Photos and video used with their OK, per the owner (`src/data/huvegrym-media.ts`).
 - Education: DAW and SMR (Spanish vocational degrees). Photo: `src/assets/img/Yo.webp`. CV: `public/cv/Gabriel-Saiz-CV.pdf`.
 - Absent (must not be fabricated): testimonials, user counts, revenue, metrics for client sites.

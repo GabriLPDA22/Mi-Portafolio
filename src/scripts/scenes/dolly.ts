@@ -13,9 +13,12 @@ uniform float horizon;    // altura del punto de fuga
 uniform sampler2D before, after, depth;
 uniform vec2 tileA, tileB, texel; // casilla de cada imagen en el mapa de profundidad
 uniform float stepA, stepB; // metros desde cada imagen hasta la cámara
+uniform vec2 grid;        // casillas del mapa, a lo ancho y a lo alto
 uniform float mixing, night, enter;
+uniform float ignite;     // 1: al salir de la noche se encienden primero las luces
+uniform float ground;     // cuánto se funde el pie con la sección de debajo
 
-float near(vec2 uv, vec2 tile){ return texture2D(depth, (tile + clamp(uv, texel, 1. - texel)) / 8.).r; }
+float near(vec2 uv, vec2 tile){ return texture2D(depth, (tile + clamp(uv, texel, 1. - texel)) / grid).r; }
 
 // Dónde estaba en la imagen lo que ahora se ve en uv
 vec2 origin(vec2 uv, vec2 tile, float metres){
@@ -32,7 +35,11 @@ void main(){
   float share = mixing * smoothstep(0., .04, min(rim.x, rim.y));
   vec3 color = mix(texture2D(before, a).rgb, texture2D(after, b).rgb, share);
   color = mix(color, vec3(.055, .039, .027), enter * clamp(-v.y * 2., 0., 1.));
-  gl_FragColor = vec4(mix(color, vec3(.0196, .0431, .1255), night), 1.);
+  vec3 navy = vec3(.0196, .0431, .1255);
+  float light = max(color.r, max(color.g, color.b)), day = 1. - night;
+  day = mix(day, clamp(day * 2. - (1. - light), 0., 1.), ignite);
+  color = mix(color, navy, ground * smoothstep(.12, .5, v.y));
+  gl_FragColor = vec4(mix(navy, color, day), 1.);
 }`;
 
 const TEXTURES = 8; // imágenes que se quedan en la tarjeta gráfica
@@ -43,8 +50,12 @@ export interface DollyFrame {
   mix: number;
   depth: ImageBitmap;
   horizon: number;
+  /** Casillas del mapa de profundidad. */
+  grid: readonly [number, number];
   night: number;
   enter: number;
+  ignite: number;
+  ground: number;
 }
 
 export function createDolly(canvas: HTMLCanvasElement) {
@@ -76,7 +87,7 @@ export function createDolly(canvas: HTMLCanvasElement) {
     const p = gl.getAttribLocation(program, 'p');
     gl.enableVertexAttribArray(p);
     gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
-    const names = ['crop', 'horizon', 'before', 'after', 'depth', 'tileA', 'tileB', 'texel', 'stepA', 'stepB', 'mixing', 'night', 'enter'];
+    const names = ['crop', 'horizon', 'before', 'after', 'depth', 'tileA', 'tileB', 'texel', 'stepA', 'stepB', 'mixing', 'night', 'enter', 'grid', 'ignite', 'ground'];
     uniforms = Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(program, n)]));
     gl.uniform1i(uniforms.before, 0);
     gl.uniform1i(uniforms.after, 1);
@@ -123,7 +134,7 @@ export function createDolly(canvas: HTMLCanvasElement) {
     warm(image: ImageBitmap) {
       if (ready && !textures.has(image)) bind(3, image);
     },
-    draw({ a, b, mix, depth, horizon, night, enter }: DollyFrame) {
+    draw({ a, b, mix, depth, grid, horizon, night, enter, ignite, ground }: DollyFrame) {
       if (!ready) return;
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
@@ -141,15 +152,18 @@ export function createDolly(canvas: HTMLCanvasElement) {
       bind(1, b.image);
       const cover = Math.max(w / a.image.width, h / a.image.height);
       gl.uniform2f(uniforms.crop, w / (a.image.width * cover), h / (a.image.height * cover));
-      gl.uniform2f(uniforms.texel, 4 / depth.width, 4 / depth.height);
-      gl.uniform2f(uniforms.tileA, a.index % 8, Math.floor(a.index / 8));
-      gl.uniform2f(uniforms.tileB, b.index % 8, Math.floor(b.index / 8));
+      gl.uniform2f(uniforms.grid, grid[0], grid[1]);
+      gl.uniform2f(uniforms.texel, grid[0] / 2 / depth.width, grid[1] / 2 / depth.height);
+      gl.uniform2f(uniforms.tileA, a.index % grid[0], Math.floor(a.index / grid[0]));
+      gl.uniform2f(uniforms.tileB, b.index % grid[0], Math.floor(b.index / grid[0]));
       gl.uniform1f(uniforms.stepA, a.metres);
       gl.uniform1f(uniforms.stepB, b.metres);
       gl.uniform1f(uniforms.horizon, horizon);
       gl.uniform1f(uniforms.mixing, mix);
       gl.uniform1f(uniforms.night, night);
       gl.uniform1f(uniforms.enter, enter);
+      gl.uniform1f(uniforms.ignite, ignite);
+      gl.uniform1f(uniforms.ground, ground);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
   };

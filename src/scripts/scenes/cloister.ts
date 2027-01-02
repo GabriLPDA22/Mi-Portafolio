@@ -1,8 +1,11 @@
 /**
- * ARCH: se cruza un claustro gótico de noche hasta el nombre. Son imágenes de un claustro modelado en
- * 3D (scripts/cloister.py; una serie apaisada y otra vertical) con su mapa de profundidad: dolly.ts
- * mueve la cámara entre ellas. Sin WebGL, se funde de una a otra.
+ * ARCH: se cruza un claustro gótico de noche y, al salir, se enciende el arco del icono con el nombre.
+ * Son imágenes de dos escenas modeladas en 3D (scripts/cloister.py y scripts/arch-name.py; una serie
+ * apaisada y otra vertical) con su mapa de profundidad: dolly.ts mueve la cámara entre ellas.
+ * Sin WebGL, se funde de una a otra.
  */
+import tallNameDepth from '@/assets/arch-name/mv-depth.webp?url&no-inline';
+import wideNameDepth from '@/assets/arch-name/pc-depth.webp?url&no-inline';
 import tallDepth from '@/assets/cloister/mv-depth.webp?url&no-inline';
 import wideDepth from '@/assets/cloister/pc-depth.webp?url&no-inline';
 import { createDolly } from './dolly';
@@ -13,48 +16,84 @@ const files = (modules: Record<string, unknown>) =>
   Object.keys(modules)
     .sort()
     .map((k) => modules[k] as string);
-const SETS = {
-  /** `horizon`: altura del punto de fuga en la imagen. */
-  wide: { urls: files(import.meta.glob('@/assets/cloister/pc/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })), depth: wideDepth, horizon: 0.549 },
-  tall: { urls: files(import.meta.glob('@/assets/cloister/mv/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })), depth: tallDepth, horizon: 0.537 },
-};
-type Walk = { frames: Frames; depth?: ImageBitmap; asked: boolean; horizon: number };
 
-const WALK = 0.76; // parte del scroll que dura el paseo
-const METRES = 27.2; // lo que anda la cámara (Y1 − Y0 en cloister.py)
-/** Parte del camino hecha en la imagen `i` de `last`: la misma curva que en cloister.py. */
-const travelled = (i: number, last: number) => 0.45 * (i / last) + 0.55 * (i / last) ** 2;
-/** Imagen (con decimales) que corresponde a una parte del camino: la curva anterior al revés. */
-const frameAt = (e: number, last: number) => ((Math.sqrt(0.2025 + 2.2 * e) - 0.45) / 1.1) * last;
+/** Recorrido del claustro: la cámara acelera con la misma curva que en cloister.py. */
+const CLOISTER = {
+  grid: [8, 8],
+  metres: 27.2, // Y1 − Y0
+  /** Parte del camino hecha en una imagen (t: 0 la primera, 1 la última), y al revés. */
+  travelled: (t: number) => 0.45 * t + 0.55 * t * t,
+  frameAt: (e: number) => (Math.sqrt(0.2025 + 2.2 * e) - 0.45) / 1.1,
+} as const;
+/** Acercamiento al nombre: paso constante (arch-name.py). */
+const NAME = { grid: [6, 1], metres: 5.8, travelled: (t: number) => t, frameAt: (e: number) => e } as const;
+
+/** `horizon`: altura del punto de fuga en la imagen. */
+const SETS = {
+  wide: {
+    cloister: { ...CLOISTER, urls: files(import.meta.glob('@/assets/cloister/pc/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })), depth: wideDepth, horizon: 0.549 },
+    name: { ...NAME, urls: files(import.meta.glob('@/assets/arch-name/pc/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })), depth: wideNameDepth, horizon: 0.63, letters: { half: 4.3, lens: 0.404 } },
+  },
+  tall: {
+    cloister: { ...CLOISTER, urls: files(import.meta.glob('@/assets/cloister/mv/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })), depth: tallDepth, horizon: 0.537 },
+    name: { ...NAME, urls: files(import.meta.glob('@/assets/arch-name/mv/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })), depth: tallNameDepth, horizon: 0.595, letters: { half: 2.75, lens: 0.554 } },
+  },
+};
+type Path = (typeof SETS)['wide']['cloister'] | (typeof SETS)['wide']['name'];
+interface Walk {
+  path: Path;
+  frames: Frames;
+  depth?: ImageBitmap;
+  asked: boolean;
+  centre: number;
+}
+
+const OUT = 0.6; // parte del scroll en la que se sale del claustro
 /** Ritmo del paseo con el scroll: casi constante, con algo más de paso al final. */
 const pace = (t: number) => 0.75 * t + 0.25 * t * t;
+/**
+ * Hasta dónde se acerca la cámara al nombre (1 = la última imagen) sin que se corten sus letras, según lo
+ * estrecha que sea la pantalla. `half`: medio ancho del nombre en metros; `lens`: tangente de medio ángulo.
+ */
+const closest = ({ half, lens }: { half: number; lens: number }) => {
+  const distance = half / (0.88 * lens * (innerWidth / innerHeight));
+  return Math.min(1, Math.max(0, (16.3 - distance) / NAME.metres)); // 16,3 m al empezar
+};
+/** Llegada al nombre: se va frenando. */
+const arrive = (t: number) => 1 - (1 - t) ** 1.7;
 
 export function createCloister(el: HTMLElement): Scene {
   const canvas = el.querySelector('canvas')!;
-  const title = el.querySelector('h2')!;
   const lead = el.querySelector<HTMLElement>('.lead')!;
   const still = document.documentElement.classList.contains('still');
 
-  const walks = new Map<keyof typeof SETS, Walk>();
+  const walks = new Map<Path, Walk>();
   let dolly: ReturnType<typeof createDolly> | undefined; // null si no hay WebGL
   let near = false;
-  let centre = -1;
-  const current = () => {
-    const key = innerHeight > innerWidth ? 'tall' : 'wide';
-    const set = SETS[key];
-    let walk = walks.get(key);
-    if (!walk) walks.set(key, (walk = { frames: new Frames(set.urls), asked: false, horizon: set.horizon }));
+  const open = (path: Path) => {
+    let walk = walks.get(path);
+    if (!walk) walks.set(path, (walk = { path, frames: new Frames(path.urls), asked: false, centre: -1 }));
     if (near) walk.frames.load();
     if (near && dolly && !walk.asked) {
       walk.asked = true;
       const target = walk;
-      fetch(set.depth)
+      fetch(path.depth)
         .then((r) => r.blob())
         .then(createImageBitmap)
         .then((bitmap) => (target.depth = bitmap))
         .catch(() => undefined);
     }
     return walk;
+  };
+  /** Qué se ve en `p`: el claustro o el nombre, y en qué imagen (con decimales). */
+  const current = (p: number) => {
+    const set = innerHeight > innerWidth ? SETS.tall : SETS.wide;
+    const cloister = open(set.cloister);
+    const name = open(set.name);
+    const walk = p < OUT ? cloister : name;
+    const e = p < OUT ? pace(span(p, 0, OUT)) : arrive(span(p, OUT, 1)) * closest(set.name.letters);
+    const last = walk.frames.count - 1;
+    return { walk, at: Math.min(last, walk.path.frameAt(e) * last) };
   };
   if (!still) {
     const io = new IntersectionObserver(
@@ -64,14 +103,12 @@ export function createCloister(el: HTMLElement): Scene {
         near = true;
         dolly = createDolly(canvas);
         dolly?.blank();
-        current();
+        current(0);
       },
       { rootMargin: '250% 0px' },
     );
     io.observe(el);
   }
-  const position = (p: number, count: number) => Math.min(count - 1, frameAt(pace(span(p, 0, WALK)), count - 1));
-
   /** Sin WebGL: las dos imágenes, fundidas. */
   const flat = (pair: NonNullable<ReturnType<Frames['around']>>, enter: number, night: number) => {
     const { ctx: g, w, h } = fit(canvas, 1);
@@ -93,32 +130,36 @@ export function createCloister(el: HTMLElement): Scene {
     g.fillRect(0, 0, w, h);
   };
 
-  const walk = (p: number) => {
+  const paint = (p: number) => {
     if (dolly === undefined) return;
-    const { frames, depth, horizon } = current();
+    const { walk, at } = current(p);
+    const { path, frames, depth } = walk;
     const last = frames.count - 1;
-    const at = position(p, frames.count);
-    if (Math.round(at) !== centre) frames.prepare((centre = Math.round(at)));
+    if (Math.round(at) !== walk.centre) frames.prepare((walk.centre = Math.round(at)));
     const pair = frames.around(at);
     if (!pair || (dolly && !depth)) {
       dolly?.blank();
       return;
     }
-    const enter = 1 - span(p, 0, 0.16); // llega desde el negro de la sección anterior…
-    const night = span(p, 0.62, WALK); // …y se va al azul del nombre
+    const inside = p < OUT;
+    const enter = 1 - span(p, 0, 0.13); // llega desde el negro de la sección anterior…
+    const night = inside ? span(p, 0.5, OUT) : 1 - span(p, OUT, 0.76); // …sale a la noche, y en la noche se enciende el nombre
     if (!dolly || !depth) {
       flat(pair, enter, night);
       return;
     }
-    const metres = (i: number) => (travelled(at, last) - travelled(i, last)) * METRES;
+    const metres = (i: number) => (path.travelled(at / last) - path.travelled(i / last)) * path.metres;
     dolly.draw({
       a: { index: pair.from, image: pair.a, metres: metres(pair.from) },
       b: { index: pair.to, image: pair.b, metres: metres(pair.to) },
       mix: smooth(pair.mix),
       depth,
-      horizon,
+      grid: path.grid,
+      horizon: path.horizon,
       night,
       enter,
+      ignite: inside ? 0 : 1,
+      ground: inside ? 0 : 1,
     });
     for (const i of [pair.to + 1, pair.from - 1]) {
       const image = frames.get(i);
@@ -130,19 +171,13 @@ export function createCloister(el: HTMLElement): Scene {
     still: 1,
     follow: 7,
     alive(p) {
-      if (p >= WALK) return false;
-      const { frames, depth } = current();
-      return frames.pending(position(p, frames.count)) || (!!dolly && !depth);
+      const { walk, at } = current(p);
+      return walk.frames.pending(at) || (!!dolly && !walk.depth);
     },
     draw(p) {
-      if (!still) walk(p);
-      // El nombre viene de la salida del claustro
-      const h = still ? innerHeight : canvas.clientHeight;
-      const size = Math.pow(span(p, 0.52, 0.93), 1.8);
-      title.style.transform = `translateY(${h * (0.03 * (1 - size) - 0.05 * size)}px) scale(${0.05 + 0.95 * size})`;
-      title.style.opacity = String(span(p, 0.56, 0.66));
-      lead.style.opacity = String(span(p, 0.9, 0.97));
-      lead.style.transform = `translateY(${(1 - span(p, 0.9, 0.98)) * 24}px)`;
+      if (!still) paint(p);
+      lead.style.opacity = String(span(p, 0.8, 0.9));
+      lead.style.transform = `translateY(${(1 - span(p, 0.8, 0.92)) * 24}px)`;
     },
   };
 }

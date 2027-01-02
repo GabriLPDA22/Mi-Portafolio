@@ -1,14 +1,14 @@
 ---
 /**
- * ARCH: un claustro gótico de noche que se recorre con el scroll hasta el nombre
- * (scripts/scenes/cloister.ts). Con movimiento reducido o sin JavaScript, una imagen quieta del
- * claustro. De ARCH solo se usa el icono.
+ * ARCH: un claustro gótico de noche que se recorre con el scroll hasta el arco del icono con el nombre
+ * (scripts/scenes/cloister.ts), y las partes del proyecto como un taco de pases de Apple Wallet.
+ * Con movimiento reducido o sin JavaScript, el final quieto. De ARCH solo se usa el icono.
  */
 import { Image } from 'astro:assets';
 import Arrow from '@/components/Arrow.astro';
+import stillTall from '@/assets/arch-name/mv/3.webp';
+import stillWide from '@/assets/arch-name/pc/5.webp';
 import icon from '@/assets/scenes/arch.webp';
-import stillWide from '@/assets/cloister/pc/24.webp';
-import stillTall from '@/assets/cloister/mv/24.webp';
 import { getHome, LINKS } from '@/data/home';
 import type { Locale } from '@/i18n';
 
@@ -22,18 +22,34 @@ const { arch } = getHome(Astro.props.locale);
   <div class="scene nave" data-scene="cloister">
     <div class="pin" style={`--wide:url(${stillWide.src});--tall:url(${stillTall.src})`}>
       <canvas class="fill" aria-hidden="true"></canvas>
-      <h2 class="title" id="arch-t">ARCH</h2>
+      {/* El nombre que se ve está en la imagen, en letras doradas */}
+      <h2 class="sr-only" id="arch-t">ARCH</h2>
       <p class="lead">{arch.lead}</p>
     </div>
   </div>
-  <div class="pad facts">
-    <div>
-      <dl>
-        {arch.facts.map((f) => <div><dt>{f.term}</dt><dd>{f.text}</dd></div>)}
-      </dl>
+
+  <div class="pad built">
+    <div class="story">
+      <p class="term">{arch.role.term}</p>
+      <p class="role title">{arch.role.text}</p>
+      <p class="term">{arch.challenge.term}</p>
+      <p class="challenge">{arch.challenge.text}</p>
       <a class="btn" href={LINKS.appStore} target="_blank" rel="noopener" data-umami-event="app-store">{arch.cta} <Arrow /></a>
     </div>
-    <Image class="icon" src={icon} alt={arch.iconAlt} widths={[250, 330, 500, 660]} sizes="(min-width: 900px) 330px, min(56vw, 250px)" />
+    <ul class="wallet">
+      {
+        arch.passes.map((pass, i) => (
+          <li style={`--i:${i}`}>
+            <div class="top">
+              <h3 class="title">{pass.name}</h3>
+              <p class="tech">{pass.tech}</p>
+            </div>
+            <p>{pass.text}</p>
+            {i === arch.passes.length - 1 && <Image class="icon" src={icon} alt={arch.iconAlt} widths={[140, 280, 420]} sizes="140px" />}
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
@@ -45,78 +61,158 @@ const { arch } = getHome(Astro.props.locale);
     color: #eef2ff;
   }
   .nave {
-    --h: 360svh;
+    --h: 460svh;
     background: #0e0a07;
   }
   .nave .pin {
     background: #050b20;
   }
-  h2 {
-    inset: 0;
-    display: grid;
-    place-items: center;
-    font-size: clamp(5.6rem, 25vw, 24rem);
-    letter-spacing: -0.05em;
-    color: #f3dcae;
-    will-change: transform, opacity;
-  }
   .lead {
     left: var(--gutter);
     right: var(--gutter);
-    bottom: 13svh;
+    bottom: 7svh;
     max-width: 28em;
     margin: auto;
     text-align: center;
-    font-size: clamp(1.1rem, 1.7vw, 1.35rem);
-    line-height: 1.5;
+    font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+    line-height: 1.45;
+    text-shadow: 0 1px 14px #050b20;
   }
-  .facts {
+
+  .built {
     display: grid;
-    gap: 36px;
-    padding-block: 24px 96px;
+    gap: 64px;
+    padding-block: 56px 112px;
   }
-  dl {
-    display: grid;
-    gap: 22px;
-    margin-bottom: 30px;
-  }
-  dt {
-    margin-bottom: 4px;
+  .term {
+    margin-bottom: 8px;
     font-weight: 700;
     color: #e9c98c;
   }
-  dd {
-    max-width: 44em;
+  .role {
+    margin-bottom: 36px;
+    font-size: clamp(1.9rem, 3.3vw, 3.1rem);
+    line-height: 1.14;
+  }
+  .challenge {
+    max-width: 36em;
+    margin-bottom: 32px;
+  }
+
+  /* Cada pase tapa al anterior y deja ver su cabecera y su frase */
+  .wallet {
+    --show: 116px;
+    --pass: 196px;
+    display: grid;
+    grid-auto-rows: var(--show);
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+    padding-bottom: calc(var(--pass) + 56px - var(--show));
+    view-timeline: --wallet;
+  }
+  li {
+    position: relative;
+    height: var(--pass);
+    padding: 18px 22px;
+    border-radius: 18px;
+    color: var(--ink, #fff);
+    background: var(--bg);
+    box-shadow:
+      0 -10px 30px rgb(0 0 0 / 0.28),
+      inset 0 1px 0 rgb(255 255 255 / 0.22);
+    transition: translate 0.25s;
+  }
+  li:nth-child(1) {
+    --bg: linear-gradient(160deg, #18275c, #0e1a45);
+  }
+  li:nth-child(2) {
+    --bg: linear-gradient(160deg, #1d3f96, #142e75);
+  }
+  li:nth-child(3) {
+    --bg: linear-gradient(160deg, #2458c9, #1a45a6);
+  }
+  li:nth-child(4) {
+    --bg: linear-gradient(160deg, #f6e3bb, #e9c98c);
+    --ink: #08132f;
+  }
+  /* La entrada lleva su muesca arriba, como las de verdad */
+  li:nth-child(5) {
+    --bg: radial-gradient(circle 15px at 50% 0, #e9c98c 96%, transparent), linear-gradient(160deg, #eef2ff, #cfd9f5);
+    --ink: #08132f;
+  }
+  li:nth-child(6) {
+    --bg: linear-gradient(160deg, #26272b, #0b0b0d 60%);
+    height: calc(var(--pass) + 56px);
+  }
+  .top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  h3 {
+    font-size: 1.75rem;
+    white-space: nowrap;
+  }
+  .tech {
+    text-align: right;
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  li:nth-child(6) > p {
+    max-width: 15em;
   }
   .icon {
-    width: min(56vw, 250px);
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    width: 104px;
     height: auto;
     border-radius: 23%;
   }
+  @media (hover: hover) {
+    li:hover {
+      translate: 0 -14px;
+    }
+  }
+
   @media (min-width: 900px) {
-    .facts {
-      grid-template-columns: 1fr 1fr;
-      gap: 72px;
-      align-items: center;
-      padding-block: 30px 130px;
+    .built {
+      grid-template-columns: 1.1fr 1fr;
+      gap: 88px;
+      padding-block: 90px 150px;
+    }
+    .story {
+      align-self: center;
+    }
+    .wallet {
+      --show: 120px;
+      max-width: 540px;
+      margin-right: 0;
+    }
+    li {
+      padding: 20px 26px;
+    }
+    h3 {
+      font-size: 2rem;
     }
     .icon {
-      width: 330px;
-      justify-self: end;
+      width: 132px;
     }
   }
   @media (max-height: 520px) {
-    h2 {
-      font-size: 38svh;
-    }
     .lead {
-      bottom: 6svh;
+      bottom: 4svh;
     }
   }
+
   /* Solo aquí se usan --wide y --tall: con movimiento no se descargan por esta vía */
   :global(.still) .nave .pin {
     background:
-      linear-gradient(rgb(5 11 32 / 0.55), rgb(5 11 32 / 0.5) 60%, #050b20),
+      linear-gradient(transparent 62%, #050b20),
       var(--tall) 50% 55% / cover;
   }
   :global(.still) canvas {
@@ -125,23 +221,24 @@ const { arch } = getHome(Astro.props.locale);
   @media (orientation: landscape) {
     :global(.still) .nave .pin {
       background:
-        linear-gradient(rgb(5 11 32 / 0.55), rgb(5 11 32 / 0.5) 60%, #050b20),
+        linear-gradient(transparent 62%, #050b20),
         var(--wide) 50% 55% / cover;
     }
   }
+
+  /* El taco llega cerrado y se abre con el scroll */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      .icon {
-        animation: turn linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 55%;
+      li {
+        animation: deal linear both;
+        animation-timeline: --wallet;
+        animation-range: entry 45% cover 58%;
       }
     }
   }
-  @keyframes turn {
+  @keyframes deal {
     from {
-      rotate: -22deg;
-      scale: 0.7;
+      transform: translateY(calc(var(--i) * (26px - var(--show)))) rotate(calc((var(--i) - 2.5) * 1.1deg));
     }
   }
 </style>

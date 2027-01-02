@@ -30,7 +30,7 @@ export interface HomeContent {
     features: readonly { title: string; text: string; video: string }[];
     disclaimer: string;
   };
-  arch: { lead: string; facts: readonly { term: string; text: string }[]; cta: string; iconAlt: string };
+  arch: { lead: string; role: { term: string; text: string }; challenge: { term: string; text: string }; /** Lo que se hizo, cada parte con su tecnología. La última lleva el icono. */ passes: readonly { name: string; tech: string; text: string }[]; cta: string; iconAlt: string };
   huvegrym: { lead: string; cta: string; photoAlt: string };
   experience: { title: string; items: readonly { when: string; title: string; text: string }[] };
   about: { title: string; text: string; photoAlt: string };
@@ -105,17 +105,22 @@ const content: Record<Locale, HomeContent> = {
           video: 'La portada animada del reportaje El Heraldo Abisal',
         },
       ],
-      disclaimer: 'Comunidad no oficial, sin relación con Ubisoft. Arte del juego: Ubisoft.',
+      disclaimer: 'Hecha por y para la comunidad, con el apoyo de creadores partner del juego. No es una web oficial de Ubisoft; el arte del juego es suyo.',
     },
     arch: {
       lead: 'La plataforma de comunidad para Oxford University, publicada en la App Store.',
-      facts: [
-        { term: 'Mi papel', text: 'App iOS, API en .NET y panel de administración, en un equipo de dos.' },
-        {
-          term: 'El reto',
-          text: 'Era mi primera publicación con Apple, y el proceso tiene muchos baches que no salen en su documentación. Los fui resolviendo uno a uno hasta dejarla publicada.',
-        },
-        { term: 'Con qué', text: 'React Native, .NET 9, PostgreSQL, SignalR, Stripe, Apple Wallet y Vue\u00a03' },
+      role: { term: 'Mi papel', text: 'App iOS, API en .NET y panel de administración, en un equipo de dos.' },
+      challenge: {
+        term: 'El reto',
+        text: 'Era mi primera publicación con Apple, y el proceso tiene muchos baches que no salen en su documentación. Los fui resolviendo uno a uno hasta dejarla publicada.',
+      },
+      passes: [
+        { name: 'API', tech: '.NET 9 y PostgreSQL', text: 'El servidor del que tiran la app y el panel.' },
+        { name: 'Panel', tech: 'Vue\u00a03', text: 'La administración de la plataforma, en la web.' },
+        { name: 'Chat', tech: 'SignalR', text: 'Mensajes en tiempo real.' },
+        { name: 'Pagos', tech: 'Stripe', text: 'Suscripciones, y compras dentro de la app.' },
+        { name: 'Entradas', tech: 'Apple Wallet', text: 'Se guardan en la cartera del iPhone.' },
+        { name: 'App iOS', tech: 'React Native y Expo', text: 'La app para iPhone, hasta dejarla publicada en la App Store.' },
       ],
       cta: 'Ver en la App Store',
       iconAlt: 'Icono de ARCH',
@@ -230,17 +235,22 @@ const content: Record<Locale, HomeContent> = {
           video: 'The animated cover of the El Heraldo Abisal feature',
         },
       ],
-      disclaimer: 'Unofficial community, not affiliated with Ubisoft. Game art: Ubisoft.',
+      disclaimer: 'Made by and for the community, with the support of the game’s partner creators. Not an official Ubisoft website; game art belongs to Ubisoft.',
     },
     arch: {
       lead: 'The community platform for Oxford University, live on the App Store.',
-      facts: [
-        { term: 'My role', text: 'iOS app, .NET API and admin panel, in a two-person team.' },
-        {
-          term: 'The challenge',
-          text: 'It was my first release with Apple, and the process has plenty of bumps that their documentation leaves out. I worked through them one by one until it was live.',
-        },
-        { term: 'Built with', text: 'React Native, .NET 9, PostgreSQL, SignalR, Stripe, Apple Wallet and Vue\u00a03' },
+      role: { term: 'My role', text: 'iOS app, .NET API and admin panel, in a two-person team.' },
+      challenge: {
+        term: 'The challenge',
+        text: 'It was my first release with Apple, and the process has plenty of bumps that their documentation leaves out. I worked through them one by one until it was live.',
+      },
+      passes: [
+        { name: 'API', tech: '.NET 9 and PostgreSQL', text: 'The server behind the app and the panel.' },
+        { name: 'Panel', tech: 'Vue\u00a03', text: 'Platform administration, on the web.' },
+        { name: 'Chat', tech: 'SignalR', text: 'Messages in real time.' },
+        { name: 'Payments', tech: 'Stripe', text: 'Subscriptions, plus in-app purchases.' },
+        { name: 'Tickets', tech: 'Apple Wallet', text: 'Saved to the wallet on your iPhone.' },
+        { name: 'iOS app', tech: 'React Native and Expo', text: 'The iPhone app, all the way to the App Store.' },
       ],
       cta: 'View on the App Store',
       iconAlt: 'ARCH icon',

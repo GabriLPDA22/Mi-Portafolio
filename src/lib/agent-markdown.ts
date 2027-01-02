@@ -44,7 +44,8 @@ ${sbh.disclaimer}
 
 ${arch.lead}
 
-${arch.facts.map((f) => `- **${f.term}:** ${f.text}`).join('\n')}
+${[arch.role, arch.challenge].map((f) => `- **${f.term}:** ${f.text}`).join('\n')}
+${arch.passes.map((f) => `- **${f.name}** (${f.tech}): ${f.text}`).join('\n')}
 
 ### [Huvegrym](${LINKS.huvegrym})
 
